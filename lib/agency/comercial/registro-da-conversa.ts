@@ -35,7 +35,7 @@ import { prisma } from "@/lib/db/client";
 import { AUTOR_DO_REGISTRO_DO_SDR } from "@/lib/agency/gerencia/voz-unica";
 /** Cuid não tem `:`. É o que garante que fio de sessão pública e id de cliente
  *  real vivem em espaços que nunca se encontram. */
-const PREFIXO_DE_SESSAO = "sdr:";
+export const PREFIXO_DE_SESSAO = "sdr:";
 
 /** Corpo longo não é registro melhor, é banco maior. O diário já corta em 600. */
 const MAX_CORPO = 4_000;

@@ -26,7 +26,7 @@ import { escadaToda } from "../_escada";
 const CLIQUE_DO_CLIENTE: AutoriaDaAprovacao = { tipo: "cliente", nome: "Padaria do João" };
 
 const PROJETO = {
-  id: "p1", name: "Padaria do João", clientRequestId: "cr1",
+  id: "p1", name: "Padaria do João", clientRequestId: "cr1", clientId: "cli1",
   directionApprovedAt: null as Date | null,
   presentedAt: null as Date | null,
   clientApprovedAt: null as Date | null,

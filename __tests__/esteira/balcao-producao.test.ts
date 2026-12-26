@@ -12,6 +12,8 @@ const db = {
   client: { findFirst: vi.fn(), create: vi.fn() },
   agencyWorkspace: { findMany: vi.fn() },
   portalAccess: { findFirst: vi.fn(), create: vi.fn() },
+  portalMessage: { updateMany: vi.fn() },
+  $transaction: (operacoes: unknown[]) => Promise.all(operacoes),
 };
 vi.mock("@/lib/db/client", () => ({ prisma: db }));
 

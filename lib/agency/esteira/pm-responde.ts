@@ -234,11 +234,11 @@ async function responderUma(mensagem: Mensagem): Promise<"respondida" | "sem-ia"
     }
   }
 
-  // A conversa é ÚNICA por cliente: as duas chaves (clientId e clientRequestId)
-  // apontam para o mesmo fio, e ler só uma perderia metade do histórico.
+  // Só o que é comprovadamente DESTE cliente: este histórico vira resposta que
+  // ele lê. A solicitação pode ter trocado de dono e não prova posse.
   const filtro = mensagem.clientId
-    ? { OR: [{ clientId: mensagem.clientId }, ...(mensagem.clientRequestId ? [{ clientRequestId: mensagem.clientRequestId }] : [])] }
-    : { clientRequestId: mensagem.clientRequestId ?? "" };
+    ? { clientId: mensagem.clientId }
+    : { clientRequestId: mensagem.clientRequestId ?? "", clientId: null };
 
   const [cliente, pergunta, historico] = await Promise.all([
     mensagem.clientId

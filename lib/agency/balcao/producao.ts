@@ -21,6 +21,7 @@
 // `projectId` já gravado no pedido, não uma variável em memória.
 
 import { prisma } from "@/lib/db/client";
+import { vincularSolicitacaoAoCliente } from "@/lib/agency/persistence/dono-da-solicitacao";
 import { SELF_SERVE_CATALOG } from "@/lib/agency/self-serve-catalog";
 import { PRODUTOS_CANONICOS, type ProdutoCanonico } from "@/lib/agency/produtos/registro";
 import { ATENDIMENTOS, somarDiasUteis } from "@/lib/agency/esteira/triagem";
@@ -143,10 +144,7 @@ export async function produzirPedidoDeBalcao(clientRequestId: string): Promise<R
     select: { id: true },
   });
 
-  await prisma.clientRequestDb.update({
-    where: { id: pedido.id },
-    data: { clientId: cliente.id, status: "in_progress" },
-  });
+  await vincularSolicitacaoAoCliente(pedido.id, cliente.id, { status: "in_progress" });
 
   // ── 3. O ACESSO AO PORTAL. Sem isso a peça fica pronta e ninguém vê. ─────
   const jaTemAcesso = await prisma.portalAccess.findFirst({

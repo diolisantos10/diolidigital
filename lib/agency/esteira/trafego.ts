@@ -288,7 +288,7 @@ export async function prepararCampanha(projectId: string): Promise<CampanhaPrepa
   if (projeto.clientRequestId && completa) {
     await prisma.portalMessage.create({
       data: {
-        clientRequestId: projeto.clientRequestId, authorRole: "team", authorName: VOZ_DO_CLIENTE,
+        clientId: projeto.clientId, clientRequestId: projeto.clientRequestId, authorRole: "team", authorName: VOZ_DO_CLIENTE,
         body: [
           "Sua campanha de anúncios está montada e PAUSADA, esperando seu ok. 🎯",
           "",

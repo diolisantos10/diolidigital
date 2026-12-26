@@ -15,6 +15,19 @@
 >   lida como pendência. Em conflito com o mapa, **o mapa vence**.
 
 
+## 26/12/2026 — CONVERSA DO PORTAL: POSSE POR CLIENTE, NÃO POR SOLICITAÇÃO
+
+O portal passa a servir só mensagem com `clientId` do próprio cliente; toda
+escrita carimba o dono e o prospect leva a conversa ao virar cliente
+(`lib/agency/persistence/dono-da-solicitacao.ts`). Substitui, para este item, o
+que está no #391.
+
+- 🟡 **Mensagens antigas sem `clientId`** deixam de aparecer no portal (a equipe
+  continua vendo). Preencher o dono mexe em dado de cliente: exige ok do CEO e
+  conferência caso a caso.
+- 🟡 Os outros consertos do #391 não foram reavaliados aqui.
+
+
 ## 🟢 04/10/2026 (noite, 2ª rodada) — ROTINA SEM COFRE, PORTAL, RAIO-X DE 03/10
 
 | Item | PR | O que ficou |

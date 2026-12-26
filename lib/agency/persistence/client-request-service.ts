@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db/client";
+import { vincularSolicitacaoAoCliente } from "@/lib/agency/persistence/dono-da-solicitacao";
 import { apenasDoWorkspace, workspaceUnico } from "@/lib/auth/posse-de-workspace";
 import { chaveDaSolicitacao } from "@/lib/agency/comercial/chave-do-prospect";
 
@@ -279,16 +280,15 @@ export async function contarIrmaosPorChave(params: {
 }
 
 export async function updateClientRequest(id: string, input: UpdateClientRequestInput): Promise<NormalizedClientRequest> {
-  const raw = await prisma.clientRequestDb.update({
-    where: { id },
-    data: {
-      ...(input.status      ? { status: input.status }                                        : {}),
-      ...(input.clientId    ? { clientId: input.clientId }                                    : {}),
-      ...(input.workspaceId ? { workspaceId: input.workspaceId }                              : {}),
-      ...(input.briefingJson   ? { briefingJson:   JSON.stringify(input.briefingJson)   }     : {}),
-      ...(input.sdrHandoffJson ? { sdrHandoffJson: JSON.stringify(input.sdrHandoffJson) }     : {}),
-    },
-  });
+  const dados = {
+    ...(input.status      ? { status: input.status }                                        : {}),
+    ...(input.workspaceId ? { workspaceId: input.workspaceId }                              : {}),
+    ...(input.briefingJson   ? { briefingJson:   JSON.stringify(input.briefingJson)   }     : {}),
+    ...(input.sdrHandoffJson ? { sdrHandoffJson: JSON.stringify(input.sdrHandoffJson) }     : {}),
+  };
+  const raw = input.clientId
+    ? await vincularSolicitacaoAoCliente(id, input.clientId, dados)
+    : await prisma.clientRequestDb.update({ where: { id }, data: dados });
   return normalizeClientRequest(raw);
 }
 

@@ -6,6 +6,7 @@
 // Idempotent: returns the existing project if one already exists for the request.
 
 import { prisma } from "@/lib/db/client";
+import { vincularSolicitacaoAoCliente } from "@/lib/agency/persistence/dono-da-solicitacao";
 import { buildClientSnapshot } from "@/lib/dioli-brain/client-snapshot";
 import { orchestratePMReasoning } from "@/lib/dioli-brain/pm-orchestrator";
 import { generate } from "@/lib/ai/generate";
@@ -99,7 +100,7 @@ export async function createProjectFromRequest(clientRequestId: string, approved
       sdrHandoffJson: req.sdrHandoffJson,
     });
     clientId = resolvido.clientId;
-    await prisma.clientRequestDb.update({ where: { id: clientRequestId }, data: { clientId, workspaceId } });
+    await vincularSolicitacaoAoCliente(clientRequestId, clientId, { workspaceId });
     if (resolvido.reaproveitado) {
       await registrarReaproveitamento({ workspaceId, clientId, clientRequestId, motivo: resolvido.motivo });
     }
@@ -237,7 +238,7 @@ export async function createProjectFromRequest(clientRequestId: string, approved
         const body = "🗓️ Seu projeto foi aprovado! Aqui está o cronograma de como tudo vai acontecer:\n\n" +
           weeks.map((w) => `*${w.label ?? "Etapa"}*\n${(w.items ?? []).map((i) => `• ${i}`).join("\n")}`).join("\n\n");
         await prisma.portalMessage.create({
-          data: { clientRequestId, authorRole: "team", authorName: VOZ_DO_CLIENTE, body, readByTeam: true },
+          data: { clientId, clientRequestId, authorRole: "team", authorName: VOZ_DO_CLIENTE, body, readByTeam: true },
         });
       }
     }

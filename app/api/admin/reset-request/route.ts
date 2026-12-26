@@ -238,7 +238,7 @@ Se estiver tudo certo, é só clicar em Aprovar aqui embaixo. Assim que você ap
 
     const msg = `📋 ${target.businessName}, sua proposta já está aqui no portal! Abre a aba "Aprovações", dá uma olhada com calma e, se gostar, é só aprovar. Qualquer dúvida ou ajuste, me chama por aqui. 💛`;
     await prisma.portalMessage.create({
-      data: { clientRequestId: target.id, authorRole: "team", authorName: VOZ_DO_CLIENTE, body: msg, readByTeam: true },
+      data: { clientId: target.clientId, clientRequestId: target.id, authorRole: "team", authorName: VOZ_DO_CLIENTE, body: msg, readByTeam: true },
     });
     const approval = await createApprovalRequest({ clientRequestId: target.id, department: "proposal", requestedBy: "Agência", clientVisible: true });
     await prisma.approvalRequest.update({ where: { id: approval.id }, data: { reviewNote: proposalText } });

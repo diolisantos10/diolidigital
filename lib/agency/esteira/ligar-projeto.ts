@@ -178,6 +178,7 @@ export async function ligarProjetosParados(agora: Date = new Date()): Promise<Ro
           // é como o cliente conclui que a agência sumiu.
           await prisma.portalMessage.create({
             data: {
+              clientId: p.clientId,
               clientRequestId: p.clientRequestId!,
               authorRole: "team",
               authorName: VOZ_DO_CLIENTE,
