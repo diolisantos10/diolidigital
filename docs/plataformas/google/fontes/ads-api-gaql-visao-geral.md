@@ -1,16 +1,17 @@
 ---
 titulo: "Google Ads API — GAQL: visão geral das consultas"
 url: https://developers.google.com/google-ads/api/docs/query/overview?hl=pt-br
-capturado_em: 2026-11-08
-hash: 345472683352c08b
+capturado_em: 2026-12-28
+hash: 716364ee6bd6e61b
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
 > este arquivo é a cópia de trabalho da biblioteca. Não edite à mão.
 
-O Google usa tecnologia de IA na tradução de conteúdos para seu idioma de preferência. As traduções com IA podem ter erros.
+Você cria com o Node.js? Para ajudar a definir o roteiro da biblioteca de cliente da API Google Ads, responda a uma pesquisa de 60 segundos no Discord. Responda à pesquisa → Não está no Discord? Participe da conversa aqui!
+ O Google usa tecnologia de IA na tradução de conteúdos para seu idioma de preferência. As traduções com IA podem ter erros.
 Envie comentários
-Linguagem de consulta do Google Ads
+Linguagem de consulta do Google Ads 
 Dica: use o Criador de consultas interativo para criar e validar suas consultas da GAQL.
 Terminologia importante
 Recurso
@@ -169,4 +170,4 @@ Tente fazer login na sua Conta do Google.
 
 Exceto em caso de indicação contrária, o conteúdo desta página é licenciado de acordo com a Licença de atribuição 4.0 do Creative Commons, e as amostras de código são licenciadas de acordo com a Licença Apache 2.0. Para mais detalhes, consulte as políticas do site do Google Developers. Java é uma marca registrada da Oracle e/ou afiliadas.
 
-Última atualização 2026-10-30 UTC.
+Última atualização 2026-12-03 UTC.

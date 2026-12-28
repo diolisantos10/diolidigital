@@ -1,8 +1,8 @@
 ---
 titulo: "Perfil de Empresa — gerenciar atributos da empresa"
 url: https://support.google.com/business/answer/9049526?hl=pt-BR
-capturado_em: 2026-11-08
-hash: 8d246ff92d09850f
+capturado_em: 2026-12-28
+hash: dd43a6af608829c0
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -18,9 +18,9 @@ Gerenciar sua empresa
 
 Adicionar ou editar um atributo
 
-Você pode editar diretamente alguns atributos sobre sua empresa, mas outros podem ser preenchidos com base em entradas de clientes que a visitam.
+Você pode editar diretamente alguns atributos sobre sua empresa, mas outros podem ser preenchidos com base em informações fornecidas por clientes que a visitam.
 
-Acesse o seu Perfil da Empresa.
+Acesse seu Perfil da Empresa.
 Selecione Editar perfil  Mais.
 Ao lado da categoria de atributo que você quer mudar, selecione Editar .
 Exemplos: "Comodidades" ou "Pagamentos".

@@ -1,8 +1,8 @@
 ---
 titulo: "Google Identity — OAuth 2.0 para apps de servidor web (refresh token)"
 url: https://developers.google.com/identity/protocols/oauth2/web-server?hl=pt-br
-capturado_em: 2026-11-08
-hash: bc9c25d3ea75ce5d
+capturado_em: 2026-12-28
+hash: d69d6aa2d0a9758f
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -10,7 +10,7 @@ hash: bc9c25d3ea75ce5d
 
 O Google usa tecnologia de IA na tradução de conteúdos para seu idioma de preferência. As traduções com IA podem ter erros.
 Envie comentários
-Como usar o OAuth 2.0 para aplicativos de servidor da Web
+Como usar o OAuth 2.0 para aplicativos de servidor da Web 
 Nesta página
 Bibliotecas de cliente
 Pré-requisitos
@@ -26,12 +26,12 @@ Esse fluxo do OAuth 2.0 é específico para autorização do usuário. Ele foi p
 
 Os aplicativos de servidor da Web também costumam usar contas de serviço para autorizar solicitações de API, principalmente ao chamar APIs do Cloud para acessar dados baseados em projetos, em vez de dados específicos do usuário. Os aplicativos de servidor da Web podem usar contas de serviço em conjunto com a autorização do usuário.
 
-Observação: dadas as implicações de segurança de uma implementação correta, recomendamos que você use as bibliotecas do OAuth 2.0 ao interagir com os endpoints do OAuth 2.0 do Google. É uma prática recomendada usar códigos bem depurados fornecidos por terceiros, o que ajuda a proteger você e seus usuários. Para mais informações, consulte Bibliotecas de cliente.
+Observação: dadas as implicações de segurança de uma implementação correta, recomendamos o uso de bibliotecas do OAuth 2.0 ao interagir com os endpoints do OAuth 2.0 do Google. É uma prática recomendada usar códigos bem depurados fornecidos por terceiros, o que ajuda a proteger você e seus usuários. Para mais informações, consulte Bibliotecas de cliente.
 Bibliotecas de cliente
 
 Os exemplos específicos para cada linguagem nesta página usam bibliotecas de cliente das APIs do Google para implementar a autorização do OAuth 2.0. Para executar os exemplos de código, primeiro instale a biblioteca de cliente para sua linguagem.
 
-Quando você usa uma biblioteca de cliente de APIs do Google para processar o fluxo do OAuth 2.0 do seu aplicativo, ela realiza muitas ações que o aplicativo precisaria processar por conta própria. Por exemplo, ele determina quando o aplicativo pode usar ou atualizar tokens de acesso armazenados, bem como quando o aplicativo precisa receber o consentimento novamente. A biblioteca de cliente também gera URLs de redirecionamento corretos e ajuda a implementar gerenciadores de redirecionamento que trocam códigos de autorização por tokens de acesso.
+Quando você usa uma biblioteca de cliente de APIs do Google para processar o fluxo do OAuth 2.0 do seu aplicativo, ela realiza muitas ações que o aplicativo precisaria processar por conta própria. Por exemplo, ele determina quando o aplicativo pode usar ou atualizar tokens de acesso armazenados, bem como quando o aplicativo precisa receber o consentimento novamente. A biblioteca de cliente também gera URLs de redirecionamento corretos e ajuda a implementar gerenciadores de redirecionamento que trocam códigos de autorização por tokens de acesso.
 
 As bibliotecas de cliente de APIs do Google para aplicativos do lado do servidor estão disponíveis para as seguintes linguagens:
 
@@ -43,7 +43,7 @@ Dart
 PHP
 Python
 Ruby
-Importante: a biblioteca de cliente da API do Google para JavaScript e o Fazer login com o Google são destinados apenas para processar o OAuth 2.0 no navegador do usuário. Se você quiser usar JavaScript no lado do servidor para gerenciar interações do OAuth 2.0 com o Google, use a biblioteca do Node.js na sua plataforma de back-end.
+Importante: a biblioteca de cliente da API do Google para JavaScript e o Fazer login com o Google são destinados apenas ao processamento do OAuth 2.0 no navegador do usuário. Se você quiser usar JavaScript no lado do servidor para gerenciar interações do OAuth 2.0 com o Google, use a biblioteca do Node.js na sua plataforma de back-end.
 Pré-requisitos
 Ativar as APIs do projeto
 
@@ -64,29 +64,30 @@ Qualquer aplicativo que use o OAuth 2.0 para acessar as APIs do Google precisa t
 Acesse a página Clientes.
 Clique em Criar cliente.
 Selecione o tipo de aplicativo Aplicativo da Web.
+
 Preencha o formulário e clique em Criar. Os aplicativos que usam linguagens e frameworks como PHP, Java, Python, Ruby e .NET precisam especificar URIs de redirecionamento autorizados. Os URIs de redirecionamento são os endpoints para os quais o servidor OAuth 2.0 pode enviar respostas. Esses endpoints precisam seguir as regras de validação do Google.
 
 Para testes, é possível especificar URIs que se referem à máquina local, como http://localhost:8080. Todos os exemplos neste documento usam http://localhost:8080 como o URI de redirecionamento.
 
 Recomendamos que você projete os endpoints de autenticação do seu app para que ele não exponha códigos de autorização a outros recursos na página.
 
-Depois de criar suas credenciais, faça o download do arquivo client_secret.json no Console de APIs. Armazene o arquivo com segurança em um local que só seu aplicativo possa acessar.
+Depois de criar suas credenciais, faça o download do arquivo client_secret.json no Console de APIs. Armazene o arquivo com segurança em um local que só o aplicativo possa acessar.
 
 Importante: não armazene o arquivo client_secret.json em um local acessível ao público. Além disso, se você compartilhar o código-fonte do seu aplicativo, por exemplo, no GitHub, armazene o arquivo client_secret.json fora da árvore de origem para evitar o compartilhamento acidental da chave secreta do cliente.
 
-A chave secreta do cliente do seu aplicativo só vai aparecer depois que você criar o cliente. Não será possível acessar ou fazer o download da chave secreta do cliente novamente. Saiba mais .
+A chave secreta do cliente do aplicativo só será mostrada depois que você criar o cliente. Não será possível acessar ou fazer o download da chave secreta do cliente novamente. Saiba mais.
 
 Identificar escopos de acesso
 
-Os escopos permitem que o aplicativo solicite acesso apenas aos recursos necessários e que os usuários controlem o nível de acesso concedido ao aplicativo. Assim, pode haver uma relação inversa entre o número de escopos solicitados e a probabilidade de receber o consentimento do usuário.
+Os escopos permitem que o aplicativo solicite acesso apenas aos recursos necessários e que os usuários controlem o nível de acesso concedido ao aplicativo. Assim, pode haver uma relação inversa entre o número de escopos solicitados e a probabilidade de obter o consentimento do usuário.
 
 Antes de começar a implementar a autorização do OAuth 2.0, recomendamos que você identifique os escopos que seu app precisará de permissão para acessar.
 
-Também recomendamos que seu aplicativo solicite acesso aos escopos de autorização por um processo de autorização incremental, em que o aplicativo solicita acesso aos dados do usuário no contexto. Essa prática recomendada ajuda os usuários a entender com mais facilidade por que o aplicativo precisa do acesso que está solicitando.
+Também recomendamos que seu aplicativo solicite acesso aos escopos de autorização por um processo de autorização incremental, em que o aplicativo solicita acesso aos dados do usuário no contexto. Essa prática recomendada ajuda os usuários a entender com mais facilidade por que o aplicativo precisa do acesso solicitado.
 
 O documento Escopos da API OAuth 2.0 contém uma lista completa de escopos que podem ser usados para acessar as APIs do Google.
 
-Se o aplicativo público usa escopos que permitem o acesso a determinados dados do usuário, ele precisa passar por um processo de verificação. Se a mensagem app não verificado aparecer na tela ao testar o aplicativo, envie uma solicitação de verificação para removê-la. Saiba mais sobre apps não verificados e confira as respostas para perguntas frequentes sobre a verificação de apps na Central de Ajuda.
+Se o aplicativo público usa escopos que permitem o acesso a determinados dados do usuário, ele precisa passar por um processo de verificação. Se você encontrar a mensagem app não verificado na tela ao testar seu aplicativo, envie uma solicitação de verificação para removê-la. Saiba mais sobre apps não verificados e confira as respostas para perguntas frequentes sobre a verificação de apps na Central de Ajuda.
 Requisitos específicos de idioma
 
 Para executar qualquer um dos exemplos de código neste documento, você precisa de uma Conta do Google, acesso à Internet e um navegador da Web. Se você estiver usando uma das bibliotecas de cliente da API, consulte também os requisitos específicos da linguagem nas seções a seguir.
@@ -115,18 +116,18 @@ As etapas a seguir mostram como seu aplicativo interage com o servidor OAuth 2.0
 A lista a seguir resume essas etapas:
 
 O aplicativo identifica as permissões necessárias.
-O aplicativo redireciona o usuário para o Google com a lista de permissões solicitadas.
-O usuário decide se vai conceder as permissões ao aplicativo.
-Seu aplicativo descobre o que o usuário decidiu.
+Seu aplicativo redireciona o usuário para o Google com a lista de permissões solicitadas.
+O usuário decide se concede as permissões ao aplicativo.
+O aplicativo descobre o que o usuário decidiu.
 Se o usuário conceder as permissões solicitadas, o aplicativo vai recuperar os tokens necessários para fazer solicitações de API em nome do usuário.
 Etapa 1: definir os parâmetros de autorização
 
-A primeira etapa é criar a solicitação de autorização. Essa solicitação define parâmetros que identificam o aplicativo e as permissões que o usuário precisa conceder a ele.
+A primeira etapa é criar o pedido de autorização. Essa solicitação define parâmetros que identificam o aplicativo e as permissões que o usuário precisa conceder a ele.
 
 Se você usa uma biblioteca de cliente do Google para autenticação e autorização do OAuth 2.0, crie e configure um objeto que defina esses parâmetros.
 Se você chamar o endpoint do OAuth 2.0 do Google diretamente, vai gerar um URL e definir os parâmetros nele.
 
-As guias a seguir definem os parâmetros de autorização compatíveis com aplicativos de servidor da Web. Os exemplos específicos de linguagem também mostram como usar uma biblioteca de cliente ou de autorização para configurar um objeto que define esses parâmetros:
+As guias a seguir definem os parâmetros de autorização compatíveis com aplicativos de servidor da Web. Os exemplos específicos de cada linguagem também mostram como usar uma biblioteca de cliente ou de autorização para configurar um objeto que define esses parâmetros:
 
 PHP
 Python
@@ -179,23 +180,23 @@ O servidor de autorização do Google é compatível com os seguintes parâmetro
 Parâmetros
 client_id	Obrigatório
 
-O ID do cliente do aplicativo. Esse valor pode ser encontrado na página Clientes do console do Cloud.
+O ID do cliente do seu aplicativo. Esse valor pode ser encontrado na página Clientes do console do Cloud.
 
 redirect_uri	Obrigatório
 
 Determina para onde o servidor de API redireciona o usuário depois que ele conclui o fluxo de autorização. O valor precisa corresponder exatamente a um dos URIs de redirecionamento autorizados para o cliente OAuth 2.0, que você configurou na página Clientes do Console do Cloud do cliente. Se esse valor não corresponder a um URI de redirecionamento autorizado para o client_id fornecido, você vai receber um erro redirect_uri_mismatch.
 
-O esquema http ou https, as letras maiúsculas e minúsculas e a barra final ('/') precisam corresponder.
+O esquema http ou https, as letras maiúsculas e minúsculas e a barra final ('/') precisam ser iguais.
 
 response_type	Obrigatório
 
 Determina se o endpoint do OAuth 2.0 do Google retorna um código de autorização.
 
-Defina o valor do parâmetro como code para aplicativos de servidor da Web.
+Defina o valor de parâmetro como code para aplicativos de servidor da Web.
 
 scope	Obrigatório
 
-Uma lista delimitada por espaços de escopos que identificam os recursos que seu aplicativo pode acessar em nome do usuário. Esses valores informam a tela de permissão que o Google mostra ao usuário.
+Uma lista de escopos delimitada por espaços que identifica os recursos que seu aplicativo pode acessar em nome do usuário. Esses valores informam a tela de permissão que o Google mostra ao usuário.
 
 Os escopos permitem que o aplicativo solicite acesso apenas aos recursos necessários e que os usuários controlem o nível de acesso concedido ao aplicativo. Assim, há uma relação inversa entre o número de escopos solicitados e a probabilidade de obter o consentimento do usuário.
 
@@ -211,13 +212,13 @@ state	Recomendado
 
 Especifica qualquer valor de string que o aplicativo usa para manter o estado entre a solicitação de autorização e a resposta do servidor de autorização. O servidor retorna o valor exato que você envia como um par name=value no componente de consulta de URL (?) do redirect_uri depois que o usuário consente ou nega a solicitação de acesso do aplicativo.
 
-É possível usar esse parâmetro para várias finalidades, como direcionar o usuário ao recurso correto no aplicativo, enviar nonces e reduzir a falsificação de solicitações entre sites. Como seu redirect_uri pode ser adivinhado, usar um valor state pode aumentar a garantia de que uma conexão de entrada é o resultado de uma solicitação de autenticação. Se você gerar uma string aleatória ou codificar o hash de um cookie ou outro valor que capture o estado do cliente, poderá validar a resposta para garantir que a solicitação e a resposta tenham se originado no mesmo navegador, oferecendo proteção contra ataques como falsificação de solicitação entre sites. Consulte a documentação do OpenID Connect para ver um exemplo de como criar e confirmar um token state.
+É possível usar esse parâmetro para várias finalidades, como direcionar o usuário ao recurso correto no aplicativo, enviar nonces e reduzir a falsificação de solicitação entre sites. Como seu redirect_uri pode ser adivinhado, usar um valor state pode aumentar a garantia de que uma conexão de entrada é o resultado de uma solicitação de autenticação. Se você gerar uma string aleatória ou codificar o hash de um cookie ou outro valor que capture o estado do cliente, será possível validar a resposta para garantir que a solicitação e a resposta tenham se originado no mesmo navegador, oferecendo proteção contra ataques como falsificação de solicitação entre sites. Consulte a documentação do OpenID Connect para ver um exemplo de como criar e confirmar um token state.
 
 Importante: o cliente OAuth precisa impedir a CSRF, conforme indicado na especificação do OAuth2 . Uma maneira de fazer isso é usar o parâmetro state para manter o estado entre a solicitação de autorização e a resposta do servidor de autorização.
 
 include_granted_scopes	Opcional
 
-Permite que os aplicativos usem a autorização incremental para solicitar acesso a outros escopos no contexto. Se você definir o valor desse parâmetro como true e a solicitação de autorização for concedida, o novo token de acesso também vai abranger todos os escopos em que o usuário já concedeu acesso ao aplicativo. Consulte a seção de autorização incremental para ver exemplos.
+Permite que os aplicativos usem a autorização incremental para solicitar acesso a outros escopos no contexto. Se você definir o valor desse parâmetro como true e a solicitação de autorização for concedida, o novo token de acesso também vai abranger todos os escopos que o usuário já tiver concedido ao aplicativo. Consulte a seção de autorização incremental para ver exemplos.
 
 enable_granular_consent	Opcional
 
@@ -242,7 +243,7 @@ consent	Peça o consentimento do usuário.
 select_account	Peça ao usuário para selecionar uma conta.
 Etapa 2: redirecionar para o servidor OAuth 2.0 do Google
 
-Redirecione o usuário para o servidor OAuth 2.0 do Google para iniciar o processo de autenticação e autorização. Normalmente, isso ocorre quando o aplicativo precisa acessar os dados do usuário pela primeira vez. No caso da autorização incremental, essa etapa também ocorre quando o aplicativo precisa acessar recursos adicionais que ele não tem permissão para acessar.
+Redirecione o usuário para o servidor OAuth 2.0 do Google para iniciar o processo de autenticação e autorização. Normalmente, isso ocorre quando o aplicativo precisa acessar os dados do usuário pela primeira vez. No caso da autorização incremental, essa etapa também ocorre quando o aplicativo precisa acessar recursos adicionais para os quais não tem permissão.
 
 PHP
 Python
@@ -254,17 +255,17 @@ $auth_url = $client->createAuthUrl();
 Redirecione o usuário para $auth_url:
 header('Location: ' . filter_var($auth_url, FILTER_SANITIZE_URL));
 
-O servidor OAuth 2.0 do Google autentica o usuário e recebe o consentimento dele para que seu aplicativo acesse os escopos solicitados. A resposta é enviada de volta ao aplicativo usando o URL de redirecionamento que você especificou.
+O servidor OAuth 2.0 do Google autentica o usuário e recebe o consentimento dele para que o aplicativo acesse os escopos solicitados. A resposta é enviada de volta ao aplicativo usando o URL de redirecionamento que você especificou.
 
 Etapa 3: o Google pede o consentimento do usuário
 
-Nesta etapa, o usuário decide se concede ao aplicativo o acesso solicitado. Nessa fase, o Google exibe uma janela de consentimento que mostra o nome do seu aplicativo e os serviços da API do Google que estão solicitando permissão de acesso com as credenciais de autorização do usuário e um resumo dos escopos de acesso a serem concedidos. O usuário pode consentir em conceder acesso a um ou mais escopos solicitados pelo aplicativo ou recusar a solicitação.
+Nesta etapa, o usuário decide se concede ao aplicativo o acesso solicitado. Nessa fase, o Google exibe uma janela de consentimento que mostra o nome do seu aplicativo e os serviços de API do Google que estão solicitando permissão de acesso com as credenciais de autorização do usuário e um resumo dos escopos de acesso a serem concedidos. O usuário pode consentir em conceder acesso a um ou mais escopos solicitados pelo aplicativo ou recusar a solicitação.
 
 Seu aplicativo não precisa fazer nada nesse estágio, enquanto aguarda a resposta do servidor OAuth 2.0 do Google indicando se algum acesso foi concedido. Essa resposta é explicada na próxima etapa.
 
 Erros
 
-As solicitações para o endpoint de autorização do OAuth 2.0 do Google podem mostrar mensagens de erro voltadas ao usuário em vez dos fluxos de autenticação e autorização esperados. Os códigos de erro comuns e as resoluções sugeridas são:
+As solicitações para o endpoint de autorização do OAuth 2.0 do Google podem exibir mensagens de erro voltadas ao usuário em vez dos fluxos de autenticação e autorização esperados. Os códigos de erro comuns e as soluções sugeridas são:
 
 admin_policy_enforced
 
@@ -292,7 +293,7 @@ O cliente OAuth usado para fazer a solicitação foi excluído. A exclusão pode
 
 invalid_grant
 
-Ao atualizar um token de acesso ou usar a autorização incremental, o token pode ter expirado ou sido invalidado. Autentique o usuário novamente e peça o consentimento do usuário para obter novos tokens. Se o erro persistir, verifique se o aplicativo foi configurado corretamente e se você está usando os tokens e parâmetros certos na solicitação. Caso contrário, é possível que a conta do usuário tenha sido excluída ou desativada.
+Ao atualizar um token de acesso ou usar a autorização incremental, o token pode ter expirado ou sido invalidado. Autentique o usuário novamente e peça o consentimento do usuário para obter novos tokens. Se o erro persistir, verifique se o aplicativo foi configurado corretamente e se você está usando os tokens e parâmetros corretos na solicitação. Caso contrário, a conta do usuário pode ter sido excluída ou desativada.
 
 redirect_uri_mismatch
 
@@ -304,15 +305,15 @@ invalid_request
 
 Ocorreu um erro na sua solicitação. Isso pode acontecer por vários motivos:
 
-A solicitação não foi formatada corretamente
+A solicitação não foi formatada corretamente.
 A solicitação não tinha os parâmetros obrigatórios
 A solicitação usa um método de autorização que não é aceito pelo Google. Verificar se a integração do OAuth usa um método recomendado
 Etapa 4: processar a resposta do servidor OAuth 2.0
-Importante: antes de processar a resposta do OAuth 2.0 no servidor, confirme se o state recebido do Google corresponde ao state enviado na solicitação de autorização. Essa verificação ajuda a garantir que o usuário, e não um script malicioso, esteja fazendo a solicitação e reduz o risco de ataques de CSRF.
+Importante: antes de processar a resposta do OAuth 2.0 no servidor, confirme se o state recebido do Google corresponde ao state enviado na solicitação de autorização. Essa verificação ajuda a garantir que o usuário, e não um script malicioso, esteja fazendo a solicitação e reduz o risco de ataques CSRF.
 
 O servidor OAuth 2.0 responde à solicitação de acesso do aplicativo usando o URL especificado na solicitação.
 
-Se o usuário aprovar a solicitação de acesso, a resposta vai conter um código de autorização. Se o usuário não aprovar a solicitação, a resposta vai conter uma mensagem de erro. O código de autorização ou a mensagem de erro retornada ao servidor da Web aparece na string de consulta, como mostrado nos exemplos a seguir:
+Se o usuário aprovar a solicitação de acesso, a resposta vai conter um código de autorização. Se o usuário não aprovar a solicitação, a resposta vai conter uma mensagem de erro. O código de autorização ou a mensagem de erro retornada ao servidor da Web aparece na string de consulta, conforme mostrado nos exemplos a seguir:
 
 Uma resposta de erro:
 
@@ -321,9 +322,10 @@ https://oauth2.example.com/auth?error=access_denied
 Uma resposta de código de autorização:
 
 https://oauth2.example.com/auth?code=4/P7q7W91a-oMsCeLvIaQm6bTrgtp7
+
 Importante: se o endpoint de resposta renderizar uma página HTML, todos os recursos nessa página poderão ver o código de autorização no URL. Os scripts podem ler o URL diretamente, e o URL no cabeçalho HTTP Referer pode ser enviado para qualquer um ou todos os recursos na página.
 
-Considere cuidadosamente se você quer enviar credenciais de autorização para todos os recursos nessa página (especialmente scripts de terceiros, como plug-ins sociais e análises). Para evitar esse problema, recomendamos que o servidor primeiro processe a solicitação e, em seguida, redirecione para outro URL que não inclua os parâmetros de resposta.
+Considere cuidadosamente se você quer enviar credenciais de autorização para todos os recursos nessa página (especialmente scripts de terceiros, como plug-ins sociais e análises). Para evitar esse problema, recomendamos que o servidor primeiro processe a solicitação e depois redirecione para outro URL que não inclua os parâmetros de resposta.
 
 Exemplo de resposta do servidor OAuth 2.0
 
@@ -338,7 +340,7 @@ https://accounts.google.com/o/oauth2/v2/auth?
  redirect_uri=https%3A//developers.google.com/oauthplayground&
  client_id=client_id
 
-Depois de concluir o fluxo do OAuth 2.0, o navegador vai redirecionar você para o OAuth 2.0 Playground, uma ferramenta para testar fluxos do OAuth. Você vai notar que o OAuth 2.0 Playground capturou automaticamente o código de autorização.
+Depois de concluir o fluxo do OAuth 2.0, seu navegador vai redirecionar você para o OAuth 2.0 Playground, uma ferramenta para testar fluxos do OAuth. Você vai notar que o OAuth 2.0 Playground capturou automaticamente o código de autorização.
 
 Etapa 5: trocar o código de autorização por tokens de atualização e acesso
 
@@ -355,7 +357,7 @@ Para trocar um código de autorização por um token de acesso, use o método fe
 $access_token = $client->fetchAccessTokenWithAuthCode($_GET['code']);
 Erros
 
-Ao trocar o código de autorização por um token de acesso, você pode encontrar o seguinte erro em vez da resposta esperada. Os códigos do erro comuns e as resoluções sugeridas estão listados nesta seção.
+Ao trocar o código de autorização por um token de acesso, você pode encontrar o erro a seguir em vez da resposta esperada. Os códigos do erro comuns e as soluções sugeridas estão listados nesta seção.
 
 invalid_grant
 
@@ -365,7 +367,7 @@ Etapa 6: verificar quais escopos os usuários concederam
 
 Ao solicitar várias permissões (escopos), os usuários podem não conceder ao app acesso a todas elas. Seu app precisa verificar quais escopos foram realmente concedidos e lidar de forma adequada com situações em que algumas permissões são negadas, normalmente desativando os recursos que dependem desses escopos negados.
 
-No entanto, há exceções. Os apps do Google Workspace Enterprise com delegação de autoridade em todo o domínio ou marcados como Confiáveis ignoram a tela de permissão granular. Para esses apps, os usuários não vão ver a tela de permissão granular. Em vez disso, o app vai receber todos os escopos solicitados ou nenhum.
+No entanto, há exceções. Os apps do Google Workspace Enterprise com delegação de autoridade em todo o domínio ou marcados como Confiáveis ignoram a tela de permissão detalhada. Nesses apps, os usuários não vão ver a tela de permissão granular. Em vez disso, o app vai receber todos os escopos solicitados ou nenhum.
 
 Para mais informações, consulte Como lidar com permissões granulares.
 
@@ -402,7 +404,7 @@ Faça solicitações ao serviço da API usando a interface fornecida pelo objeto
 $files = $drive->files->listFiles(array());
 Exemplo completo
 
-O exemplo a seguir mostra uma lista de arquivos em formato JSON no Google Drive de um usuário depois que ele se autentica e dá consentimento para o aplicativo acessar os metadados do Drive.
+O exemplo a seguir mostra uma lista de arquivos no formato JSON no Google Drive de um usuário depois que ele se autentica e dá consentimento para o aplicativo acessar os metadados do Drive.
 
 PHP
 Python
@@ -543,7 +545,7 @@ if (isset($_GET['error']))
 ?>
 Regras de validação de URI de redirecionamento
 
-O Google aplica as seguintes regras de validação para redirecionar URIs para ajudar os desenvolvedores a manter os aplicativos seguros. Os URIs de redirecionamento precisam seguir estas regras. Consulte a seção 3 da RFC 3986 para ver a definição de domínio, host, caminho, consulta, esquema e informações do usuário, usados nessas regras.
+O Google aplica as seguintes regras de validação para URIs de redirecionamento para ajudar os desenvolvedores a manter a segurança para aplicativos. Os URIs de redirecionamento precisam seguir estas regras. Consulte a seção 3 da RFC 3986 para ver a definição de domínio, host, caminho, consulta, esquema e informações do usuário, usados nessas regras.
 
 Regras de validação
 Esquema	
@@ -555,7 +557,7 @@ Host
 Os hosts não podem ser endereços IP brutos. Os endereços IP do localhost estão isentos dessa regra.
 
 Domínio	
-Os TLDs (domínios de nível superior) do host precisam pertencer à lista de sufixos públicos.
+Os TLDs de host (domínios de nível superior) precisam pertencer à lista de sufixos públicos.
 Os domínios hospedados não podem ser “googleusercontent.com”.
 Os URIs de redirecionamento não podem conter domínios de encurtamento de URL (por exemplo, goo.gl), a menos que o app seja o proprietário do domínio. Além disso, se um app que possui um domínio de encurtador optar por redirecionar para esse domínio, o URI de redirecionamento precisará conter “/google-callback/” no caminho ou terminar com “/google-callback”.
 
@@ -565,7 +567,7 @@ Os URIs de redirecionamento não podem conter o subcomponente userinfo.
 
 Caminho	
 
-Os URIs de redirecionamento não podem conter uma travessia de caminho (também chamada de retrocesso de diretório), que é representada por um “/..” ou “\..” ou pela codificação de URL deles.
+Os URIs de redirecionamento não podem conter uma travessia de caminho (também chamada de retrocesso de diretório), que é representada por um “/..” ou “\..” ou pela codificação de URL.
 
 Consulta	
 
@@ -586,19 +588,19 @@ No protocolo OAuth 2.0, seu app solicita autorização para acessar recursos, qu
 
 Por exemplo, um app que permite que as pessoas testem faixas de música e criem mixagens pode precisar de poucos recursos no momento do login, talvez apenas o nome da pessoa que está fazendo login. No entanto, para salvar uma mixagem concluída, é necessário ter acesso ao Google Drive. A maioria das pessoas acharia natural se o acesso ao Google Drive fosse solicitado apenas quando o app realmente precisasse dele.
 
-Nesse caso, no momento do login, o app pode solicitar os escopos openid e profile para realizar o login básico e, depois, solicitar o escopo https://www.googleapis.com/auth/drive.file no momento da primeira solicitação para salvar uma combinação.
+Nesse caso, no momento do login, o app pode solicitar os escopos openid e profile para realizar o login básico e, depois, solicitar o escopo https://www.googleapis.com/auth/drive.file no momento da primeira solicitação para salvar uma playlist.
 
-Para implementar a autorização incremental, conclua o fluxo normal para solicitar um token de acesso, mas verifique se a solicitação de autorização inclui escopos concedidos anteriormente. Essa abordagem permite que o app evite gerenciar vários tokens de acesso.
+Para implementar a autorização incremental, conclua o fluxo normal para solicitar um token de acesso, mas verifique se a solicitação de autorização inclui escopos concedidos anteriormente. Essa abordagem evita que o app precise gerenciar vários tokens de acesso.
 
 As regras a seguir se aplicam a um token de acesso recebido de uma autorização incremental:
 
 O token pode ser usado para acessar recursos correspondentes a qualquer um dos escopos incluídos na nova autorização combinada.
-Quando você usa o token de atualização para a autorização combinada para receber um token de acesso, o token de acesso representa a autorização combinada e pode ser usado para qualquer um dos valores de scope incluídos na resposta.
+Quando você usa o token de atualização da autorização combinada para receber um token de acesso, ele representa a autorização combinada e pode ser usado para qualquer um dos valores de scope incluídos na resposta.
 A autorização combinada inclui todos os escopos que o usuário concedeu ao projeto da API, mesmo que as concessões tenham sido solicitadas de clientes diferentes. Por exemplo, se um usuário concedeu acesso a um escopo usando o cliente para computador de um aplicativo e, em seguida, concedeu outro escopo ao mesmo aplicativo por um cliente móvel, a autorização combinada incluiria os dois escopos.
 Se você revogar um token que representa uma autorização combinada, o acesso a todos os escopos dessa autorização em nome do usuário associado será revogado simultaneamente.
 Atenção: se você optar por incluir escopos concedidos, os escopos concedidos anteriormente pelo usuário serão adicionados automaticamente à sua solicitação de autorização. Uma página de aviso ou erro poderá ser exibida se o app não estiver aprovado para solicitar todos os escopos que podem ser retornados na resposta. Consulte Apps não verificados para mais informações.
 
-Os exemplos de código específicos para cada linguagem na Etapa 1: definir o redirecionamento de autorização para o servidor OAuth 2.0 do Google usam a autorização incremental. Os exemplos de código a seguir também mostram o código que você precisa adicionar para usar a autorização incremental.
+Os exemplos de código específicos de linguagem na Etapa 1: definir o redirecionamento de autorização para o servidor OAuth 2.0 do Google usam a autorização incremental. Os exemplos de código a seguir também mostram o código que você precisa adicionar para usar a autorização incremental.
 
 PHP
 Python
@@ -608,14 +610,14 @@ HTTP/REST
 $client->setIncludeGrantedScopes(true);
 Atualizar um token de acesso (acesso off-line)
 
-Os tokens de acesso expiram periodicamente e se tornam credenciais inválidas para uma solicitação de API relacionada. É possível atualizar um token de acesso sem pedir permissão ao usuário (inclusive quando ele não está presente) se você tiver solicitado acesso off-line aos escopos associados ao token.
+Os tokens de acesso expiram periodicamente e se tornam credenciais inválidas para uma solicitação de API relacionada. É possível atualizar um token de acesso sem pedir permissão ao usuário (mesmo quando ele não está presente) se você tiver solicitado acesso off-line aos escopos associados ao token.
 
-Se você usar uma biblioteca de cliente da API do Google, o objeto de cliente vai atualizar o token de acesso conforme necessário, desde que você configure esse objeto para acesso off-line.
-Se você não estiver usando uma biblioteca de cliente, defina o parâmetro de consulta HTTP access_type como offline ao redirecionar o usuário para o servidor OAuth 2.0 do Google. Nesse caso, o servidor de autorização do Google retorna um token de atualização quando você troca um código de autorização por um token de acesso. Em seguida, se o token de acesso expirar (ou em qualquer outro momento), use um token de atualização para receber um novo token de acesso.
+Se você usar uma biblioteca de cliente da API do Google, o objeto do cliente vai atualizar o token de acesso conforme necessário, desde que você configure esse objeto para acesso off-line.
+Se você não estiver usando uma biblioteca de cliente, defina o parâmetro de consulta HTTP access_type como offline ao redirecionar o usuário para o servidor OAuth 2.0 do Google. Nesse caso, o servidor de autorização do Google retorna um token de atualização quando você troca um código de autorização por um token de acesso. Em seguida, se o token de acesso expirar (ou em qualquer outro momento), será possível usar um token de atualização para receber um novo token de acesso.
 
-Solicitar acesso off-line é um requisito para qualquer aplicativo que precise acessar uma API do Google quando o usuário não estiver presente. Por exemplo, um app que realiza serviços de backup ou executa ações em horários predeterminados precisa atualizar o token de acesso quando o usuário não está presente. O estilo de acesso padrão é chamado de online.
+Solicitar acesso off-line é um requisito para qualquer aplicativo que precise acessar uma API do Google quando o usuário não estiver presente. Por exemplo, um app que realiza serviços de backup ou executa ações em horários predeterminados precisa atualizar o token de acesso quando o usuário não está presente. O estilo padrão de acesso é chamado de online.
 
-Os aplicativos da Web do lado do servidor, os aplicativos instalados e os dispositivos recebem tokens de atualização durante o processo de autorização. Os tokens de atualização não costumam ser usados em aplicativos da Web do lado do cliente (JavaScript).
+Os aplicativos da Web do lado do servidor, os aplicativos instalados e os dispositivos recebem tokens de atualização durante o processo de autorização. Os tokens de atualização não são normalmente usados em aplicativos da Web do lado do cliente (JavaScript).
 
 PHP
 Python
@@ -631,9 +633,9 @@ Depois que um usuário concede acesso off-line aos escopos solicitados, você po
 
 Revogação de token
 
-Em alguns casos, um usuário pode querer revogar o acesso concedido a um aplicativo. Para revogar o acesso, o usuário precisa acessar as Configurações da conta. Consulte a seção Remover o acesso de sites ou apps de terceiros com acesso à sua conta no documento de suporte para mais informações.
+Em alguns casos, um usuário pode querer revogar o acesso concedido a um aplicativo. Um usuário pode revogar o acesso acessando as Configurações da conta. Consulte a seção Remover o acesso de sites ou apps de terceiros com acesso à sua conta no documento de suporte para mais informações.
 
-Também é possível que um aplicativo revogue de forma programática o acesso concedido a ele. A revogação programática é importante em casos em que um usuário cancela a inscrição, remove um aplicativo ou os recursos da API exigidos por um app mudaram significativamente. Em outras palavras, parte do processo de remoção pode incluir uma solicitação de API para garantir que as permissões concedidas anteriormente ao aplicativo sejam removidas.
+Também é possível que um aplicativo revogue de forma programática o acesso concedido a ele. A revogação programática é importante quando um usuário cancela uma inscrição, remove um aplicativo ou quando os recursos da API necessários para um app mudam significativamente. Em outras palavras, parte do processo de remoção pode incluir uma solicitação de API para garantir que as permissões concedidas anteriormente ao aplicativo sejam removidas.
 
 PHP
 Python
@@ -645,24 +647,24 @@ Para revogar um token de maneira programática, chame revokeToken():
 
 $client->revokeToken();
 Importante: a revogação remove todos os escopos do OAuth 2.0 concedidos anteriormente a um projeto, invalidando todos os tokens de acesso ou tokens de atualização emitidos para todos os clientes registrados nesse projeto.
-Observação: após uma resposta de revogação bem-sucedida, pode levar algum tempo para que a revogação tenha efeito total.
+Observação: após uma resposta de revogação bem-sucedida, pode levar algum tempo até que a revogação tenha efeito total.
 Acesso baseado no horário
 
-O acesso baseado em tempo permite que um usuário conceda ao app acesso aos dados dele por um período limitado para concluir uma ação. O acesso por tempo limitado está disponível em alguns produtos do Google durante o fluxo de consentimento, permitindo que os usuários concedam acesso por um período limitado. Um exemplo é a API Data Portability, que permite uma transferência única de dados.
+O acesso por tempo permite que um usuário conceda ao app acesso aos dados dele por um período limitado para concluir uma ação. O acesso por tempo limitado está disponível em alguns produtos do Google durante o fluxo de consentimento, permitindo que os usuários concedam acesso por um período limitado. Um exemplo é a API Data Portability, que permite uma transferência única de dados.
 
-Quando um usuário concede ao aplicativo acesso baseado em tempo, o token de atualização expira após a duração especificada. Os tokens de atualização podem ser invalidados antes em circunstâncias específicas. Consulte estes casos para mais detalhes. O campo refresh_token_expires_in retornado na resposta da troca de código de autorização representa o tempo restante até que o token de atualização expire nesses casos.
+Quando um usuário concede ao aplicativo acesso com base no tempo, o token de atualização expira após a duração especificada. Os tokens de atualização podem ser invalidados antes em circunstâncias específicas. Consulte estes casos para mais detalhes. O campo refresh_token_expires_in retornado na resposta da troca de código de autorização representa o tempo restante até que o token de atualização expire nesses casos.
 
 Implementar a Proteção entre Contas
 
 Outra etapa que você deve seguir para proteger as contas dos usuários é implementar a Proteção entre Contas usando o serviço de Proteção entre Contas do Google. Esse serviço permite que você se inscreva para receber notificações de ocorrências de segurança que fornecem informações ao seu aplicativo sobre mudanças importantes na conta do usuário. Em seguida, use as informações para entrar em ação, dependendo de como você decidir responder aos eventos.
 
-Alguns exemplos de tipos de eventos enviados ao seu app pelo serviço de proteção entre contas do Google são:
+Alguns exemplos de tipos de eventos enviados ao seu app pelo Serviço de Proteção entre Contas do Google são:
 
 https://schemas.openid.net/secevent/risc/event-type/sessions-revoked
 https://schemas.openid.net/secevent/oauth/event-type/token-revoked
 https://schemas.openid.net/secevent/risc/event-type/account-disabled
 
-Consulte a página Proteger contas de usuário com a Proteção entre Contas para mais informações sobre como implementar a Proteção entre Contas e conferir a lista completa de eventos disponíveis.
+Consulte a página Proteger contas de usuário com a Proteção entre Contas para saber como implementar esse recurso e conferir a lista completa de eventos disponíveis.
 
 Isso foi útil?
 Envie comentários
@@ -673,4 +675,4 @@ Tente fazer login na sua Conta do Google.
 
 Exceto em caso de indicação contrária, o conteúdo desta página é licenciado de acordo com a Licença de atribuição 4.0 do Creative Commons, e as amostras de código são licenciadas de acordo com a Licença Apache 2.0. Para mais detalhes, consulte as políticas do site do Google Developers. Java é uma marca registrada da Oracle e/ou afiliadas.
 
-Última atualização 2026-10-30 UTC.
+Última atualização 2026-12-10 UTC.

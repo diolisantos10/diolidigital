@@ -1,7 +1,7 @@
 ---
 titulo: "Meta Pixel — instalação e eventos"
 url: https://developers.facebook.com/documentation/meta-pixel/get-started
-capturado_em: 2026-11-08
+capturado_em: 2026-12-28
 hash: c35ec4e1a615482b
 ---
 

@@ -1,8 +1,8 @@
 ---
 titulo: "Anúncio oficial (maio/2026) — AMSA vira 'Marketing API Access Tier': Standard→Limited, Advanced→Full"
 url: https://developers.meta.com/blog/updates-to-ads-management-standard-access-feature/
-capturado_em: 2026-11-08
-hash: 3ddafc192706618c
+capturado_em: 2026-12-28
+hash: 9c4892496fa5eabd
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -64,7 +64,6 @@ Unity
 Unreal Engine
 Android apps
 Horizon
-Meta Spatial SDK
 Wearables
 Facebook Login
 Instagram Platform

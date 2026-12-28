@@ -1,8 +1,8 @@
 ---
 titulo: "Google Drive API — baixar e exportar arquivos"
 url: https://developers.google.com/workspace/drive/api/guides/manage-downloads
-capturado_em: 2026-11-08
-hash: 978aa348784e9bd7
+capturado_em: 2026-12-28
+hash: 60ff5839f2e162cd
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -10,7 +10,7 @@ hash: 978aa348784e9bd7
 
 O Google usa tecnologia de IA na tradução de conteúdos para seu idioma de preferência. As traduções com IA podem ter erros.
 Envie comentários
-Baixar e exportar arquivos
+Baixar e exportar arquivos 
 Nesta página
 Baixar conteúdo do arquivo blob
 Acessar dados de arquivos na memória

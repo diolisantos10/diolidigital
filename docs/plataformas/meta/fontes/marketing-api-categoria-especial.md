@@ -1,8 +1,8 @@
 ---
 titulo: "Marketing API — Special Ad Categories (crédito, emprego, moradia, social)"
 url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/special-ad-category
-capturado_em: 2026-11-08
-hash: 5d6677258ae4f2f5
+capturado_em: 2026-12-28
+hash: 7fd41feb6061b617
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -175,10 +175,10 @@ curl -X GET /
 https://graph.facebook.com/v27.0/act_<CUSTOM_AUDIENCE_ID>?fields=id,is_eligible_for_sac_campaigns&ad_account_id=<AD_ACCOUNT_ID>&special_ad_categories=HOUSING,EMPLOYMENT&special_ad_category_countries=US,UK
 Exemplo de Resposta
 {
-  "id": "23850663569120499"
-  "is_eligible_for_sac_campaigns": false,
-  "__fb_trace_id__": "B6T80EdcZGN",
-  "__www_request_id__": "AcjtQwFivFWy3cTMMlr-DJ3"
+  "id": "23850663569120499"
+  "is_eligible_for_sac_campaigns": false,
+  "__fb_trace_id__": "B6T80EdcZGN",
+  "__www_request_id__": "AcjtQwFivFWy3cTMMlr-DJ3"
 {
 
 Marcos

@@ -1,91 +1,76 @@
 ---
 titulo: "Content Posting API — Get Started (TikTok for Developers)"
 url: https://developers.tiktok.com/doc/content-posting-api-get-started
-capturado_em: 2026-11-08
-hash: 6ea5e09b11c04c94
+capturado_em: 2026-12-28
+hash: 3ffa502273859cef
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
 > este arquivo é a cópia de trabalho da biblioteca. Não edite à mão.
 
-Last updated August 4, 2026
-Get Started - Direct Post
+Last updated December 16, 2026
+Post Content Directly to TikTok
 
-Tip: You can enable email notifications to get our latest product updates.
+This guide shows you how to post videos and photos directly to a user's TikTok profile with Direct Post from the Content Posting API. The user chooses the caption, privacy level, and interaction settings in your app, and the content is posted without the user opening TikTok. To let the user finish the post in TikTok instead, see Upload Content as a Draft.
 
-New: Content Posting API now supports posting photos!
-
-This guide demonstrates how to use the Content Posting API to post content directly to TikTok.
+Until your app passes the Content Posting API audit, every direct post is restricted to private viewing. Test your integration by posting to your own TikTok account.
 
 Prerequisites
+You have a registered app on the Developer Portal.
+The target TikTok user has authorized your app for the video.publish scope, and you have their access token and open ID. To test, use your own TikTok account. Learn how to get a user access token.
+For videos, you have a video file that meets the video requirements, such as an MP4 with H.264 encoding. The file can be on your server, or at a URL on a domain or URL prefix you've verified.
+For photos, you have photo URLs on a verified domain or URL prefix. The photos must meet the photo requirements.
+Add the Content Posting API to your app
 
-To successfully complete this tutorial, you will need the following:
+To post directly, your app needs the Content Posting API product with Direct Post turned on:
 
-A valid video if you want to post videos:
-Ensure you have a video file in one of the supported formats, such as MP4 + H.264, stored on your local machine.
-Alternatively, you can provide the URL of a video from your verified domain or URL prefix. Learn how to verify your domain or URL prefix.
-Learn more about video restrictions.
-A valid photo if you want to post photos:
-You must provide a URL of a photo from your verified domain or URL prefix. Learn how to verify your domain or URL prefix.
-Learn more about photo restrictions.
-A registered app on the TikTok for Developers website.
-Add the Content Posting API product to your app as shown below.
-To enable the direct posting of content on authorized users' profiles, you need to enable the Direct Post configuration for the Content Posting API in your app, as shown below.
-Get approval and authorization of the video.publish scope. Learn more about scopes.
-Your app must be approved for the video.publish scope.
-The target TikTok user must have authorized your app for the video.publish scope.
-The access token and open ID of the TikTok user who authorized your app. Learn how to obtain the access token and open ID.
+On your app page on the Developer Portal, click Add products, then add Content Posting API.
+In the Content Posting API settings, turn on Direct Post.
+Request the video.publish scope for your app. Learn more about scopes.
+Query creator info
 
-Note: All content posted by unaudited clients will be restricted to private viewing mode. Once you have successfully tested your integration, to lift the restrictions on content visibility, your API client must undergo an audit to verify compliance with our Terms of Service.
-
-Post directly to TikTok
-
-This section demonstrates how to successfully post a video or photo to a creator's TikTok account.
-
-Query Creator Info
-
-To initiate a direct post to a creator's account, you must first use the Query Creator Info endpoint to get the target creator's latest information. For more information about why creator information is necessary, refer to these UX guidelines.
+Before every direct post, call Query Creator Info to get the target creator's latest information. Your app must use it to render its export page: show the account the content is posted to, the privacy levels the creator can choose from, and the interaction settings. For the full requirements, see the Content Sharing Guidelines.
 
 Request:
 
 curl --location --request POST 'https://open.tiktokapis.com/v2/post/publish/creator_info/query/' \
---header 'Authorization: Bearer act.example12345Example12345Example' \
+--header 'Authorization: Bearer ACCESS_TOKEN' \
 --header 'Content-Type: application/json; charset=UTF-8'
 
+Replace ACCESS_TOKEN with the user access token of the TikTok user.
+
 Response:
 
-200 OK
-
 {
-   "data":{
-      "creator_avatar_url": "https://lf16-tt4d.tiktokcdn.com/obj/tiktok-open-platform/8d5740ac3844be417beeacd0df75aef1",
-      "creator_username": "tiktok",
-      "creator_nickname": "TikTok Official",
-      "privacy_level_options": ["PUBLIC_TO_EVERYONE", "MUTUAL_FOLLOW_FRIENDS", "SELF_ONLY"] 
-      "comment_disabled": false,
-      "duet_disabled": false,
-      "stitch_disabled": true,
-      "max_video_post_duration_sec": 300
-   },
-    "error": {
-         "code": "ok",
-         "message": "",
-         "log_id": "202210112248442CB9319E1FB30C1073F3"
-     }
+  "data": {
+    "creator_avatar_url": "https://example.com/avatar.jpeg",
+    "creator_username": "example_creator",
+    "creator_nickname": "Example Creator",
+    "privacy_level_options": ["PUBLIC_TO_EVERYONE", "MUTUAL_FOLLOW_FRIENDS", "SELF_ONLY"],
+    "comment_disabled": false,
+    "duet_disabled": false,
+    "stitch_disabled": true,
+    "max_video_post_duration_sec": 300
+  },
+  "error": {
+    "code": "ok",
+    "message": "",
+    "log_id": "202508010000000000000000000000000"
+  }
+}
+
+After the user enters the post's details and explicitly consents to send the content to TikTok, initialize the post. Pass the privacy_level the user chose. It must be one of the returned privacy_level_options. For all response fields, see Query Creator Info.
+
 Post a video
 
-To initiate video upload on TikTok's server, you must invoke the Direct Post Video endpoint. You have the following two options:
+To post a video, initialize the post, send the file if needed, and check the status:
 
-If you have the video file locally, set the source parameter to FILE_UPLOAD in your request.
-If the video is hosted on a URL, set the source parameter to PULL_FROM_URL.
-Example
-
-Example using source=FILE_UPLOAD:
-
-Request:
-
+Initialize the post with Post a Video Directly. Choose a transfer method:
+If the video file is on your server, set source to FILE_UPLOAD.
+If the video is hosted at a URL, set source to PULL_FROM_URL.
+Request with FILE_UPLOAD:
 curl --location 'https://open.tiktokapis.com/v2/post/publish/video/init/' \
---header 'Authorization: Bearer act.example12345Example12345Example' \
+--header 'Authorization: Bearer ACCESS_TOKEN' \
 --header 'Content-Type: application/json; charset=UTF-8' \
 --data-raw '{
   "post_info": {
@@ -97,35 +82,27 @@ curl --location 'https://open.tiktokapis.com/v2/post/publish/video/init/' \
     "video_cover_timestamp_ms": 1000
   },
   "source_info": {
-      "source": "FILE_UPLOAD",
-      "video_size": 50000123,
-      "chunk_size":  10000000,
-      "total_chunk_count": 5
+    "source": "FILE_UPLOAD",
+    "video_size": 50000123,
+    "chunk_size": 10000000,
+    "total_chunk_count": 5
   }
 }'
-
 Response:
-
-200 OK
-
 {
-    "data": {
-        "publish_id": "v_pub_file~v2-1.123456789",
-        "upload_url": "https://open-upload.tiktokapis.com/video/?upload_id=67890&upload_token=Xza123"    
-    },
-    "error": {
-         "code": "ok",
-         "message": "",
-         "log_id": "202210112248442CB9319E1FB30C1073F3"
-     }
+  "data": {
+    "publish_id": "v_pub_file~v2-1.123456789",
+    "upload_url": "https://open-upload.tiktokapis.com/video/?upload_id=67890&upload_token=Xza123"
+  },
+  "error": {
+    "code": "ok",
+    "message": "",
+    "log_id": "202508010000000000000000000000000"
+  }
 }
-
-Example using source=PULL_FROM_URL:
-
-Request:
-
+Request with PULL_FROM_URL:
 curl --location 'https://open.tiktokapis.com/v2/post/publish/video/init/' \
---header 'Authorization: Bearer act.example12345Example12345Example' \
+--header 'Authorization: Bearer ACCESS_TOKEN' \
 --header 'Content-Type: application/json; charset=UTF-8' \
 --data-raw '{
   "post_info": {
@@ -137,100 +114,109 @@ curl --location 'https://open.tiktokapis.com/v2/post/publish/video/init/' \
     "video_cover_timestamp_ms": 1000
   },
   "source_info": {
-      "source": "PULL_FROM_URL",
-      "video_url": "https://example.verified.domain.com/example_video.mp4"
+    "source": "PULL_FROM_URL",
+    "video_url": "https://example.verified.domain.com/example_video.mp4"
   }
 }'
-
 Response:
-
-200 OK
-
 {
-    "data": {
-        "publish_id": "v_pub_url~v2.123456789"  
-    },
-    "error": {
-         "code": "ok",
-         "message": "",
-         "log_id": "202210112248442CB9319E1FB30C1073F4"
-     }
-}
-
-If you are using source=FILE_UPLOAD
-
-Extract the upload_url and publish_id from the response data.
-Send the video from your local filesystem to the extracted upload_url using a PUT request. The video processing will occur asynchronously once the upload is complete.
-curl --location --request PUT 'https://open-upload.tiktokapis.com/upload/?upload_id=67890&upload_token=Xza123' \
---header 'Content-Range: bytes 0-30567099/30567100' \
---header 'Content-Type: video/mp4' \
---data '@/path/to/file/example.mp4'
-
-With the publish_id returned earlier, check for status updates using the Get Post Status endpoint.
-
-curl --location 'https://open.tiktokapis.com/v2/post/publish/status/fetch/' \
---header 'Authorization: Bearer act.example12345Example12345Example' \
---header 'Content-Type: application/json; charset=UTF-8' \
---data '{
+  "data": {
     "publish_id": "v_pub_url~v2.123456789"
-}'
+  },
+  "error": {
+    "code": "ok",
+    "message": "",
+    "log_id": "202508010000000000000000000000000"
+  }
+}
+If the video is 64 MB or smaller, you can send it in one chunk: set chunk_size to the same value as video_size, and total_chunk_count to 1.
+Save the publish_id from the response.
+If you used FILE_UPLOAD, send the video file to the upload_url from the response with a PUT request. The upload_url is valid for 1 hour. TikTok processes the video after it receives the last chunk. For chunking rules, see Transfer Media Files.
+curl --location --request PUT 'UPLOAD_URL' \
+--header 'Content-Range: bytes 0-30567099/30567100' \
+--header 'Content-Length: 30567100' \
+--header 'Content-Type: video/mp4' \
+--data-binary '@/path/to/file/example.mp4'
+Replace UPLOAD_URL with the full upload_url, including its query parameters. For the headers and status codes, see Send a Video File to TikTok.
+Check the status of the post with the publish_id. See Check the post status.
 Post photos
 
-To initiate photo upload on TikTok's server, you must invoke the Content Posting API endpoint.
+To post photos, call Post or Upload Photos with post_mode set to DIRECT_POST and media_type set to PHOTO. The photo endpoint differs from the video endpoint in the following ways:
 
-Note:
-
-There are differences between the photo post endpoint and the existing video post endpoint.
-
-Use /v2/post/publish/content/init/ to upload photos instead of /v2/post/publish/inbox/video/init/
-The post_mode and media_type is required in request.body
-Example
+Photos can be sent only with PULL_FROM_URL. List up to 35 photo URLs in photo_images, and set the cover with photo_cover_index.
+post_info takes a title and a description instead of a single caption.
+You can set auto_add_music to true to add recommended music. The user can change it later in TikTok.
 
 Request:
 
 curl --location 'https://open.tiktokapis.com/v2/post/publish/content/init/' \
---header 'Authorization: Bearer act.example12345Example12345Example' \
---header 'Content-Type: application/json' \
+--header 'Authorization: Bearer ACCESS_TOKEN' \
+--header 'Content-Type: application/json; charset=UTF-8' \
 --data-raw '{
-    "post_info": {
-        "title": "funny cat",
-        "description": "this will be a #funny photo on your @tiktok #fyp",
-        "disable_comment": true,
-        "privacy_level": "PUBLIC_TO_EVERYONE",
-        "auto_add_music": true
-    },
-    "source_info": {
-        "source": "PULL_FROM_URL",
-        "photo_cover_index": 1,
-        "photo_images": [
-            "https://tiktokcdn.com/obj/example-image-01.webp",
-            "https://tiktokcdn.com/obj/example-image-02.webp"
-        ]
-    },
-    "post_mode": "DIRECT_POST",
-    "media_type": "PHOTO"
+  "post_info": {
+    "title": "funny cat",
+    "description": "this will be a #funny photo on your @tiktok #fyp",
+    "disable_comment": true,
+    "privacy_level": "PUBLIC_TO_EVERYONE",
+    "auto_add_music": true
+  },
+  "source_info": {
+    "source": "PULL_FROM_URL",
+    "photo_cover_index": 1,
+    "photo_images": [
+      "https://example.verified.domain.com/example-image-01.webp",
+      "https://example.verified.domain.com/example-image-02.webp"
+    ]
+  },
+  "post_mode": "DIRECT_POST",
+  "media_type": "PHOTO"
 }'
 
 Response:
 
-200 OK
-
 {
-    "data": {
-        "publish_id": "p_pub_url~v2.123456789"
-    },
-    "error": {
-         "code": "ok",
-         "message": "",
-         "log_id": "202210112248442CB9319E1FB30C1073F3"
-     }
+  "data": {
+    "publish_id": "p_pub_url~v2.123456789"
+  },
+  "error": {
+    "code": "ok",
+    "message": "",
+    "log_id": "202508010000000000000000000000000"
+  }
 }
+Optional: Add music to a video
 
+You can add a trending track from TikTok's Commercial Music Library to a direct video post. Get the track's clip ID with Get Popular Tracks, then pass it in post_info.music_sound_info. For the steps, see Add Music to a Direct Post.
+
+Check the post status
+
+TikTok processes the content asynchronously. With the publish_id from the initialize step, check the status:
+
+curl --location 'https://open.tiktokapis.com/v2/post/publish/status/fetch/' \
+--header 'Authorization: Bearer ACCESS_TOKEN' \
+--header 'Content-Type: application/json; charset=UTF-8' \
+--data '{
+  "publish_id": "v_pub_url~v2.123456789"
+}'
+
+When data.status is PUBLISH_COMPLETE, the content is posted. To confirm, open TikTok with the account you posted to and go to its profile. Until your app passes the audit, the post is visible only to that account. To get status changes by webhook instead of polling, see Track Post Status.
+
+Lift the private-viewing restriction
+
+All content that unaudited apps post is restricted to private viewing. After you've tested your integration, request an audit so that TikTok can verify that your app complies with the TikTok for Developers Terms of Service. After your app passes, posts use the privacy level the user chose.
+
+Related
+Track Post Status
+Transfer Media Files
+Post a Video Directly
+Content Sharing Guidelines
 On this page
 Prerequisites
-Post directly to TikTok
-Query Creator Info
+Add the Content Posting API to your app
+Query creator info
 Post a video
-Example
 Post photos
-Example
+Optional: Add music to a video
+Check the post status
+Lift the private-viewing restriction
+Related

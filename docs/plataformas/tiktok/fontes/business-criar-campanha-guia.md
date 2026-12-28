@@ -1,8 +1,8 @@
 ---
 titulo: "Marketing API — Create a Manual Campaign (guia campanha → grupo → anúncio)"
 url: https://business-api.tiktok.com/portal/docs/create-a-campaign-guide/v1.3
-capturado_em: 2026-11-08
-hash: 00db228c8e63460c
+capturado_em: 2026-12-28
+hash: c424679ed468ce57
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -13,6 +13,7 @@ TikTok Social MCP connects AI agents to TikTok’s organic capabilities, helping
 About the Guide
 Overview
 What's New
+Breaking changes and deprecation timeline
 Get Started
 TikTok for Business MCP Server
 TikTok Social MCP Server
@@ -31,19 +32,20 @@ Overview
 Guides
 Mapping between campaign features in TikTok Ads Manager and API configurations
 Campaign
-Create a Manual Campaign
-Copy a Manual Campaign
+Upgraded Smart+ Campaign
 Copy an Upgraded Smart+ Campaign
 Advertising objective
 Reach & Frequency
 TopView
-(To be deprecated) Legacy Smart+ Campaign
-Upgraded Smart+ Campaign
 Dedicated Campaign
 Super Split Test
 Budget
 Promote campaign
 Realtime API
+Customer Lifecycle Strategy
+Create a Manual Campaign
+Copy a Manual Campaign
+(To be deprecated) Legacy Smart+ Campaign
 Ad group
 Ad
 FAQs

@@ -1,14 +1,14 @@
 ---
 titulo: "Business Profile APIs — atributos de local"
 url: https://developers.google.com/my-business/content/attributes?hl=pt-br
-capturado_em: 2026-11-08
-hash: 4c719227fd3025fc
+capturado_em: 2026-12-28
+hash: 145ba3f03170a0a2
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
 > este arquivo é a cópia de trabalho da biblioteca. Não edite à mão.
 
-Adicionar atributos
+Adicionar atributos 
 Nesta página
 Mostrar atributos
 Solicitação

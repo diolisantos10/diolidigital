@@ -1,8 +1,8 @@
 ---
 titulo: "Marketing API — públicos personalizados (custom audiences)"
 url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/guides/custom-audiences
-capturado_em: 2026-11-08
-hash: 9c2cf568fd24958f
+capturado_em: 2026-12-28
+hash: 5c25d2481bc09180
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -542,10 +542,10 @@ Usado para rastrear o carregamento de um lote específico de usuários. É neces
 Você pode adicionar até 10 mil pessoas a um público por vez. Caso queira adicionar mais que isso, divida a sessão em vários lotes com um ID de sessão.
 Exemplo:
 {
-  'session_id':9778993,
-  'batch_seq':10,
-  'last_batch_flag':true,
-  'estimated_num_total':99996
+  'session_id':9778993,
+  'batch_seq':10,
+  'last_batch_flag':true,
+  'estimated_num_total':99996
 }
 
 payload
@@ -613,7 +613,7 @@ COUNTRY
 MADID
 ["hash1", "hash2", ...]
 Exemplo:
-["PHONE", "LN", "FN", "ZIP", "DOBYM"]
+["PHONE", "LN", "FN", "ZIP", "DOBYM"]
 
 data
 matriz JSON

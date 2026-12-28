@@ -1,14 +1,14 @@
 ---
 titulo: "Business Profile APIs — configuração básica (as 8 APIs a habilitar)"
 url: https://developers.google.com/my-business/content/basic-setup?hl=pt-br
-capturado_em: 2026-11-08
-hash: 42e60da67cea7435
+capturado_em: 2026-12-28
+hash: bcf0fd9b02283a52
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
 > este arquivo é a cópia de trabalho da biblioteca. Não edite à mão.
 
-Configuração básica
+Configuração básica 
 Nesta página
 Ativar as APIs
 Ativar uma API

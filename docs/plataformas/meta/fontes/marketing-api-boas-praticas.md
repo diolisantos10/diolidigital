@@ -1,7 +1,7 @@
 ---
 titulo: "Marketing API — boas práticas"
 url: https://developers.facebook.com/docs/marketing-api/best-practices/
-capturado_em: 2026-11-08
+capturado_em: 2026-12-28
 hash: cac03c95a4e9b69d
 ---
 

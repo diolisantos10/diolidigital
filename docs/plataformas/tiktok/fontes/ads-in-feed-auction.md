@@ -1,8 +1,8 @@
 ---
 titulo: "TikTok Auction In-Feed Ads — especificações de criativo (formato, duração, resolução, sem marca d'água)"
 url: https://ads.tiktok.com/help/article/tiktok-auction-in-feed-ads?lang=en
-capturado_em: 2026-11-08
-hash: d2a57534f849bca2
+capturado_em: 2026-12-28
+hash: c58a6ddee88fa4bd
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -46,6 +46,10 @@ In-feed video /
 Standard feed /
 TikTok Auction In-Feed Ads
 Last updated: June 2026
+Key takeaways
+What it is: In-feed auction ads support Spark Ads (Pull) and Non-Spark Ads, with separate specifications for captions, video files, duration, profile photo, account name, and Download Card.
+Key limits: Non-Spark Ads support vertical, horizontal, or square video, up to 10 minutes, file size up to 500 MB, and bitrate of at least 516 kbps.
+What to check: Safe zone requirements vary by video dimension, caption length, and added formats, and anchor ads need the safe zone files with anchor.
 
 In-feed auction ads, such as Spark and Non-Spark have specifications that you're able to select when adding creatives to your TikTok ads.
 
@@ -136,6 +140,14 @@ Ad objective: Applies only to App ads.
 
 Ad Format: Automatically generated and shown immediately after the appearance of the call-to-action content or background color.
 
+Frequently asked questions
+How do Spark Ads and Non-Spark Ads differ for captions and video limits?
+
+Spark Ads (Pull) use captions extracted directly from the organic video, with up to 4 lines displayed including emojis, and video duration has no restrictions. Non-Spark Ads use captions in a uniform white font that can’t be customized, and they do not support clickable links, symbols (@), or hashtags. Non-Spark video duration can be up to 10 minutes.
+
+What video specs apply to Non-Spark Ads?
+When should I use the standard or Arabic safe zone files?
+What happens if I don’t add a profile photo or account name?
 *Was the information helpful?
 Content
 Spark Ads (Pull)

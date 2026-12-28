@@ -1,8 +1,8 @@
 ---
 titulo: "Marketing API — Overview (TikTok API for Business)"
 url: https://business-api.tiktok.com/portal/docs/marketing-api-overview/v1.3
-capturado_em: 2026-11-08
-hash: 1a9ce8f54c9e6721
+capturado_em: 2026-12-28
+hash: 80e773c721b9e910
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -13,6 +13,7 @@ TikTok Social MCP connects AI agents to TikTok’s organic capabilities, helping
 About the Guide
 Overview
 What's New
+Breaking changes and deprecation timeline
 Get Started
 TikTok for Business MCP Server
 TikTok Social MCP Server

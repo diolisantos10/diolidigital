@@ -1,14 +1,14 @@
 ---
 titulo: "Business Profile APIs — posts locais (localPosts)"
 url: https://developers.google.com/my-business/content/posts-data?hl=pt-br
-capturado_em: 2026-11-08
-hash: b6a5ce996cc2f3a8
+capturado_em: 2026-12-28
+hash: 85d1a1b76c5f5e5b
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
 > este arquivo é a cópia de trabalho da biblioteca. Não edite à mão.
 
-Criar postagens no Google
+Criar postagens no Google 
 Nesta página
 Antes de começar
 Postagens de eventos

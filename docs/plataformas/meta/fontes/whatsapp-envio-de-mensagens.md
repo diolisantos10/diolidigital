@@ -1,8 +1,8 @@
 ---
 titulo: "WhatsApp Cloud API — envio de mensagens (janela de 24h, tipos)"
 url: https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages
-capturado_em: 2026-11-08
-hash: 30789618316572fe
+capturado_em: 2026-12-28
+hash: 7a949d61c904132c
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -83,7 +83,7 @@ O valor da propriedade type na carga do corpo indica o tipo de mensagem a ser en
 A propriedade recipient_type pode ser indivudal para mensagens individuais ou group para mensagens em grupo.
 Para saber mais, consulte a documentação da API de Grupos.
 A propriedade to identifica o destinatário pelo número de telefone (ou pela identificação do grupo, no caso de mensagens em grupo). Para identificar um destinatário individual pelo número de identificação do usuário no escopo da empresa (BSUID), use a propriedade recipient. Consulte Enviar a um BSUID.
-Se o token de acesso que você estiver enviando tiver acesso a mais de uma conta de mensagens nesse número de telefone comercial, inclua também uma propriedade messaging_account_id nomeando a conta de mensagens para cobrança e atribuição da mensagem. Se o seu token tiver acesso a mensagens exatamente para uma conta de mensagens no número de telefone, omita o número e a Meta resolverá a conta para você. Consulte Como gerenciar contas de mensagens para ver a regra na íntegra, os casos abrangidos e um exemplo de solicitação.
+Se o token de acesso que você estiver enviando tiver acesso a mais de uma conta de mensagens nesse número de telefone comercial, inclua também uma propriedade messaging_account_id nomeando a conta de mensagens para cobrança e atribuição da mensagem. Se o token tiver acesso a mensagens exatamente para uma conta de mensagens no número de telefone, omita o valor, e a Meta resolverá a conta para você. Consulte Managing messaging accounts para ver a regra na íntegra, os casos abrangidos e um exemplo de solicitação.
 Abaixo, há um pedido para enviar uma mensagem de texto a um usuário do WhatsApp. Observe que type é definido como text, e o objeto text descreve o conteúdo da mensagem:
 curl 'https://graph.facebook.com/v27.0/106540352242922/messages' \
 -H 'Content-Type: application/json' \
@@ -129,18 +129,18 @@ curl 'https://graph.facebook.com/v27.0/106540352242922/messages' \
 }'
 Exemplo de resposta. Ao enviar usando recipient, input é o BSUID que você enviou, user_id é o BSUID do usuário e wa_id é omitido. Se recipient for um BSUID principal, contacts conterá apenas input:
 {
-  "messaging_product": "whatsapp",
-  "contacts": [
-    {
-      "input": "US.13491208655302741918",
-      "user_id": "US.13491208655302741918"
-    }
-  ],
-  "messages": [
-    {
-      "id": "wamid.HBgLMTY0NjcwNDM1OTUVAgARGBI1RjQyNUE3NEYxMzAzMzQ5MkEA"
-    }
-  ]
+  "messaging_product": "whatsapp",
+  "contacts": [
+    {
+      "input": "US.13491208655302741918",
+      "user_id": "US.13491208655302741918"
+    }
+  ],
+  "messages": [
+    {
+      "id": "wamid.HBgLMTY0NjcwNDM1OTUVAgARGBI1RjQyNUE3NEYxMzAzMzQ5MkEA"
+    }
+  ]
 }
 
 Respostas
@@ -206,7 +206,7 @@ US.13491208655302741918
 <PARENT_BUSINESS_SCOPED_USER_ID>
 Cadeia de caracteres
 	
-O BSUID do usuário do WhatsApp, retornado como parent_user_id. Incluído apenas se você tiver enviado a mensagem usando recipient definido como um BSUID e um BSUID principal estiver disponível.
+O BSUID principal do usuário do WhatsApp, retornado como parent_user_id. Incluído apenas se você tiver enviado a mensagem usando recipient definido como um BSUID e um BSUID principal estiver disponível.
 	
 US.ENT.11815799212886844830
 
@@ -221,7 +221,7 @@ Propriedade	Descrição
 
 input
 	
-O BSUID ou o BSUID principal enviado em recipient.
+O BSUID ou o BSUID principal que você enviou em recipient.
 
 wa_id
 	
@@ -276,7 +276,7 @@ Número possivelmente errado
 Número possivelmente errado
 Observação: no Brasil e no México, o prefixo extra adicionado ao número de telefone poderá ser modificado pela API de Nuvem. Esse é um comportamento padrão do sistema e não é considerado um bug.
 Cache de mídia
-Caso esteja usando um link (link) para um ativo de mídia no servidor (em vez do ID (id) de um ativo carregado nos servidores da Meta), a API de Nuvem do WhatsApp armazena em cache interno o ativo por dez minutos. O ativo em cache será reutilizado em pedidos de envio de mensagem subsequentes se o link nas cargas posteriores for o mesmo que o da carga inicial.
+Caso esteja usando um link (link) para um ativo de mídia no servidor (em vez da identificação (id) de um ativo carregado nos servidores da Meta), a API de Nuvem do WhatsApp armazena em cache interno o ativo por dez minutos. O ativo em cache será reutilizado em pedidos de envio de mensagem subsequentes se o link nas cargas posteriores for o mesmo que o da carga inicial.
 Se não quiser que o ativo em cache seja reutilizado em uma mensagem subsequente no período de dez minutos, adicione uma string de consulta aleatória ao link do ativo no novo payload de pedido de envio de mensagem. A API de Nuvem o trata como um novo ativo, obtido do seu servidor, e o armazena em cache por 10 minutos.
 Por exemplo:
 Link do ativo no 1º pedido de envio de mensagem: https://link.to.media/sample.jpg — ativo recuperado, em cache por dez minutos
@@ -294,7 +294,7 @@ Você pode personalizar o TTL padrão para modelos de autenticação e utilidade
 Quando o TTL é excedido: mensagens descartadas
 A plataforma descarta as mensagens que não puderem ser entregues dentro do TTL padrão ou personalizado.
 Se você não receber um webhook de mensagens de status com status definido como delivered antes da expiração do TTL, presuma que a mensagem foi descartada.
-Se você enviar uma mensagem que falha (status definido como failed), pode haver um atraso antes de receber o webhook. Aguarde um tempo antes de presumir que a mensagem foi descartada.
+Se você enviar uma mensagem que falha (status definido como failed), pode haver um atraso no recebimento do webhook. Aguarde um tempo antes de presumir que a mensagem foi descartada.
 Solução de problemas
 Se você está tendo problemas com a entrega de mensagens, consulte Mensagem não entregue.
 Você achou esta página útil?

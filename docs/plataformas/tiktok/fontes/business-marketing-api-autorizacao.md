@@ -1,8 +1,8 @@
 ---
 titulo: "Marketing API — Authorization (fluxo de autorização da conta de anunciante do cliente)"
 url: https://business-api.tiktok.com/portal/docs/authorization/v1.3
-capturado_em: 2026-11-08
-hash: b962e1aee5a43055
+capturado_em: 2026-12-28
+hash: d469bf138033b86a
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -13,6 +13,7 @@ TikTok Social MCP connects AI agents to TikTok’s organic capabilities, helping
 About the Guide
 Overview
 What's New
+Breaking changes and deprecation timeline
 Get Started
 TikTok for Business MCP Server
 TikTok Social MCP Server

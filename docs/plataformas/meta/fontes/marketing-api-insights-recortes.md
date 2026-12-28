@@ -1,8 +1,8 @@
 ---
 titulo: "Marketing API — Insights: breakdowns (recortes)"
 url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/insights/breakdowns
-capturado_em: 2026-11-08
-hash: 1abd744180769d8e
+capturado_em: 2026-12-28
+hash: ff65f65c20e4637a
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -256,11 +256,11 @@ action_values
 A chamada a seguir agrupa os resultados por age e gender.
 Selecionar idioma
 cURL
-curl -G \
-  -d "breakdowns=age,gender" \
-  -d "fields=impressions" \
-  -d "access_token=<ACCESS_TOKEN>" \
-  "https://graph.facebook.com/<API_VERSION>/<AD_CAMPAIGN_ID>/insights"
+curl -G \
+  -d "breakdowns=age,gender" \
+  -d "fields=impressions" \
+  -d "access_token=<ACCESS_TOKEN>" \
+  "https://graph.facebook.com/<API_VERSION>/<AD_CAMPAIGN_ID>/insights"
 
 Mostrar resposta
 Detalhamento do criador de anúncios em parceria
@@ -277,34 +277,34 @@ Os dados para esse detalhamento estão disponíveis a partir de 24 de setembro d
 A chamada a seguir retorna impressões, alcance e cliques no link para uma campanha, agrupados por criador de conteúdo.
 Selecionar idioma
 cURL
-curl -G \
-  -d "breakdowns=pa_creator_ig_handle" \
-  -d "fields=impressions,reach,inline_link_clicks" \
-  -d "access_token=<ACCESS_TOKEN>" \
-  "https://graph.facebook.com//<AD_CAMPAIGN_ID>/insights"
+curl -G \
+  -d "breakdowns=pa_creator_ig_handle" \
+  -d "fields=impressions,reach,inline_link_clicks" \
+  -d "access_token=<ACCESS_TOKEN>" \
+  "https://graph.facebook.com//<AD_CAMPAIGN_ID>/insights"
 
 Mostrar resposta
 A chamada a seguir retorna as métricas de conclusão de vídeo para cada anúncio em uma conta de anúncios, agrupadas pelo criador de conteúdo.
 Selecionar idioma
 cURL
-curl -G \
-  -d "level=ad" \
-  -d "breakdowns=pa_creator_ig_handle" \
-  -d "fields=ad_name,impressions,video_p25_watched_actions,video_p100_watched_actions" \
-  -d "access_token=<ACCESS_TOKEN>" \
-  "https://graph.facebook.com//act_<AD_ACCOUNT_ID>/insights"
+curl -G \
+  -d "level=ad" \
+  -d "breakdowns=pa_creator_ig_handle" \
+  -d "fields=ad_name,impressions,video_p25_watched_actions,video_p100_watched_actions" \
+  -d "access_token=<ACCESS_TOKEN>" \
+  "https://graph.facebook.com//act_<AD_ACCOUNT_ID>/insights"
 
 Mostrar resposta
 Filtrar por criador de conteúdo.
 Para retornar resultados de criadores de conteúdo específicos, use o parâmetro filtering com o campo pa_creator_ig_handle. Os operadores EQUAL, NOT_EQUAL, IN e NOT_IN são compatíveis.
 Selecionar idioma
 cURL
-curl -G \
-  -d "breakdowns=pa_creator_ig_handle" \
-  -d "fields=impressions,reach,inline_link_clicks" \
-  --data-urlencode 'filtering=[{"field":"pa_creator_ig_handle","operator":"IN","value":["@example_creator_a"]}]' \
-  -d "access_token=<ACCESS_TOKEN>" \
-  "https://graph.facebook.com//act_<AD_ACCOUNT_ID>/insights"
+curl -G \
+  -d "breakdowns=pa_creator_ig_handle" \
+  -d "fields=impressions,reach,inline_link_clicks" \
+  --data-urlencode 'filtering=[{"field":"pa_creator_ig_handle","operator":"IN","value":["@example_creator_a"]}]' \
+  -d "access_token=<ACCESS_TOKEN>" \
+  "https://graph.facebook.com//act_<AD_ACCOUNT_ID>/insights"
 
 Detalhamentos por hora
 As estatísticas por hora agora são um detalhamento disponível usando o seguinte detalhamento:
@@ -313,10 +313,10 @@ hourly_stats_aggregated_by_audience_time_zone
 Consulte Como combinar detalhamentos para ver os limites de solicitações com o detalhamento por hora. O detalhamento por hora não é compatível com campos únicos, isto é, que têm os prefixos unique_*, reach ou frequency. Os campos reach e frequency retornarão 0 quando os detalhamentos por hora forem usados.
 Selecionar idioma
 cURL
-curl -G \
--d "fields=impressions" \
--d "breakdowns=hourly_stats_aggregated_by_audience_time_zone" \
--d "access_token=<ACCESS_TOKEN>" \
+curl -G \
+-d "fields=impressions" \
+-d "breakdowns=hourly_stats_aggregated_by_audience_time_zone" \
+-d "access_token=<ACCESS_TOKEN>" \
 "https://graph.facebook.com/<API_VERSION>/<AD_CAMPAIGN_ID>/insights"
 
 Mostrar resposta

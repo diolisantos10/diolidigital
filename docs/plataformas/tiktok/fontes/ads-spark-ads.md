@@ -1,8 +1,8 @@
 ---
 titulo: "Spark Ads — impulsionar post orgânico (do cliente ou de criador) como anúncio; exige código de autorização"
 url: https://ads.tiktok.com/help/article/spark-ads?lang=en
-capturado_em: 2026-11-08
-hash: d05ed9067c822903
+capturado_em: 2026-12-28
+hash: 9db64107e4d5ddfd
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -50,6 +50,10 @@ In-feed video /
 Spark Ads /
 About Spark Ads
 Last updated: June 2026
+Key takeaways
+What it is: Spark Ads is an ad format that uses organic TikTok posts from your own account or from other creators with authorization.
+Why use it: Views, comments, shares, likes, and follows from the promotion are attributed to the original organic post.
+Key limits: Videos can be up to 10 minutes, banned organic posts are rejected, and a post must be unauthorized before it can be deleted.
 
 Spark Ads is a native ad format that allows you to leverage organic TikTok posts and their features in your advertising. Spark Ads use posts from organic TikTok accounts to ensure that all views, comments, shares, likes, and follows gained from boosting the video during the promotion are attributed to your organic posts.
 
@@ -213,6 +217,14 @@ Increase ROAS, along with TikTok’s new value-based optimization tool.
 
 Drive more appointments amongst existing and new audiences.
 
+Frequently asked questions
+Can I run Spark Ads with my own posts or another creator's?
+
+Yes. Spark Ads can use posts from your own TikTok profile or organic posts from other creators when they authorize you to use them. This keeps the ad tied to the original organic post rather than creating a separate non-Spark ad.
+
+What engagement stays connected to the original organic post?
+What limits or requirements should I know before using Spark Ads?
+How are Spark Ads different from non-Spark Ads?
 *Was the information helpful?
 Related Articles
  How to create Spark Ads for Manual and Search Campaigns in TikTok Ads Manager

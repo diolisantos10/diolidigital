@@ -1,14 +1,14 @@
 ---
 titulo: "Business Profile APIs — criar e gerenciar locais"
 url: https://developers.google.com/my-business/content/manage-locations?hl=pt-br
-capturado_em: 2026-11-08
-hash: cdddfe9a4906e271
+capturado_em: 2026-12-28
+hash: 0d854b29217eb8af
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
 > este arquivo é a cópia de trabalho da biblioteca. Não edite à mão.
 
-Gerencie vários locais ao mesmo tempo
+Gerencie vários locais ao mesmo tempo 
 Nesta página
 Tipos de conta
 Conta pessoal

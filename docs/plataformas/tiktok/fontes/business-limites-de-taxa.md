@@ -1,8 +1,8 @@
 ---
 titulo: "TikTok API for Business — Rate limits (limites por app, por anunciante e por endpoint)"
 url: https://business-api.tiktok.com/portal/docs/rate-limits/v1.3
-capturado_em: 2026-11-08
-hash: e905bea901e16463
+capturado_em: 2026-12-28
+hash: 5ad969768fbaf7da
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -13,12 +13,13 @@ TikTok Social MCP connects AI agents to TikTok’s organic capabilities, helping
 About the Guide
 Overview
 What's New
+Breaking changes and deprecation timeline
 Get Started
 Concepts
 Step-by-step workflow
 Rate limits
 App permissions
-(To-be-deprecated) Sandbox accounts
+(Deprecated) Sandbox accounts
 Postman collection
 Estimated integration time
 Need support

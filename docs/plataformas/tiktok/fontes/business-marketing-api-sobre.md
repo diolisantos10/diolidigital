@@ -1,8 +1,8 @@
 ---
 titulo: "About API for Business (o que a Marketing API cobre — Business Help Center)"
 url: https://ads.tiktok.com/help/article/marketing-api?lang=en
-capturado_em: 2026-11-08
-hash: 01bb85dd58ffcb7a
+capturado_em: 2026-12-28
+hash: 06cdada4b46256fa
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -108,7 +108,7 @@ Learn more about the available endpoints from API for Business.
 Related Articles
  About TikTok App Center
  About TikTok App Events SDK
- How to integrate TikTok App Events SDK
+ About TikTok for Business Agentic Hub and MCP Server
 Log in for a personalized experience
 Sign up
 Log in

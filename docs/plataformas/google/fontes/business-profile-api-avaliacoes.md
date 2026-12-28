@@ -1,14 +1,14 @@
 ---
 titulo: "Business Profile APIs — avaliações e respostas (review data)"
 url: https://developers.google.com/my-business/content/review-data?hl=pt-br
-capturado_em: 2026-11-08
-hash: e1897e3ec3e09c9f
+capturado_em: 2026-12-28
+hash: c022d73947dfe1b3
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
 > este arquivo é a cópia de trabalho da biblioteca. Não edite à mão.
 
-Trabalhar com dados de avaliações
+Trabalhar com dados de avaliações 
 Nesta página
 Antes de começar
 Exibir todas as avaliações

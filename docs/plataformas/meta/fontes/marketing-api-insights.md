@@ -1,8 +1,8 @@
 ---
 titulo: "Marketing API — Insights API (visão geral)"
 url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/insights
-capturado_em: 2026-11-08
-hash: fdabfd7f62ed17c1
+capturado_em: 2026-12-28
+hash: 7c62f384dbac4092
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -78,32 +78,32 @@ curl -G \
 "https://graph.facebook.com/v27.0/<CAMPAIGN_ID>/insights"
 Exemplo de resposta
 {
-  "data": [
-    {
-      "clicks": "7346",
-      "date_start": "2025-04-06",
-      "date_stop": "2025-04-12",
-      "gender": "female"
-    },
-    {
-      "clicks": "3788",
-      "date_start": "2025-04-06",
-      "date_stop": "2025-04-12",
-      "gender": "male"
-    },
-    {
-      "clicks": "79",
-      "date_start": "2025-04-06",
-      "date_stop": "2025-04-12",
-      "gender": "unknown"
-    },
-  ],
-  "paging": {
-    "cursors": {
-    "before": "MAZDZD",
-    "after": "MAZDZD"
-    }
-  }
+  "data": [
+    {
+      "clicks": "7346",
+      "date_start": "2025-04-06",
+      "date_stop": "2025-04-12",
+      "gender": "female"
+    },
+    {
+      "clicks": "3788",
+      "date_start": "2025-04-06",
+      "date_stop": "2025-04-12",
+      "gender": "male"
+    },
+    {
+      "clicks": "79",
+      "date_start": "2025-04-06",
+      "date_stop": "2025-04-12",
+      "gender": "unknown"
+    },
+  ],
+  "paging": {
+    "cursors": {
+    "before": "MAZDZD",
+    "after": "MAZDZD"
+    }
+  }
 }
 
 Saiba mais

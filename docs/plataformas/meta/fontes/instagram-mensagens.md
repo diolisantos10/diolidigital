@@ -1,8 +1,8 @@
 ---
 titulo: "Instagram — Messaging API (mensagens diretas)"
 url: https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/messaging-api
-capturado_em: 2026-11-08
-hash: c3b483d99edec207
+capturado_em: 2026-12-28
+hash: 543b1bfa791f66ef
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -220,8 +220,8 @@ curl -X POST "https://graph.instagram.com/v27.0/<IG_ID>/messages"
 Exemplo de resposta da API para mensagem enviada com sucesso
 Se o processo for bem-sucedido, o app receberá a seguinte resposta JSON:
 {
-  "recipient_id": "IGSID",
-  "message_id": "MESSAGE-ID"
+  "recipient_id": "IGSID",
+  "message_id": "MESSAGE-ID"
 }
 
 Enviar áudio, vídeo ou arquivo
@@ -324,8 +324,8 @@ curl -X POST "https://graph.instagram.com/v27.0/<IG_ID>/messages"
 Exemplo de resposta de API
 Se o processo for bem-sucedido, o app receberá a seguinte resposta JSON com as identificações do destinatário e da mensagem:
 {
-  "recipient_id": "IGSID",
-  "message_id": "MESSAGE-ID"
+  "recipient_id": "IGSID",
+  "message_id": "MESSAGE-ID"
 }
 
 Próximas etapas

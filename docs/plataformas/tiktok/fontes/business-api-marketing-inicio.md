@@ -1,8 +1,8 @@
 ---
 titulo: "Get started for Marketing API (LACUNA: a página de \"get started\" do portal continua quase vazia ao headless; usar business-marketing-api-visao-geral)"
 url: https://business-api.tiktok.com/portal/docs/marketing-api-get-started/v1.3
-capturado_em: 2026-11-08
-hash: fabd9ac8f68985db
+capturado_em: 2026-12-28
+hash: 01a88a3c5db0e152
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -13,6 +13,7 @@ TikTok Social MCP connects AI agents to TikTok’s organic capabilities, helping
 About the Guide
 Overview
 What's New
+Breaking changes and deprecation timeline
 Get Started
 TikTok for Business MCP Server
 TikTok Social MCP Server

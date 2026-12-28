@@ -1,18 +1,19 @@
 ---
 titulo: "Marketing API — API Reference (índice completo dos endpoints v1.3)"
 url: https://business-api.tiktok.com/portal/docs/api-reference/v1.3
-capturado_em: 2026-11-08
-hash: 3065e4af3f8b9901
+capturado_em: 2026-12-28
+hash: fb7db7441a4b4128
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
 > este arquivo é a cópia de trabalho da biblioteca. Não edite à mão.
 
-manual_flow_sunset
-social_mcp_release
+Starting January 1, 2027, /campaign/create/ , /campaign/copy/task/create/, /adgroup/create/, /ad/create/, and /ad/aco/create/ will no longer support creating or copying non-Search Legacy Manual Flow campaigns, or creating ad groups or ads under them, for Sales, App Promotion, and Lead Generation objectives. Please migrate affected workflows to the Upgraded Smart+ APIs as soon as possible.
+TikTok Social MCP connects AI agents to TikTok’s organic capabilities, helping brands streamline community management and turn social insights into better content decisions. Try out！
 About the Guide
 Overview
 What's New
+Breaking changes and deprecation timeline
 Get Started
 TikTok for Business MCP Server
 TikTok Social MCP Server
@@ -58,7 +59,7 @@ Catalog Diagnostics
 Catalog Insights
 Change Log
 Creative Pre-review
-Creative Portfolios
+Creative Portfolios and end cards
 Creative Reports
 Creative Tools
 Custom Conversions
@@ -77,7 +78,6 @@ Mentions
 Music
 Negative Keywords
 Page
-Pangle
 Playable Ads
 Reach & Frequency
 Reporting
@@ -90,6 +90,7 @@ Spark Ads Using Authorized Posts
 Super Split Test
 Subscription
 Terms
+TikTok Ad Network
 TikTok One
 TikTok Store
 Tools
@@ -1139,6 +1140,14 @@ BC Assets
 
 -
 	
+/bc/industry/get/
+	
+Get industries for ad account creation.
+	
+Ad Account Management > Business Center > Create Ad Account
+
+-
+	
 /bc/advertiser/create/
 	
 Create an ad account under a Business Center.
@@ -1190,6 +1199,14 @@ Ad Account Management > Business Center > Create Ad Account
 /bc/advertiser/unionpay_info/submit/
 	
 Submit UnionPay verification for a business license.
+	
+Ad Account Management > Business Center > Create Ad Account
+
+-
+	
+/bc/advertiser/access/request/create/
+	
+Request access to an ad account from a Business Center.
 	
 Ad Account Management > Business Center > Create Ad Account
 
@@ -2366,7 +2383,7 @@ Get the result of a creative pre-review task.
 	
 Creative Management > Creative Pre-review
 
-Creative Portfolios
+Creative Portfolios and end cards
 	
 -
 	
@@ -2378,7 +2395,7 @@ Creative Portfolios
 	
 /creative/portfolio/create/
 	
-Create a portfolio.
+Create a portfolio or an end card.
 	
 Creative Management > Creative Recommendation > CTA Recommendation
 
@@ -2386,7 +2403,7 @@ Creative Management > Creative Recommendation > CTA Recommendation
 	
 /creative/portfolio/get/
 	
-Get a portfolio by ID.
+Get a portfolio or an end card by ID.
 	
 Creative Management > Creative Recommendation > CTA Recommendation
 
@@ -2394,7 +2411,7 @@ Creative Management > Creative Recommendation > CTA Recommendation
 	
 /creative/portfolio/list/
 	
-Get portfolios within an ad account.
+Get portfolios and end cards within an ad account.
 	
 Creative Management > Creative Recommendation > CTA Recommendation
 
@@ -2402,9 +2419,25 @@ Creative Management > Creative Recommendation > CTA Recommendation
 	
 /creative/portfolio/delete/
 	
-Delete portfolios.
+Delete portfolios or end cards.
 	
 Creative Management > Creative Recommendation > CTA Recommendation
+
+-
+	
+/file/html/upload/
+	
+Upload an HTML end card file.
+	
+Creative Management > Creative tool
+
+-
+	
+/file/html/get/
+	
+Get the statuses of HTML end card files.
+	
+Creative Management > Creative tool
 
 Creative reports
 	
@@ -3042,6 +3075,14 @@ Ads Management > Campaign > Create and Update Campaigns
 
 -
 	
+/campaign/gmv_max/status/update/
+	
+Update the status of a GMV Max Campaign.
+	
+Ads Management > Campaign > Create and Update Campaigns
+
+-
+	
 /gmv_max/bid/recommend/
 	
 Get the recommended GMV Max ROI target and budget.
@@ -3468,7 +3509,7 @@ No permission needed
 	
 /open_mcp/{server}/oauth/register/
 	
-Register a client application.
+Register a client application for TikTok for Business MCP server.
 	
 No permission needed
 
@@ -3476,7 +3517,7 @@ No permission needed
 	
 /portal/mcp-tt4b-authorize/
 	
-Request user authorization.
+Request user authorization for TikTok for Business MCP server.
 	
 No permission needed
 
@@ -3484,7 +3525,7 @@ No permission needed
 	
 /open_mcp/{server}/oauth/token/
 	
-Exchange an MCP authorization code for tokens.
+Exchange a TikTok for Business MCP authorization code for tokens.
 	
 No permission needed
 
@@ -3492,7 +3533,7 @@ No permission needed
 	
 /open_mcp/{server}/oauth/token/
 	
-Refresh an MCP access token.
+Refresh a TikTok for Business MCP access token.
 	
 No permission needed
 
@@ -3500,7 +3541,47 @@ No permission needed
 	
 /open_mcp/{server}/oauth/revoke/
 	
-Revoke an MCP token.
+Revoke a TikTok for Business MCP token.
+	
+No permission needed
+
+-
+	
+/open_mcp/{server}/oauth/tiktok/register/
+	
+Register a client application for TikTok Social MCP server.
+	
+No permission needed
+
+-
+	
+/open_mcp/{server}/oauth/tiktok/authorize/
+	
+Request user authorization for TikTok Social MCP server.
+	
+No permission needed
+
+-
+	
+/open_mcp/{server}/oauth/tiktok/token/
+	
+Exchange a TikTok Social MCP authorization code for tokens.
+	
+No permission needed
+
+-
+	
+/open_mcp/{server}/oauth/tiktok/token/
+	
+Refresh a TikTok Social MCP access token.
+	
+No permission needed
+
+-
+	
+/open_mcp/{server}/oauth/tiktok/revoke/
+	
+Revoke a TikTok Social MCP token.
 	
 No permission needed
 
@@ -3719,38 +3800,6 @@ No permission needed.
 Renew a TIP Editor SDK access token.
 	
 No permission needed.
-
-Pangle
-	
--
-	
--
-	
--
-
--
-	
-/pangle_block_list/get/
-	
-Get Pangle block list.
-	
-Ad Account Management > Pangle Block List Management > Pangle Block List Management
-
--
-	
-/pangle_block_list/update/
-	
-Update Pangle block list.
-	
-Ad Account Management > Pangle Block List Management > Pangle Block List Management
-
--
-	
-/pangle_audience_package/get/
-	
-Get the audience for Pangle placement.
-	
-Ad Account Management > Pangle Audience Packages > Pangle Audience Packages
 
 Playable ads
 	
@@ -4098,6 +4147,14 @@ Ads Management > Read Campaigns
 
 -
 	
+/smart_plus/campaign/quota/get/
+	
+Get the dynamic quota on Upgraded Smart+ Campaigns.
+	
+Ads Management > Read Campaigns
+
+-
+	
 /smart_plus/adgroup/get/
 	
 Get Upgraded Smart+ Ad Groups.
@@ -4175,6 +4232,22 @@ Ads Management > Ad > Create and Update Ads
 Disable or enable creatives in an Upgraded Smart+ Ad.
 	
 Ads Management > Ad > Create and Update Ads
+
+-
+	
+/smart_plus/creative/auto_select/get/
+	
+Get recommended creatives for an Upgraded Smart+ Ad Group.
+	
+Ads Management > Ad > Read ads
+
+-
+	
+/smart_plus/ad/creative/get/
+	
+Get creatives in an Upgraded Smart+ Ad.
+	
+Ads Management > Ad > Read ads
 
 -
 	
@@ -4407,6 +4480,38 @@ Ad Account Management > Terms and Agreements > Terms and Agreements
 This interface confirms the signing status of an agreement.
 	
 Ad Account Management > Terms and Agreements > Terms and Agreements
+
+TikTok Ad Network
+	
+-
+	
+-
+	
+-
+
+-
+	
+/pangle_block_list/get/
+	
+Get the TikTok Ad Network block list.
+	
+Ad Account Management > Pangle Block List Management > Pangle Block List Management
+
+-
+	
+/pangle_block_list/update/
+	
+Update the TikTok Ad Network block list.
+	
+Ad Account Management > Pangle Block List Management > Pangle Block List Management
+
+-
+	
+/pangle_audience_package/get/
+	
+Get the TikTok Ad Network audience packages.
+	
+Ad Account Management > Pangle Audience Packages > Pangle Audience Packages
 
 TikTok One
 	
@@ -4989,6 +5094,30 @@ Ads management > Ad group > Read Ad Groups
 Create, update, or delete a rule set within an ad account.
 	
 Ads management > Ad group > Create and update ad groups
+
+-
+	
+/tool/attribution_window/
+	
+Get available attribution windows and event count by different settings.
+	
+Ads management > Ad group > Read ad groups
+
+-
+	
+/incentive/coupon/get/
+	
+Get new advertiser incentive coupons for an ad account.
+	
+Incentive > Incentive
+
+-
+	
+/incentive/rebate/package/get/
+	
+Get performance protection offers for an account.
+	
+Incentive > Incentive
 
 User
 	

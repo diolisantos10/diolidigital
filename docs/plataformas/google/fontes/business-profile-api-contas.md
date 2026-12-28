@@ -1,14 +1,14 @@
 ---
 titulo: "Business Profile APIs — contas e grupos de localização"
 url: https://developers.google.com/my-business/content/accounts?hl=pt-br
-capturado_em: 2026-11-08
-hash: 1e6a8637aa78e56a
+capturado_em: 2026-12-28
+hash: 29705a9842712da6
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
 > este arquivo é a cópia de trabalho da biblioteca. Não edite à mão.
 
-Contas
+Contas 
 Nesta página
 Tipos de conta do Perfil da empresa
 Conta pessoal

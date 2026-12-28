@@ -1,14 +1,14 @@
 ---
 titulo: "Developer Guidelines (TikTok for Developers)"
 url: https://developers.tiktok.com/doc/our-guidelines-developer-guidelines
-capturado_em: 2026-11-08
-hash: cc0a3840dcbb643e
+capturado_em: 2026-12-28
+hash: 2de50abe4b2d75b3
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
 > este arquivo é a cópia de trabalho da biblioteca. Não edite à mão.
 
-Last updated August 4, 2026
+Last updated November 30, 2026
 Developer Guidelines
 
 We are excited that you are seeking to integrate your app with TikTok. As developers, you can help us inspire creativity and bring joy by providing awesome experiences for TikTok users. This page provides guidelines for you to better understand our integration processes and requirements.

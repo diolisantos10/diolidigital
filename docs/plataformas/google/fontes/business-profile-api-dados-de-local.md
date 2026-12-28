@@ -1,14 +1,14 @@
 ---
 titulo: "Business Profile APIs — trabalhar com dados de ficha/local"
 url: https://developers.google.com/my-business/content/location-data?hl=pt-br
-capturado_em: 2026-11-08
-hash: 3edef2303aa3b272
+capturado_em: 2026-12-28
+hash: 2ae2e0fe21a695d3
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
 > este arquivo é a cópia de trabalho da biblioteca. Não edite à mão.
 
-Trabalhar com dados de local
+Trabalhar com dados de local 
 Nesta página
 Antes de começar
 Criar uma unidade

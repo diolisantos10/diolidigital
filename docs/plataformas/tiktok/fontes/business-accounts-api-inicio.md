@@ -1,8 +1,8 @@
 ---
 titulo: "Accounts API — Get started (pré-requisitos antes da primeira chamada)"
 url: https://business-api.tiktok.com/portal/docs/get-started/v1.3
-capturado_em: 2026-11-08
-hash: 0e0b025342b581e4
+capturado_em: 2026-12-28
+hash: ce61bf09631f0bc0
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -13,6 +13,7 @@ TikTok Social MCP connects AI agents to TikTok’s organic capabilities, helping
 About the Guide
 Overview
 What's New
+Breaking changes and deprecation timeline
 Get Started
 TikTok for Business MCP Server
 TikTok Social MCP Server

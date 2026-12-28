@@ -1,8 +1,8 @@
 ---
 titulo: "Tipos de token de acesso — usuário, app, página, cliente"
 url: https://developers.facebook.com/documentation/facebook-login/guides/access-tokens
-capturado_em: 2026-11-08
-hash: 1a855d378e1d6291
+capturado_em: 2026-12-28
+hash: 9049629ea7d83a55
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -76,15 +76,15 @@ Para gerar um token de acesso do app, você precisará:
 A identificação do app
 Sua chave secreta do app
 Exemplo de código
-curl -X GET "https://graph.facebook.com/oauth/access_token
-  ?client_id={your-app-id}
-  &client_secret={your-app-secret}
-  &grant_type=client_credentials"
+curl -X GET "https://graph.facebook.com/oauth/access_token
+  ?client_id={your-app-id}
+  &client_secret={your-app-secret}
+  &grant_type=client_credentials"
 
 Essa chamada retorna um token de acesso do app que você pode usar no lugar de um token de acesso de usuário para fazer chamadas de API. Nunca codifique tokens de acesso do app no código do cliente ou em binários do app. Isso expõe a chave secreta do app e dá a qualquer pessoa que carregar sua página da web ou descompilar o app acesso total para modificá-lo. Use tokens de acesso do app somente em chamadas de servidor para servidor.
 Importante: esta solicitação usa a chave secreta do seu app. Por isso, ela só deve ser feita usando o código do lado do servidor. Nunca compartilhe a chave secreta do app com ninguém.
 Há um outro método para fazer chamadas para a Graph API que não exige o uso de um token de acesso do app gerado. Basta passar o ID e a chave secreta do seu app como o parâmetro access_token ao fazer uma chamada:
-curl -i -X GET "https://graph.facebook.com/{api-endpoint}&access_token={your-app_id}|{your-app_secret}"
+curl -i -X GET "https://graph.facebook.com/{api-endpoint}&access_token={your-app_id}|{your-app_secret}"
 
 Para escolher entre usar um token de acesso gerado ou esse método, você precisa considerar o local onde ocultou a chave secreta do app.
 Tokens de acesso à Página

@@ -1,14 +1,14 @@
 ---
 titulo: "Business Profile APIs — implementar OAuth"
 url: https://developers.google.com/my-business/content/implement-oauth?hl=pt-br
-capturado_em: 2026-11-08
-hash: dbbd71522caa1741
+capturado_em: 2026-12-28
+hash: 86f517048d05cf8d
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
 > este arquivo é a cópia de trabalho da biblioteca. Não edite à mão.
 
-Implemente o OAuth com APIs do Perfil da Empresa
+Implemente o OAuth com APIs do Perfil da Empresa 
 Nesta página
 Acessar a API com o OAuth 2.0
 Configurar o OAuth e a tela de permissão

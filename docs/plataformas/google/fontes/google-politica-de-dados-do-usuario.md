@@ -1,14 +1,14 @@
 ---
 titulo: "Google — Política de dados do usuário dos Serviços de API"
 url: https://developers.google.com/terms/api-services-user-data-policy?hl=pt-br
-capturado_em: 2026-11-08
-hash: 11099e009f069573
+capturado_em: 2026-12-28
+hash: c8f7deb328702a45
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
 > este arquivo é a cópia de trabalho da biblioteca. Não edite à mão.
 
-Google API Services User Data Policy
+Google API Services User Data Policy 
 Nesta página
 Accurately represent your identity and intent
 Be transparent about the data you access with clear and prominent privacy disclosures

@@ -1,8 +1,8 @@
 ---
 titulo: "Pages API — publicações (criar, ler, apagar posts)"
 url: https://developers.facebook.com/documentation/pages-api/posts
-capturado_em: 2026-11-08
-hash: 3293aa62389cb760
+capturado_em: 2026-12-28
+hash: 8f333509cbd6cb29
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -56,23 +56,23 @@ Caso a solicitação seja bem-sucedida, o app receberá a resposta JSON a seguir
 }
 Adicionar direcionamento de público
 Para limitar quem pode ver um post da Página, você pode adicionar o objeto . geo_locations ou o parâmetro feed_targeting. geo_locations à sua solicitação POST.
--d '{
-      ...
-      "targeting": {
-        "geo_locations": {
-          "countries": [
-            "CA"
-          ],
-          "cities": [
-            {
-              "key": "296875",
-              "name": "Toronto"
-            }
-          ]
-        }
-      },
-      ...
-    }'
+-d '{
+      ...
+      "targeting": {
+        "geo_locations": {
+          "countries": [
+            "CA"
+          ],
+          "cities": [
+            {
+              "key": "296875",
+              "name": "Toronto"
+            }
+          ]
+        }
+      },
+      ...
+    }'
 
 Solução de problemas
 Em alguns casos, usar um país e uma região dele causará o erro: "Há sobreposição de algumas das suas localizações. Experimente remover uma localização." Nesses casos, direcione para a região ou o país, dependendo da cobertura que você quer.
@@ -100,13 +100,13 @@ Texto formatado para facilitar a leitura. Substitua os valores em negrito e itá
 curl -i -X GET "https://graph.facebook.com/v27.0/page_id/feed"
 Caso a solicitação seja bem-sucedida, o app receberá a seguinte resposta JSON com uma matriz de objetos, incluindo a identificação, o horário de criação e o conteúdo de cada post da sua Página:
 {
-  "data": [
-    {
-      "created_time": "2019-01-02T18:31:28+0000",
-      "message": "This is my test post on my Page.",
-      "id": "page_post_id"
-    }
-  ],
+  "data": [
+    {
+      "created_time": "2019-01-02T18:31:28+0000",
+      "message": "This is my test post on my Page.",
+      "id": "page_post_id"
+    }
+  ],
 ...
 }
 
@@ -126,7 +126,7 @@ curl -X POST "https://graph.facebook.com/v27.0/page_post_id" \
          }'
 Se o processo for bem-sucedido, o app receberá a resposta JSON a seguir, com success definido como verdadeiro:
 {
-  "success": true
+  "success": true
 }
 
 Limitações
@@ -138,7 +138,7 @@ Texto formatado para facilitar a leitura. Substitua os valores em negrito e itá
 curl -i -X DELETE "https://graph.facebook.com/v27.0/page_post_id"
 Se o processo for bem-sucedido, o app receberá a resposta JSON a seguir, com success definido como true:
 {
-  "success": true
+  "success": true
 }
 
 Próximas etapas

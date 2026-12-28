@@ -1,14 +1,14 @@
 ---
 titulo: "Business Profile APIs — gerenciar verificação de local"
 url: https://developers.google.com/my-business/content/manage-verification?hl=pt-br
-capturado_em: 2026-11-08
-hash: b29a77943c64faae
+capturado_em: 2026-12-28
+hash: 02e4665ee846cbad
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
 > este arquivo é a cópia de trabalho da biblioteca. Não edite à mão.
 
-Gerenciar a verificação
+Gerenciar a verificação 
 Nesta página
 Ver o estado atual
 Buscar opções de verificação

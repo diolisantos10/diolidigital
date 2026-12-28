@@ -1,14 +1,14 @@
 ---
 titulo: "Business Profile APIs — notificações via Pub/Sub"
 url: https://developers.google.com/my-business/content/notification-setup?hl=pt-br
-capturado_em: 2026-11-08
-hash: 6c1eef2dc418b552
+capturado_em: 2026-12-28
+hash: 506d537cf108a712
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
 > este arquivo é a cópia de trabalho da biblioteca. Não edite à mão.
 
-Gerenciar as notificações em tempo real
+Gerenciar as notificações em tempo real 
 Nesta página
 Antes de começar
 Configuração do Cloud Pub/Sub

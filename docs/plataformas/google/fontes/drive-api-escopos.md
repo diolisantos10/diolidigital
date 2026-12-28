@@ -1,8 +1,8 @@
 ---
 titulo: "Google Drive API — escopos de OAuth (drive.file, sensíveis, restritos)"
 url: https://developers.google.com/workspace/drive/api/guides/api-specific-auth
-capturado_em: 2026-11-08
-hash: 2c1b05d72af535d3
+capturado_em: 2026-12-28
+hash: 9b965b9f4678e2eb
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -10,7 +10,7 @@ hash: 2c1b05d72af535d3
 
 O Google usa tecnologia de IA na tradução de conteúdos para seu idioma de preferência. As traduções com IA podem ter erros.
 Envie comentários
-Escolher escopos da API Google Drive
+Escolher escopos da API Google Drive 
 Nesta página
 Configurar o OAuth 2.0 para autorização
 Escopos da API Drive

@@ -1,8 +1,8 @@
 ---
 titulo: "Webhooks — visão geral (configuração, verificação, entrega)"
 url: https://developers.facebook.com/docs/graph-api/webhooks/
-capturado_em: 2026-11-08
-hash: 9897167852e1be6b
+capturado_em: 2026-12-28
+hash: 659a95b84600c565
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -71,7 +71,7 @@ Lembre-se de que o comportamento do modo de desenvolvimento é diferente para ev
 
 Configuração
 
-Para usar Webhooks, você precisará configurar um ponto de extremidade em um servidor seguro (HTTPS). Depois, adicione e configure o produto Webhooks no painel do seu app. O restante da documentação explica como concluir essas duas etapas.
+Para usar Webhooks, você precisará configurar um endpoint em um servidor seguro (HTTPS). Depois, adicione e configure o produto Webhooks no painel do seu app. O restante da documentação explica como concluir essas duas etapas.
 
 Tudo pronto? Vamos começar!
 

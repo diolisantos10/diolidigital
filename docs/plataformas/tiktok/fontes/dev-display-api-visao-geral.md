@@ -1,14 +1,14 @@
 ---
 titulo: "Display API — Overview (/v2/user/info/, /v2/video/list/, /v2/video/query/)"
 url: https://developers.tiktok.com/doc/display-api-overview
-capturado_em: 2026-11-08
-hash: c22758b93f4a42b4
+capturado_em: 2026-12-28
+hash: 086a218d79d90c48
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
 > este arquivo é a cópia de trabalho da biblioteca. Não edite à mão.
 
-Last updated August 4, 2026
+Last updated November 26, 2026
 Overview
 
 The Display API contains a set of HTTP-based APIs that your product can use to display a TikTok creator's videos and their profile information.

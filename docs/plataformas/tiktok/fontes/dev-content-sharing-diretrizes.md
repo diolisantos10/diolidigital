@@ -1,14 +1,14 @@
 ---
 titulo: "Content Sharing Guidelines — auditoria de app e restrições (TikTok for Developers)"
 url: https://developers.tiktok.com/doc/content-sharing-guidelines
-capturado_em: 2026-11-08
-hash: 5e5321d4fe08f731
+capturado_em: 2026-12-28
+hash: f88e328570296f1e
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
 > este arquivo é a cópia de trabalho da biblioteca. Não edite à mão.
 
-Last updated August 4, 2026
+Last updated November 30, 2026
 Content Sharing Guidelines
 
 New: Content Posting API now supports posting photos!

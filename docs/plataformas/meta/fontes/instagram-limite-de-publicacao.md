@@ -1,8 +1,8 @@
 ---
 titulo: "Instagram — limite de publicação em 24h (content_publishing_limit)"
 url: https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/content_publishing_limit
-capturado_em: 2026-11-08
-hash: 62b5956a19ca2597
+capturado_em: 2026-12-28
+hash: 00c1b45ad76f9d69
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -71,7 +71,7 @@ Espaço reservado	Descrição do valor
 
 <ACCESS_TOKEN>
 Obrigatório.
-String
+Cadeia de caracteres
 	
 O token de acesso do usuário do app.
 
@@ -83,7 +83,7 @@ Uma lista separada por vírgulas de campos que devem ser retornados. Se for omit
 <UNIX_TIMESTAMP>
 Registro de data e hora UNIX
 	
-Um registro de data e hora Unix com até 24 horas.
+Um registro de data e hora do Unix com no máximo 24 horas.
 Campos
 Campo	Descrição do valor
 
@@ -92,7 +92,7 @@ Objeto
 	
 Retorna estes valores:
 quota_total – O número máximo de contêineres do Instagram que o usuário do app pode publicar durante o período de quota_duration (no momento, 50).
-quota_duration – O tempo em segundos usado para calcular a quota_total (no momento, 86400 segundos ou 24 horas).
+quota_duration – O tempo em segundos usado para calcular a quota_total (no momento, é definido como 86400 segundos ou 24 horas).
 
 quota_usage
 Lista separada por vírgulas
@@ -103,15 +103,15 @@ curl -X GET \
   'https://graph.facebook.com/v27.0/17841405822304914/content_publishing_limit?fields=quota_usage,rate_limit_settings&since=1609969714&access_token=IGQVJ...'
 Exemplo de resposta
 {
-  "data": [
-    {
-      "quota_usage": 2,
-      "config": {
-        "quota_total": 50,
-        "quota_duration": 86400
-      }
-    }
-  ]
+  "data": [
+    {
+      "quota_usage": 2,
+      "config": {
+        "quota_total": 50,
+        "quota_duration": 86400
+      }
+    }
+  ]
 }
 
 Atualização

@@ -1,8 +1,8 @@
 ---
 titulo: "Google Ads — conteúdo restrito: saúde e medicamentos"
 url: https://support.google.com/adspolicy/answer/176031?hl=pt-BR
-capturado_em: 2026-11-08
-hash: 149503436cfdc1f5
+capturado_em: 2026-12-28
+hash: 1d4ddcbfb5919e7a
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -280,20 +280,19 @@ Farmácias on-line, telemedicina
 
 	
 
-O Google permite a promoção de farmácias on-line, desde que elas sejam credenciadas por uma das organizações listadas abaixo:
+Farmácias on-line
 
-Programa de Certificação para Comerciantes do Setor Médico da LegitScript
+Farmácias on-line precisam cumprir um dos seguintes requisitos:
 
-Certificação de farmácia na Internet: disponível para sites que aceitam novas receitas, renovações ou transferências de receitas, ou farmácias que atendem pedidos por correio ou alguma outra forma de pedido remoto.
+Ter o certificado da LegitScript pelo Healthcare Merchant Certification Program
+Ter a acreditação da National Association of Boards of Pharmacy (NABP) pelo Healthcare Merchant Accreditation Program
 
-National Association of Boards of Pharmacy (NABP)
+Telemedicina
 
-Certificação de farmácia digital: disponível para farmácias com funcionalidade on-line completa, incluindo venda ou facilitação da venda de medicamentos controlados ou aceitação de novos pedidos de medicamentos controlados por seus respectivos sites.
-Domínio ".pharmacy" como parte do programa de certificação para comerciantes do setor médico: sites com o domínio de nível superior ".pharmacy" estão disponíveis para farmácias com funcionalidade on-line completa ou limitada, incluindo venda ou facilitação da venda de medicamentos e serviços controlados, aceitação de novos pedidos de medicamentos controlados por seus respectivos sites e renovação ou transferência de receita.
+Provedores de telemedicina precisam cumprir um dos seguintes requisitos:
 
-O Google permitirá provedores de telemedicina se eles forem credenciados pelo Programa de Certificação para Comerciantes do Setor Médico da LegitScript, que oferece certificação de telemedicina para sites que fornecem serviços de saúde on-line e facilitam a prescrição.
-
-Saiba mais ou inscreva-se para receber a certificação da LegitScript ou da NABP (links em inglês).
+Ter o certificado da LegitScript pelo Healthcare Merchant Certification Program
+Ter a acreditação da National Association of Boards of Pharmacy (NABP) pelo Healthcare Merchant Accreditation Program
 
 Tem um problema com sua certificação da LegitScript? Entre em contato com a equipe da LegitScript.
 
@@ -653,7 +652,7 @@ Permitido com limitações
 
 	
 
-O Google permite a promoção de farmácias on-line desde que estejam registradas na COFEPRIS (link em espanhol) e não divulguem medicamentos controlados em anúncios, páginas de destino e palavras-chave. Os anunciantes também precisam ser certificados pelo Google. Veja como se inscrever acima.
+O Google permite a promoção de farmácias on-line desde que estejam registradas na COFEPRIS (link em espanhol) e não divulguem medicamentos controlados em anúncios, páginas de destino e palavras-chave.
 
 Os anunciantes também precisam ser certificados pelo Google. Saiba como se inscrever para receber a certificação e veicular anúncios relacionados a saúde.
 Países Baixos
@@ -937,24 +936,22 @@ Permitido com limitações
 
 	
 
-O Google permite a promoção de farmácias on-line registradas no Conselho Geral Farmacêutico (GPhC - sigla e link em inglês). Os anunciantes não têm permissão para promover medicamentos controlados em anúncios e páginas de destino.
+Farmácias on-line
 
-Os anunciantes também precisam ser certificados pelo Google. Saiba como se inscrever para receber a certificação e veicular anúncios relacionados a saúde.
+Farmácias on-line precisam estar registradas no Conselho Geral Farmacêutico (GPhC, sigla e link em inglês).
 
-Telemedicina	
+Telemedicina
 
-Permitido com limitações
+Provedores de telemedicina precisam cumprir um dos seguintes requisitos:
 
-	
+Ter o certificado da LegitScript pelo Healthcare Merchant Certification Program
+Ter a acreditação da National Association of Boards of Pharmacy (NABP) pelo Healthcare Merchant Accreditation Program
 
-O Google permite que a promoção de serviços de medicamentos controlados seja feita por provedores de telemedicina certificados pelo Programa de Certificação para Comerciantes do Setor Médico da LegitScript (link em inglês). Os anunciantes não têm permissão para promover esses medicamentos em anúncios e páginas de destino.
-
-Saiba mais ou inscreva-se para a certificação da LegitScript (link em inglês).
+Anunciantes não têm permissão para promover medicamentos controlados em anúncios ou destinos.
 
 Tem um problema com sua certificação da LegitScript? Entre em contato com a equipe da LegitScript.
 
 Os anunciantes também precisam ser certificados pelo Google. Saiba como se inscrever para receber a certificação e veicular anúncios relacionados a saúde.
-
 Estados Unidos
 Produto	Permitido?	 
 Farmácias on-line, telemedicina	
@@ -963,20 +960,19 @@ Permitido com limitações
 
 	
 
-O Google permite a promoção de farmácias on-line, desde que elas sejam credenciadas por uma das organizações listadas abaixo:
+Farmácias on-line
 
-Programa de Certificação para Comerciantes do Setor Médico da LegitScript
+Farmácias on-line precisam cumprir um dos seguintes requisitos:
 
-Certificação de farmácia na Internet: disponível para sites que aceitam novas receitas, renovações ou transferências de receitas, ou farmácias que atendem pedidos por correio ou alguma outra forma de pedido remoto.
+Ter o certificado da LegitScript pelo Healthcare Merchant Certification Program
+Ter a acreditação da National Association of Boards of Pharmacy (NABP) pelo Digital Pharmacy Accreditation Program ou pelo Healthcare Merchant Accreditation Program
 
-National Association of Boards of Pharmacy (NABP)
+Telemedicina
 
-Certificação de farmácia digital: disponível para farmácias com funcionalidade on-line completa, incluindo venda ou facilitação da venda de medicamentos controlados ou aceitação de novos pedidos de medicamentos controlados por seus respectivos sites.
-Domínio ".pharmacy" como parte do programa de certificação para comerciantes do setor médico: sites com o domínio de nível superior ".pharmacy" estão disponíveis para farmácias com funcionalidade on-line completa ou limitada, incluindo venda ou facilitação da venda de medicamentos e serviços controlados, aceitação de novos pedidos de medicamentos controlados por seus respectivos sites e renovação ou transferência de receita.
+Provedores de telemedicina precisam cumprir um dos seguintes requisitos:
 
-O Google permitirá provedores de telemedicina se eles forem credenciados pelo Programa de Certificação para Comerciantes do Setor Médico da LegitScript, que oferece certificação de telemedicina para sites que fornecem serviços de saúde on-line e facilitam a prescrição.
-
-Saiba mais ou inscreva-se para receber a certificação da LegitScript ou da NABP (links em inglês).
+Ter o certificado da LegitScript pelo Healthcare Merchant Certification Program
+Ter a acreditação da National Association of Boards of Pharmacy (NABP) pelo Healthcare Merchant Accreditation Program
 
 Tem um problema com sua certificação da LegitScript? Entre em contato com a equipe da LegitScript.
 
@@ -996,7 +992,7 @@ Tem um problema com sua certificação da LegitScript? Entre em contato com a eq
 
 Os anunciantes também precisam ser certificados pelo Google. Saiba como se inscrever para receber a certificação e veicular anúncios relacionados a saúde.
 
-Plano de saúde	
+Seguros e planos de saúde	
 
 Permitido com limitações
 
@@ -1004,9 +1000,9 @@ Permitido com limitações
 
 Os anunciantes do governo, como mercados públicos de planos de saúde e healthcare.gov, podem anunciar planos de saúde e hospitalares. Órgãos governamentais não precisam ter certificação da G2RS para se qualificarem, mas devem concluir o processo de certificação do Google. Para órgãos governamentais, escreva "Solicitação de órgão governamental" nos campos 10 e 11 do formulário de inscrição.
 
-Todos os outros anunciantes precisam receber uma certificação da G2RS para anunciar planos de saúde e hospitalares. Os anunciantes que promovem planos de saúde em conformidade com a Affordable Care Act (Lei de Proteção e Cuidado Acessível ao Paciente) precisam receber outro certificado da G2RS para promover e dar lances em palavras-chave relacionadas a seguros de saúde cobertos por essa lei. Os anunciantes podem solicitar esse certificado na mesma inscrição da certificação geral de saúde da G2RS.
+Todos os outros anunciantes precisam receber uma certificação da G2RS para anunciar seguros e planos de saúde e hospitalares. Os anunciantes que promovem planos de saúde em conformidade com a Affordable Care Act (Lei de Proteção e Cuidado Acessível ao Paciente) precisam receber outro certificado da G2RS para promover e dar lances em palavras-chave relacionadas a seguros-saúde cobertos por essa lei. Os anunciantes podem solicitar esse certificado na mesma inscrição da certificação geral de saúde da G2RS.
 
-Sobre a certificação da G2RS: nem todos os anunciantes de planos de saúde podem receber a certificação da G2RS. Aqueles que não tiverem qualificação não poderão anunciar serviços de saúde no Google. A G2RS cobra uma tarifa pelo processamento e monitoramento de inscrições. Saiba mais ou inscreva-se para receber a certificação da G2RS.
+Sobre a certificação da G2RS: nem todos os anunciantes de seguros e planos de saúde podem receber a certificação da G2RS. Aqueles que não tiverem qualificação não poderão anunciar serviços de saúde no Google. A G2RS cobra uma tarifa pelo processamento e monitoramento de inscrições. Saiba mais ou inscreva-se para receber a certificação da G2RS.
 
 Os anunciantes também precisam ser certificados pelo Google. Saiba como se inscrever para receber a certificação e veicular anúncios relacionados a saúde.
 Vietnã

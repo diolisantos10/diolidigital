@@ -1,8 +1,8 @@
 ---
 titulo: "Marketing API — /file/video/ad/upload/ (upload de vídeo de anúncio: formatos, tamanho, hash)"
 url: https://business-api.tiktok.com/portal/docs?id=1737587322856449
-capturado_em: 2026-11-08
-hash: daab6436a7230bb7
+capturado_em: 2026-12-28
+hash: 234d03e9de4a4bdd
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -18,6 +18,7 @@ V1.3 updates
 Migrate to v1.3
 Migrate Campaign Management APIs
 What's New
+Breaking changes and deprecation timeline
 Get Started
 Concepts
 Account structure
@@ -30,7 +31,7 @@ TikTok account holder redirect URL configuration
 Authentication
 Rate limits
 App permissions
-(To-be-deprecated) Sandbox accounts
+(Deprecated) Sandbox accounts
 Postman collection
 Estimated integration time
 Need support
@@ -41,7 +42,7 @@ Unavailable tools in the TikTok for Business MCP Server on Claude Connector Dire
 How to connect ChatGPT to TikTok for Business MCP Server
 How to connect Cursor to TikTok for Business MCP Server
 How to connect a custom agent to TikTok for Business MCP Server
-Authenticate MCP Server requests with an API access token in a custom agent
+Authenticate TikTok for Business MCP Server requests with an API access token in a custom agent
 Optimize tool usage in a custom agent
 Available tools in TikTok for Business MCP Server
 Test creatives using the creative testing agent
@@ -49,6 +50,8 @@ TikTok for Business MCP Server changelog
 Academy & Webinar
 TikTok Social MCP Server
 How to connect a ready-made agent to TikTok Social MCP Server as an advertiser
+How to connect a custom agent to TikTok Social MCP Server as a developer
+Authenticate TikTok Social MCP Server requests with an API access token in a custom agent
 Available tools in TikTok Social MCP Server
 Skill and MCP management
 Get started with Skill management
@@ -111,7 +114,7 @@ Create an Upgraded Smart+ TikTok Growth Max: Mini Dramas campaign
 Create an Upgraded Smart+ TikTok Growth Max: Drama Series campaign
 Create Upgraded Smart+ Web Campaigns
 Create a regular Upgraded Smart+ Web Campaign
-Create Upgraded Smart+ E-commerce Catalog Ads
+Create Upgraded Smart+ E-commerce Catalog Ads for Web
 Create Upgraded Smart+ Travel Ads
 Create Upgraded Smart+ Streaming Ads
 Create Upgraded Smart+ Mini Series Catalog Ads
@@ -157,6 +160,7 @@ Create an Upgraded Smart+ Streaming Search Ads Campaign for App
 Create an Upgraded Smart+ Search Ads Campaign for Website and App
 Create an Upgraded Smart+ Non-Catalog Search Ads Campaign for Website and App
 Create an Upgraded Smart+ Catalog Search Ads Campaign for Website and App
+Create Upgraded Smart+ TikTok Ad Network-only Carousel Ads
 Create Search Ads
 Create Manual Search Ads Campaigns
 Create ads with Website and App Optimization
@@ -216,6 +220,8 @@ Interactive Add-ons
 Cards
 Stickers
 Premium Add-ons
+End cards
+Use end cards in TikTok Ad Network ads
 Include disclaimers in ads
 Creative tools
 Instant Page Editor SDK
@@ -269,8 +275,10 @@ Ads structure
 Guides
 Mapping between campaign features in TikTok Ads Manager and API configurations
 Campaign
-Create a Manual Campaign
-Copy a Manual Campaign
+Upgraded Smart+ Campaign
+Retrieve data for Upgrade Smart+, Smart+, and Manual Campaigns
+FAQs
+Compatibility changes for Upgraded Smart+ Campaigns
 Copy an Upgraded Smart+ Campaign
 Advertising objective
 App promotion
@@ -283,11 +291,6 @@ Create a Reach & Frequency campaign
 Manage a Reach & Frequency campaign
 API reference
 TopView
-(To be deprecated) Legacy Smart+ Campaign
-Upgraded Smart+ Campaign
-Retrieve data for Upgrade Smart+, Smart+, and Manual Campaigns
-FAQs
-Compatibility changes for Upgraded Smart+ Campaigns
 Dedicated Campaign
 Dedicated Campaign quota limits
 Super Split Test
@@ -297,6 +300,10 @@ Campaign Budget Optimization
 Budget verification ratio and value range for each currency
 Promote campaign
 Realtime API
+Customer Lifecycle Strategy
+Create a Manual Campaign
+Copy a Manual Campaign
+(To be deprecated) Legacy Smart+ Campaign
 Ad group
 Create an ad group
 Placements
@@ -599,7 +606,7 @@ Get TikTok account Webhook configurations
 Delete a TikTok account Webhook configuration
 Ads
 Get ads
-Create ads
+Create Manual Ads
 Update ads
 Update the statuses of ads
 Ad Accounts
@@ -629,7 +636,7 @@ Ad Groups
 Get ad groups
 Get the dynamic quota on active ad groups
 Estimate audience size
-Create an ad group
+Create a Manual Ad Group
 Update an ad group
 Update the statuses of ad groups
 Update the budgets of ad groups
@@ -698,6 +705,7 @@ Allocate the credit line to Payment Portfolios
 Get ad accounts linked to a Payment Portfolio
 Get authorized users for a Payment Portfolio
 BC Assets
+Get industries for ad account creation
 Create an ad account
 Update an ad account
 Disable an ad account
@@ -705,12 +713,13 @@ Upload a business certificate
 Get qualifications within a Business Center
 Check the UnionPay verification requirement for a business license
 Submit UnionPay verification for a business license
+Request access to an ad account from a Business Center
 Create an Organization Account in a Business Center
 Get assets
 Get assets as admin
 Assign an asset
 Unassign an asset
-Request to Link a TikTok account to a Business Center
+Request to link a TikTok account to a Business Center
 Unlink a TikTok account from a Business Center
 Obtain a TikTok account ad delivery authorization URL
 Link a TikTok account to an ad account in Business Center
@@ -783,7 +792,7 @@ Delete the automatic message for a TikTok account
 Sort the automatic message for a TikTok account
 Campaign
 Get campaigns
-Create a campaign
+Create a Manual Campaign
 Update a campaign
 Update the operation statuses of campaigns
 Get the quota for a SKAN Dedicated Campaign per ad network
@@ -854,11 +863,13 @@ Get the downloaded file
 Creative Pre-review
 Create a creative pre-review task
 Get the result of a creative pre-review task
-Creative Portfolios
-Create a portfolio
-Get a portfolio by ID
-Get portfolios within an ad account
-Delete portfolios
+Creative Portfolios and end cards
+Create a portfolio or an end card
+Get a portfolio or an end card by ID
+Get portfolios or end cards within an ad account
+Delete portfolios or end cards
+Upload an HTML end card file
+Get the statuses of HTML end card files
 Creative Reports
 Creative basic reports
 Supported metrics in creative basic reports
@@ -869,7 +880,7 @@ Get ad benchmarks
 Get in-second performance
 Creative Tools
 (Deprecated) Callback request details
-Edit an image
+(To-be-deprecated) Edit an image
 Preview an ad or a creative
 (Deprecated) Create a Smart Video Soundtrack task
 (Deprecated) Create a Quick Optimization task
@@ -947,19 +958,20 @@ Get GMV Max Campaigns
 Get the details of a GMV Max Campaign
 Create a GMV Max Campaign
 Update a GMV Max Campaign
+Update the status of a GMV Max Campaign
 Get the recommended GMV Max ROI target and budget
 Create a max delivery or creative boost session
 Update a max delivery or creative boost session
 Get max delivery or creative boost sessions within a campaign
 Get details of max delivery or creative boost sessions
 Delete a max delivery or creative boost session
+Remove or add back creatives in a GMV Max Campaign
 Get TikTok Shops for GMV Max Campaigns
 Check the availability of a TikTok Shop for Product GMV Max Campaigns
 Get identities for GMV Max Campaigns
 Check the occupancy of identities or products in Shopping Ads
 Get posts for a Product GMV Max Campaign
 (To be deprecated) Get details of videos in customized posts
-Remove or add back creatives in a GMV Max Campaign
 Create shop-level customized TikTok posts
 Get customized TikTok posts
 Delete customized TikTok posts
@@ -1001,11 +1013,16 @@ Get the MMM data request history
 MCP Authorization
 Get authorization server metadata
 Discover authorization servers
-Register a client application
-Request user authorization
-Exchange an MCP authorization code for tokens
-Refresh an MCP access token
-Revoke an MCP token
+Register a client application for TikTok for Business MCP server
+Request user authorization for TikTok for Business MCP server
+Exchange a TikTok for Business MCP authorization code for tokens
+Refresh a TikTok for Business MCP access token
+Revoke a TikTok for Business MCP token
+Register a client application for TikTok Social MCP server
+Request user authorization for TikTok Social MCP server
+Exchange a TikTok Social MCP authorization code for tokens
+Refresh a TikTok Social MCP access token
+Revoke a TikTok Social MCP token
 Use MCP tools
 HTTP Status Codes for MCP Authorization API
 Mentions
@@ -1038,10 +1055,6 @@ Get the Page ID
 Create a TIP Editor SDK access token
 Validate a TIP Editor SDK access token
 Renew a TIP Editor SDK access token
-Pangle
-Get the Pangle block list
-Update the Pangle block list
-Get the Pangle audience packages
 Playable Ads
 Upload a playable asset
 Check the status of a playable asset
@@ -1087,6 +1100,7 @@ Update an Upgraded Smart+ Campaign
 Update the operation statuses of Upgraded Smart+ Campaigns
 Create an asynchronous copy task for an Upgraded Smart+ Campaign
 Get the results of an asynchronous copy task for an Upgraded Smart+ Campaign
+Get the dynamic quota on Upgraded Smart+ Campaigns
 Ad groups
 Get Upgraded Smart+ Ad Groups
 Create an Upgraded Smart+ Ad Group
@@ -1099,6 +1113,8 @@ Create an Upgraded Smart+ Ad
 Update an Upgraded Smart+ Ad
 Update the operation statuses of Upgraded Smart+ Ads
 Disable or enable creatives in an Upgraded Smart+ Ad
+Get recommended creatives for an Upgraded Smart+ Ad Group
+Get creatives in an Upgraded Smart+ Ad
 Preview Upgraded Smart+ Ads
 Ad Review
 Get the review info of Upgraded Smart+ Ads
@@ -1134,6 +1150,10 @@ Terms
 Get Terms
 Sign Terms
 Check the status of Terms
+TikTok Ad Network
+Get the TikTok Ad Network block list
+Update the TikTok Ad Network block list
+Get the TikTok Ad Network audience packages
 TikTok One
 Get, renew or revoke a Creator access token
 Obtain the authorized Creator permissions
@@ -1211,6 +1231,9 @@ Get bid protection statuses
 Get bid protection history
 Get rule sets within an ad account
 Create, update, or delete a rule set within an ad account
+Get available attribution windows and event count by different settings
+Get new advertiser incentive coupons for an ad account
+Get performance protection offers for an account
 User
 Video
 Upload a video

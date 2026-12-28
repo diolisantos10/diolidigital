@@ -1,106 +1,52 @@
 ---
 titulo: "Content Posting API — Initialize Video Upload (/v2/post/publish/inbox/video/init/, 6 req/min por token)"
 url: https://developers.tiktok.com/doc/content-posting-api-reference-upload-video
-capturado_em: 2026-11-08
-hash: 803f889c4a67d527
+capturado_em: 2026-12-28
+hash: 5d9f36d018a276ab
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
 > este arquivo é a cópia de trabalho da biblioteca. Não edite à mão.
 
-Last updated August 4, 2026
-Upload
+Last updated December 16, 2026
+Upload a Video as a Draft
 
-New: Content Posting API now supports posting photos!
+Initializes an upload of a video to the TikTok account of the user who authorized your app, without posting it. TikTok sends the user an inbox notification, and the user finishes and posts the video in TikTok's editing flow. If you initialize with FILE_UPLOAD, send the file to the returned upload_url with Send a Video File to TikTok.
 
-Overview
-
-To upload a video without posting it, you must invoke the Content Posting API to do the following:
-
-Initialize the video upload.
-Send the video to TikTok servers (not needed if transfer method is PULL_FROM_URL).
-
-This guide provides the API details including the endpoint, request, and response schema.
-
-You should inform users that they must click on inbox notifications to continue the editing flow in TikTok and complete the post.
-
-Initialize Video Upload
-
-To upload a video to a TikTok user's account, the first step is to initialize the upload.
+Endpoint
 
 HTTP URL
 
 	
 
-/v2/post/publish/inbox/video/init/
+https://open.tiktokapis.com/v2/post/publish/inbox/video/init/
 
-HTTP Method
+HTTP method
 
 	
 
 POST
 
-Scope
+Scopes
 
 	
 
 video.upload
 
-Request
-
-Restriction: Each user access_token is limited to 6 requests per minute.
-
-Header
-
-Field Name
-
-	
-
-Description
-
-	
-
-Value
-
-	
-
-Required
-
-Authorization
-
-	
-
-The token that bears the authorization of the TikTok user, which is obtained through /oauth/access_token/.
-
-	
-
-Bearer {$UserAccessToken}
-
-	
-
-true
-
-Content-Type
-
-	
-
-The content format of the body of this HTTP request.
+Content type
 
 	
 
 application/json; charset=UTF-8
 
-	
+Rate limit
 
-true
+Each user access token is limited to 6 requests per minute.
 
-Body
+Request
+Headers
 
-Field Name
-
-	
-
-Nested Field
+Field
 
 	
 
@@ -114,9 +60,103 @@ Description
 
 Required
 
+	
+
+Example
+
+Authorization
+
+	
+
+string
+
+	
+
+The user access token, prefixed with Bearer.
+
+	
+
+Yes
+
+	
+
+Bearer act.example12345Example12345Example
+
+Content-Type
+
+	
+
+string
+
+	
+
+The media type of the request body.
+
+	
+
+Yes
+
+	
+
+application/json; charset=UTF-8
+
+Request body
+
+Field
+
+	
+
+Type
+
+	
+
+Description
+
+	
+
+Required
+
+	
+
+Example
+
 source_info
 
 	
+
+SourceInfo
+
+	
+
+How TikTok gets the video file.
+
+	
+
+Yes
+
+	
+
+See SourceInfo.
+
+SourceInfo
+
+Field
+
+	
+
+Type
+
+	
+
+Description
+
+	
+
+Required
+
+	
+
+Example
 
 source
 
@@ -126,11 +166,17 @@ string
 
 	
 
-The mechanism by which you will provide the video. You can choose from FILE_UPLOAD and PULL_FROM_URL.
+How TikTok gets the video. One of:
+• FILE_UPLOAD: You send the file to the returned upload_url.
+• PULL_FROM_URL: TikTok downloads the file from video_url.
 
 	
 
-true
+Yes
+
+	
+
+FILE_UPLOAD
 
 video_size
 
@@ -140,11 +186,15 @@ int64
 
 	
 
-The size of the video to be uploaded in bytes.
+Required when source is FILE_UPLOAD. The size of the video file in bytes.
 
 	
 
-true for FILE_UPLOAD
+Conditional
+
+	
+
+50000123
 
 chunk_size
 
@@ -154,11 +204,15 @@ int64
 
 	
 
-The size of the chunk in bytes.
+Required when source is FILE_UPLOAD. The size of each chunk in bytes.
 
 	
 
-true for FILE_UPLOAD
+Conditional
+
+	
+
+10000000
 
 total_chunk_count
 
@@ -168,11 +222,15 @@ int64
 
 	
 
-The total number of chunks.
+Required when source is FILE_UPLOAD. The total number of chunks.
 
 	
 
-true for FILE_UPLOAD
+Conditional
+
+	
+
+5
 
 video_url
 
@@ -182,46 +240,48 @@ string
 
 	
 
-The URL of the video to be uploaded. The domain or URL prefix of the video_url should already be verified. Learn more about verifying the URL prefix.
+Required when source is PULL_FROM_URL. The URL TikTok downloads the video from. The URL's domain or URL prefix must already be verified for your app.
 
 	
 
-true for PULL_FROM_URL
+Conditional
 
-Examples
+	
 
-Example with source=FILE_UPLOAD:
+https://example.verified.domain.com/example_video.mp4
 
+Request example: FILE_UPLOAD
 curl --location 'https://open.tiktokapis.com/v2/post/publish/inbox/video/init/' \
---header 'Authorization: Bearer act.example12345Example12345Example' \
---header 'Content-Type: application/json; charset=UTF-8'
+--header 'Authorization: Bearer ACCESS_TOKEN' \
+--header 'Content-Type: application/json; charset=UTF-8' \
 --data '{
-    "source_info": {
-        "source": "FILE_UPLOAD",
-        "video_size": exampleVideoSize,
-        "chunk_size" : exampleChunkSize,
-        "total_chunk_count": exampleTotalChunkCount
-    }
+  "source_info": {
+    "source": "FILE_UPLOAD",
+    "video_size": 50000123,
+    "chunk_size": 10000000,
+    "total_chunk_count": 5
+  }
 }'
 
-Example withsource=PULL_FROM_URL:
+Replace ACCESS_TOKEN with the user access token of the TikTok user who authorized your app.
 
+Request example: PULL_FROM_URL
 curl --location 'https://open.tiktokapis.com/v2/post/publish/inbox/video/init/' \
---header 'Authorization: Bearer act.example12345Example12345Example' \
---header 'Content-Type: application/json' \
+--header 'Authorization: Bearer ACCESS_TOKEN' \
+--header 'Content-Type: application/json; charset=UTF-8' \
 --data '{
-    "source_info": {
-        "source": "PULL_FROM_URL",
-        "video_url": "https://example.verified.domain.com/example_video.mp4"
-    }
+  "source_info": {
+    "source": "PULL_FROM_URL",
+    "video_url": "https://example.verified.domain.com/example_video.mp4"
+  }
 }'
+
+Replace ACCESS_TOKEN with the user access token of the TikTok user who authorized your app.
+
 Response
+Response body
 
-Field Name
-
-	
-
-Nested Field
+Field
 
 	
 
@@ -235,6 +295,34 @@ data
 
 	
 
+PublishInitData
+
+	
+
+The identifiers for this upload.
+
+error
+
+	
+
+ErrorStruct
+
+	
+
+The error object. error.code is ok on success.
+
+PublishInitData
+
+Field
+
+	
+
+Type
+
+	
+
+Description
+
 publish_id
 
 	
@@ -243,9 +331,7 @@ string
 
 	
 
-An identifier to track the posting action, which you can use to check the status.
-
-The maximum length of this field is 64.
+The ID of this upload. Pass it to Get Post Status to track the upload. Maximum length: 64 characters.
 
 upload_url
 
@@ -255,13 +341,19 @@ string
 
 	
 
-The URL provided by TikTok where the video file can be uploaded.
+The URL to send the video file to. Returned only when source is FILE_UPLOAD. Valid for 1 hour after it's issued, so the upload must finish in that time. Maximum length: 256 characters.
 
-The maximum length of this field is 256. This field is only for source=FILE_UPLOAD.
+ErrorStruct
 
-error
+Field
 
 	
+
+Type
+
+	
+
+Description
 
 code
 
@@ -271,7 +363,7 @@ string
 
 	
 
-You can decide whether the request is successful based on the error code. Any code other than ok indicates the request did not succeed. Learn more about error codes.
+The error code. ok indicates success. Any other value means the request failed. See Error codes.
 
 message
 
@@ -281,9 +373,9 @@ string
 
 	
 
-A human readable description of the error.
+A human-readable description of the error.
 
-logid
+log_id
 
 	
 
@@ -291,26 +383,23 @@ string
 
 	
 
-A unique identifier for the execution of this request.
+The unique identifier for the request. Include this value when contacting support.
 
-Note: The upload_url is valid for one hour after issuance. The upload must be completed in this time range.
-
-Example
-200 OK
+Response example
 {
-    "data": {
-        "publish_id": "v_inbox_file~v2.123456789",
-        "upload_url": "https://open-upload.tiktokapis.com/video/?upload_id=12345&upload_token=Xza123"    
-    },
-    "error": {
-         "code": "ok",
-         "message": "",
-         "log_id": "202210112248442CB9319E1FB30C1073F3"
-     }
+  "data": {
+    "publish_id": "v_inbox_file~v2.123456789",
+    "upload_url": "https://open-upload.tiktokapis.com/video/?upload_id=67890&upload_token=Xza123"
+  },
+  "error": {
+    "code": "ok",
+    "message": "",
+    "log_id": "202508010000000000000000000000000"
+  }
 }
 Error codes
 
-HTTP status code
+HTTP status
 
 	
 
@@ -318,7 +407,11 @@ Error code
 
 	
 
-Descrption
+Description
+
+	
+
+Resolution
 
 400
 
@@ -328,31 +421,11 @@ invalid_param
 
 	
 
-Check error message for details.
-
-403
+A parameter is missing or invalid.
 
 	
 
-spam_risk_too_many_pending_share
-
-	
-
-The daily upload cap from the API is reached for the current user.
-
-To reduce spamming, TikTok limits the number of videos that can be uploaded via API that are not pending approval and posting by the creator. There may be at most 5 pending shares within any 24-hour period.
-
-spam_risk_user_banned_from_posting
-
-	
-
-The user is banned from making new posts.
-
-url_ownership_unverified
-
-	
-
-To use PULL_FROM_URL as the video transfer method, the developer must verify the ownership of the URL prefix or domain. Refer to this doc for more details.
+Check error.message for the parameter, correct it, and retry.
 
 401
 
@@ -362,13 +435,67 @@ access_token_invalid
 
 	
 
-The access_token for the TikTok user is invalid or has expired.
+The access token is invalid or has expired.
+
+	
+
+Refresh the access token and retry.
+
+401
+
+	
 
 scope_not_authorized
 
 	
 
-The access_token does not bear user's grant on video.upload scope.
+The access token doesn't carry the user's grant of the video.upload scope.
+
+	
+
+Ask the user to authorize the video.upload scope, then retry.
+
+403
+
+	
+
+spam_risk_too_many_pending_share
+
+	
+
+The user has reached the cap on pending uploads. To reduce spam, a user can have at most 5 uploads in any 24-hour period that they haven't yet posted.
+
+	
+
+Ask the user to post or discard their pending drafts in TikTok, then retry.
+
+403
+
+	
+
+spam_risk_user_banned_from_posting
+
+	
+
+The user is banned from making new posts.
+
+	
+
+Don't retry.
+
+403
+
+	
+
+url_ownership_unverified
+
+	
+
+source is PULL_FROM_URL, but the domain or URL prefix of video_url isn't verified for your app.
+
+	
+
+Verify the URL's domain or prefix, then retry.
 
 429
 
@@ -378,119 +505,44 @@ rate_limit_exceeded
 
 	
 
-Your request is blocked due to exceeding the API rate limit.
+The request exceeds the rate limit.
+
+	
+
+Wait until the limit resets, then retry.
 
 5xx
 
-		
+	
 
-TikTok server or network error. Try again later.
-
-Send Video to TikTok Servers
-
-Note: If you used the source=PULL_FROM_URL to initialize the video upload, you can skip this part. The TikTok server will handle the video uploading process for you.
-
-Once you have initialized the video upload and received an upload_url, you must send the video file to TikTok for processing. Many video formats are supported and chunking is provided for larger files. Learn more about media transmission.
-
-HTTP URL
+N/A
 
 	
 
-Returned in upload_url
-
-HTTP Method
+A TikTok server or network error occurred.
 
 	
 
-PUT
+Retry later.
 
-Important: Use the entire URL returned as the upload_url including the returned query parameters.
-
-Request
-Header
-
-Field Name
-
-	
-
-Description
-
-	
-
-Value
-
-	
-
-Required
-
-Content-Type
-
-	
-
-The content format of the body of this HTTP request.
-
-	
-
-Select from:
-
-video/mp4
-video/quicktime
-video/webm
-	
-
-true
-
-Content-Length
-
-	
-
-Byte size of this chunk.
-
-	
-
-{BYTE_SIZE_OF_THIS_CHUNK}
-
-	
-
-true
-
-Content-Range
-
-	
-
-Metadata describing the portion of the overall file contained in this chunk.
-
-	
-
-bytes {FIRST_BYTE}-{LAST_BYTE}/{TOTAL_BYTE_LENGTH}
-
-	
-
-true
-
-Body
-
-The binary file data.
-
-Example
-curl --location --request PUT 'https://open-upload.tiktokapis.com/video/?upload_id=67890&upload_token=Xza123' \
---header 'Content-Range: bytes 0-30567099/30567100' \
---header 'Content-Length: 30567100'\
---header 'Content-Type: video/mp4' \
---data '@/path/to/file/example.mp4'
-
+Related
+Upload Content as a Draft
+Send a Video File to TikTok
+Content Posting API Media Requirements
+Content Posting API Error Handling
 On this page
-Overview
-Initialize Video Upload
+Endpoint
+Rate limit
 Request
-Header
-Body
-Examples
+Headers
+Request body
+SourceInfo
+Request example: FILE_UPLOAD
+Request example: PULL_FROM_URL
 Response
-Example
+Response body
+PublishInitData
+ErrorStruct
+Response example
 Error codes
-Send Video to TikTok Servers
-Request
-Header
-Body
-Example
+Related

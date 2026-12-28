@@ -1,8 +1,8 @@
 ---
 titulo: "TikTok Advertising Policies — Intellectual Property Infringement"
 url: https://ads.tiktok.com/help/article/tiktok-ads-policy-intellectual-property-infringement?lang=en
-capturado_em: 2026-11-08
-hash: 90a9798cbab9a830
+capturado_em: 2026-12-28
+hash: ab72d00e5cbdd321
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -241,9 +241,9 @@ FAQs
 2.4 Enforcement Actions
 2.5 Appeals and Dispute Resolution
 Related Articles
+ Non-Governmental Organization (NGO) and Non-Profit Organization (NPO) Advertisers
  TikTok Advertising Policies
  Misleading and false content
- Non-Governmental Organization (NGO) and Non-Profit Organization (NPO) Advertisers
 Log in for a personalized experience
 Sign up
 Log in

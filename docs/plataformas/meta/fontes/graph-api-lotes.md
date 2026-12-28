@@ -1,8 +1,8 @@
 ---
 titulo: "Graph API — requisições em lote (batch)"
 url: https://developers.facebook.com/docs/graph-api/batch-requests
-capturado_em: 2026-11-08
-hash: d4146eb34b657660
+capturado_em: 2026-12-28
+hash: a6bcd6255aab6a45
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -196,7 +196,7 @@ Lotes grandes ou complexos poderão atingir o tempo-limite caso a operação dem
 
 Chamadas em lote com JSONP
 
-A API em lote é compatível com JSONP, assim como o restante da Graph API. A função de retorno de chamada JSONP é especificada usando o parâmetro post de formulário ou de string de consulta callback.
+A API em lote é compatível com JSONP, assim como o restante da Graph API. A função callback JSONP é especificada usando o parâmetro post de formulário ou de string de consulta callback.
 
 Como usar diversos tokens de acesso
 

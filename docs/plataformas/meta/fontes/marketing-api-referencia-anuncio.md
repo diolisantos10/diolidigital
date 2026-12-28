@@ -1,8 +1,8 @@
 ---
 titulo: "Marketing API — referência de Ad (adgroup)"
 url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/adgroup
-capturado_em: 2026-11-08
-hash: 77de1128cecb0683
+capturado_em: 2026-12-28
+hash: 4dc8636a57113172
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -70,17 +70,17 @@ Selecionar idioma
 PHP Business SDK
 Python Business SDK
 cURL
-use FacebookAds\Object\AdAccount;
-use FacebookAds\Object\Fields\AdFields;
+use FacebookAds\Object\AdAccount;
+use FacebookAds\Object\Fields\AdFields;
 
-$account = new AdAccount($account_id);
-$ads = $account->getAds(array(
-  AdFields::NAME,
+$account = new AdAccount($account_id);
+$ads = $account->getAds(array(
+  AdFields::NAME,
 ));
 
-// Outputs names of Ads.
-foreach ($ads as $ad) {
-  echo $ad->name;
+// Outputs names of Ads.
+foreach ($ads as $ad) {
+  echo $ad->name;
 }
 
 Por campanha de anúncios
@@ -95,17 +95,17 @@ Selecionar idioma
 PHP Business SDK
 Python Business SDK
 cURL
-use FacebookAds\Object\AdSet;
-use FacebookAds\Object\Fields\AdSetFields;
+use FacebookAds\Object\AdSet;
+use FacebookAds\Object\Fields\AdSetFields;
 
-$adset = new AdSet($adset_id);
-$ads = $adset->getAds(array(
-  AdFields::NAME,
+$adset = new AdSet($adset_id);
+$ads = $adset->getAds(array(
+  AdFields::NAME,
 ));
 
-// Outputs names of Ads .
-foreach ($ads as $ad) {
-  echo $ad->name;
+// Outputs names of Ads .
+foreach ($ads as $ad) {
+  echo $ad->name;
 }
 
 Exemplo
@@ -116,8 +116,8 @@ JavaScript SDK
 Android SDK
 iOS SDK
 cURL
-GET /v25.0/<ADGROUP_ID>/?fields=id%2Cname HTTP/1.1
-Host: graph.facebook.com
+GET /v25.0/<ADGROUP_ID>/?fields=id%2Cname HTTP/1.1
+Host: graph.facebook.com
 
 Teste no Explorador da Graph API
 Para saber como usar a Graph API, leia nosso guia Como usar a Graph API
@@ -563,8 +563,8 @@ JavaScript SDK
 Android SDK
 iOS SDK
 cURL
-POST /v25.0/act_<AD_ACCOUNT_ID>/ads HTTP/1.1
-Host: graph.facebook.com
+POST /v25.0/act_<AD_ACCOUNT_ID>/ads HTTP/1.1
+Host: graph.facebook.com
 
 name=My+Ad&adset_id=%3CAD_SET_ID%3E&creative=%7B%22creative_id%22%3A%22%3CCREATIVE_ID%3E%22%7D&status=PAUSED
 
@@ -787,8 +787,8 @@ JavaScript SDK
 Android SDK
 iOS SDK
 cURL
-DELETE /v25.0/<ADGROUP_ID>/ HTTP/1.1
-Host: graph.facebook.com
+DELETE /v25.0/<ADGROUP_ID>/ HTTP/1.1
+Host: graph.facebook.com
 
 Teste no Explorador da Graph API
 Para saber como usar a Graph API, leia nosso guia Como usar a Graph API

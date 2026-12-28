@@ -1,8 +1,8 @@
 ---
 titulo: "Políticas do Google Ads — visão geral"
 url: https://support.google.com/adspolicy/answer/6008942?hl=pt-BR
-capturado_em: 2026-11-08
-hash: 6adb522bd52dca43
+capturado_em: 2026-12-28
+hash: 826a2d96420dd8b1
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -63,7 +63,7 @@ Alguns exemplos de conteúdo inadequado ou ofensivo: bullying ou intimidação d
 Práticas proibidas
 Abuso da rede de publicidade
 
-Os anúncios em toda a Rede do Google precisam ser úteis, variados, relevantes e seguros para os usuários. O Google Ads não permite que os anunciantes veiculem publicidade, conteúdo ou destinos que tentem enganar ou burlar nossos processos de revisão.
+Os anúncios em toda a Rede do Google precisam ser úteis, variados, relevantes e seguros para os usuários. O Google Ads não permite que os anunciantes tentem enganar ou burlar nossos processos de revisão com anúncios, conteúdo ou destinos.
 
 Saiba mais sobre a política de abuso da rede de publicidade.
 
@@ -104,9 +104,7 @@ Esperamos que todos os nossos anunciantes sigam os requisitos legais ao usar nos
 
 Conteúdo sexual
 
-Os anúncios precisam respeitar as preferências do usuário e obedecer aos regulamentos legais. Restringimos certos tipos de conteúdo sexual nos anúncios e destinos. Eles só serão exibidos em um número limitado de situações, com base nas consultas de pesquisa, na idade do usuário e na legislação vigente de onde o anúncio está sendo veiculado. Os anúncios não podem segmentar menores de idade.
-
-Saiba mais sobre o que acontece quando nossas políticas são violadas.
+O Google Ads restringe determinados tipos de conteúdo sexual em anúncios e destinos. Esses anúncios só serão exibidos em situações específicas, considerando a idade, as preferências e as pesquisas do usuário, além das leis locais da região onde forem veiculados. Os anúncios não podem segmentar menores de idade.
 
 Alguns exemplos de conteúdo sexual restrito: órgãos genitais e seios femininos expostos; brinquedos sexuais; clubes de striptease; chats ao vivo com conotação sexual; modelos em poses sexualizadas.
 

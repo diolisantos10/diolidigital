@@ -1,8 +1,8 @@
 ---
 titulo: "TikTok Advertising Policies — Misleading and False Content"
 url: https://ads.tiktok.com/help/article/tiktok-ads-policy-misleading-and-false-content?lang=en
-capturado_em: 2026-11-08
-hash: ad73eec68becb976
+capturado_em: 2026-12-28
+hash: 441c220ced279fb3
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -65,7 +65,7 @@ Policies and security /
 Advertising Policies /
 Advertising policies /
 Misleading and false content
-Last updated: April 2026
+Last updated: November 2026
 Principle
 
 At TikTok, our aim is to provide a reliable and trustworthy space for our diverse community. By prohibiting content that is inaccurate, misleading, or false, we aim to create an environment where users can engage with authentic, credible, and reliable information, fostering a positive and informed community experience.

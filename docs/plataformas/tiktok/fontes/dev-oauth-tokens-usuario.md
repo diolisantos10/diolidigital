@@ -1,14 +1,14 @@
 ---
 titulo: "OAuth — User Access Token Management (validade do access token e do refresh token)"
 url: https://developers.tiktok.com/doc/oauth-user-access-token-management
-capturado_em: 2026-11-08
-hash: 5b832119640c018c
+capturado_em: 2026-12-28
+hash: a10755e309e1805f
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
 > este arquivo é a cópia de trabalho da biblioteca. Não edite à mão.
 
-Last updated November 5, 2026
+Last updated November 30, 2026
 Manage OAuth Access Tokens
 
 A user access token lets your app call TikTok APIs on behalf of a TikTok user who has authorized your app. Your server gets the token from an authorization code, refreshes it before it expires, and revokes it when the user disconnects your app.

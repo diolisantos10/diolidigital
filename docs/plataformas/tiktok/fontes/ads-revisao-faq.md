@@ -1,8 +1,8 @@
 ---
 titulo: "TikTok Ad Review FAQ (revisão e recurso)"
 url: https://ads.tiktok.com/help/article/ad-review-faq?lang=en
-capturado_em: 2026-11-08
-hash: 2563a859208e00a2
+capturado_em: 2026-12-28
+hash: ac6d24b336336572
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -31,6 +31,7 @@ TikTok Advertiser Tools and Related Terms Overview
 About the Commercial Content Disclosure setting for advertisers
 Branded Content Policy - Market-specific Requirements
 Common Reasons Ads Fail Review
+How to fix rejected ads with Smart Fix
 Changes that Trigger the Review Process
 Account Review Checklist
 Why some ads are rejected after they're approved
@@ -50,7 +51,6 @@ Intellectual Property Infringement Rules for Ads
 Market-specific requirements for ad approval
 What to do if your ad or ad group was rejected on TikTok
 Best practices for TikTok's Ad Quality Guidelines
-How to quickly fix ads with policy violations after ad submission
 Advertisers /
 Policies and security /
 Advertising Policies /

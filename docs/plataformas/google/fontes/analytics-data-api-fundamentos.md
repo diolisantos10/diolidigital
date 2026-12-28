@@ -1,8 +1,8 @@
 ---
 titulo: "Google Analytics — Data API (GA4): fundamentos de relatório"
 url: https://developers.google.com/analytics/devguides/reporting/data/v1/basics?hl=pt-br
-capturado_em: 2026-11-08
-hash: 12bec934e416883f
+capturado_em: 2026-12-28
+hash: 0b17b1a182867d4e
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -10,7 +10,7 @@ hash: 12bec934e416883f
 
 O Google usa tecnologia de IA na tradução de conteúdos para seu idioma de preferência. As traduções com IA podem ter erros.
 Envie comentários
-Crie um relatório
+Crie um relatório 
 Nesta página
 Visão geral de relatórios
 Especificar uma fonte de dados
@@ -18,11 +18,11 @@ Gerar um relatório
 Consultar métricas
 Leia a resposta
 
-Este guia explica como criar um relatório básico para seus dados do Google Analytics usando a API Google Analytics Data v1. Os relatórios da API Data v1 são semelhantes aos que você pode gerar na seção Relatórios da interface do Google Analytics.
+Este guia explica como criar um relatório básico para seus dados do Analytics usando a API Google Analytics Data v1. Os relatórios da API Data v1 são semelhantes aos que você pode gerar na seção Relatórios da interface do Google Analytics.
 
-Este guia aborda os relatórios principais, o recurso geral de relatórios da API Data. A API Data v1 também tem relatórios em tempo real e de funil especializados.
+Este guia aborda os relatórios principais, o recurso de relatórios gerais da API Data. A API Data v1 também tem relatórios de tempo real e de funil especializados.
 
-runReport é o método recomendado para consultas e é usado em todos os exemplos deste guia. Consulte recursos avançados para uma visão geral de outros métodos principais de geração de relatórios. Teste suas consultas com o Query Explorer.
+runReport é o método recomendado para consultas e é usado em todos os exemplos deste guia. Consulte recursos avançados para uma visão geral de outros métodos de relatórios principais. Use o Query Explorer para testar suas consultas.
 
 Visão geral de relatórios
 
@@ -39,15 +39,15 @@ Japão	2541
 França	12
 Especificar uma fonte de dados
 
-Cada solicitação runReport exige que você especifique um ID da propriedade do Google Analytics. A propriedade do Google Analytics especificada é usada como o conjunto de dados para essa consulta. Veja um exemplo:
+Cada solicitação de runReport exige que você especifique um ID de propriedade do Google Analytics. A propriedade do Analytics especificada é usada como o conjunto de dados para essa consulta. Veja um exemplo:
 
 POST https://analyticsdata.googleapis.com/v1beta/properties/GA_PROPERTY_ID:runReport
 
-A resposta dessa solicitação inclui apenas dados da propriedade do Google Analytics especificada como GA_PROPERTY_ID.
+A resposta dessa solicitação inclui apenas dados da propriedade do Analytics especificada como GA_PROPERTY_ID.
 
-Se você usar as bibliotecas de cliente da API Data, especifique a fonte de dados no parâmetro property, no formato properties/GA_PROPERTY_ID. Consulte o guia de início rápido para conferir exemplos de uso das bibliotecas de cliente.
+Se você usar as bibliotecas de cliente da API Data, especifique a fonte de dados no parâmetro property, no formato properties/GA_PROPERTY_ID. Consulte o guia de início rápido para ver exemplos de uso das bibliotecas de cliente.
 
-Consulte Enviar eventos do Measurement Protocol para o Google Analytics se quiser incluir esses eventos nos seus relatórios.
+Consulte Enviar eventos do Measurement Protocol para o Google Analytics se quiser incluir eventos do Measurement Protocol nos seus relatórios.
 
 Gerar um relatório
 
@@ -73,11 +73,11 @@ POST https://analyticsdata.googleapis.com/v1beta/properties/GA_PROPERTY_ID:runRe
 
 Consultar métricas
 
-Metrics são as medidas quantitativas dos seus dados de eventos. É necessário especificar pelo menos uma métrica nas solicitações runReport.
+As Metrics são as medições quantitativas dos seus dados de eventos. É necessário especificar pelo menos uma métrica nas solicitações runReport.
 
 Consulte Métricas da API para ver uma lista completa das métricas que podem ser consultadas.
 
-Confira um exemplo de solicitação que mostra três métricas agrupadas pela dimensão date:
+Veja um exemplo de solicitação que mostra três métricas, agrupadas pela dimensão date:
 
 HTTP
 Java
@@ -101,7 +101,7 @@ POST https://analyticsdata.googleapis.com/v1beta/properties/GA_PROPERTY_ID:runRe
     ],
   }
 
-Confira um exemplo de resposta que mostra 1.135 usuários ativos, 512 novos usuários e uma receita total de 73.0841 na moeda da propriedade do Google Analytics na data 20231025 (25 de outubro de 2023).
+Confira um exemplo de resposta que mostra 1.135 usuários ativos, 512 novos usuários e 73,0841 de receita total na moeda da sua propriedade do Google Analytics na data 20231025 (25 de outubro de 2023).
 
 "rows": [
 ...
@@ -130,7 +130,7 @@ Leia a resposta
 
 A resposta do relatório contém um cabeçalho e linhas de dados. O cabeçalho consiste em DimensionHeaders e MetricHeaders, que listam as colunas no relatório. Cada linha consiste em DimensionValues e MetricValues. A ordem das colunas é consistente na solicitação, no cabeçalho e nas linhas.
 
-Confira um exemplo de resposta para a solicitação de exemplo anterior:
+Veja um exemplo de resposta para a solicitação de amostra anterior:
 
 {
   "dimensionHeaders": [
@@ -176,13 +176,13 @@ Confira um exemplo de resposta para a solicitação de exemplo anterior:
 
 Agrupar e filtrar dados
 
-As dimensões são atributos qualitativos que você pode usar para agrupar e filtrar seus dados. Por exemplo, a dimensão city indica a cidade, como Paris ou New York, em que cada evento foi originado. As dimensões são opcionais para solicitações runReport, e você pode usar até nove dimensões por solicitação.
+As dimensões são atributos qualitativos que você pode usar para agrupar e filtrar seus dados. Por exemplo, a dimensão city indica a cidade, como Paris ou New York, de origem de cada evento. As dimensões são opcionais para solicitações runReport, e é possível usar até nove dimensões por solicitação.
 
 Consulte as dimensões da API para ver uma lista completa das dimensões que podem ser usadas para agrupar e filtrar seus dados.
 
 Grupo
 
-Confira um exemplo de solicitação que agrupa usuários ativos em três dimensões:
+Veja um exemplo de solicitação que agrupa usuários ativos em três dimensões:
 
 HTTP
 Java
@@ -206,7 +206,7 @@ POST https://analyticsdata.googleapis.com/v1beta/properties/GA_PROPERTY_ID:runRe
     "metrics": [{ "name": "activeUsers" }]
   }
 
-Confira um exemplo de linha de relatório para a solicitação anterior. Essa linha mostra que houve 47 usuários ativos durante o período especificado com eventos da Cidade do Cabo, na África do Sul.
+Veja um exemplo de linha de relatório para a solicitação anterior. Essa linha mostra que havia 47 usuários ativos durante o período especificado com eventos da Cidade do Cabo, África do Sul.
 
 "rows": [
 ...
@@ -233,9 +233,9 @@ Confira um exemplo de linha de relatório para a solicitação anterior. Essa li
 
 Filtro
 
-Você gera relatórios com dados apenas para valores de dimensões específicas. Para filtrar dimensões, especifique um FilterExpression no campo dimensionFilter.
+Você gera relatórios com dados apenas para valores de dimensão específicos. Para filtrar dimensões, especifique um FilterExpression no campo dimensionFilter.
 
-Confira um exemplo que retorna um relatório de série temporal de eventCount, quando eventName é first_open para cada date :
+Veja um exemplo que retorna um relatório de série temporal de eventCount, quando eventName é first_open para cada date :
 
 HTTP
 Java
@@ -257,7 +257,7 @@ POST https://analyticsdata.googleapis.com/v1beta/properties/GA_PROPERTY_ID:runRe
     },
   }
 
-Confira outro exemplo de FilterExpression, em que andGroup inclui apenas dados que atendem a todos os critérios na lista de expressões. Este dimensionFilter seleciona quando browser é Chrome e countryId é US:
+Veja outro exemplo de FilterExpression, em que andGroup inclui apenas dados que atendem a todos os critérios na lista de expressões. Este dimensionFilter seleciona quando browser é Chrome e countryId é US:
 
 HTTP
 Java
@@ -291,7 +291,7 @@ Node.js
 
 Um orGroup inclui dados que atendem a qualquer um dos critérios na lista de expressões.
 
-Um notExpression exclui dados que correspondem à expressão interna. Confira um dimensionFilter que retorna dados apenas quando o pageTitle não é My Homepage. O relatório mostra dados de eventos para todos os pageTitle, exceto My Homepage:
+Um notExpression exclui dados que correspondem à expressão interna. Veja um dimensionFilter que retorna dados apenas quando pageTitle não é My Homepage. O relatório mostra dados de eventos para todos os pageTitle, exceto My Homepage:
 
 HTTP
 Java
@@ -311,7 +311,7 @@ Node.js
 },
 ...
 
-Um inListFilter corresponde a dados de qualquer um dos valores na lista. Confira uma dimensionFilter que retorna dados de eventos em que eventName é qualquer um dos seguintes valores: purchase, in_app_purchase e app_store_subscription_renew:
+Um inListFilter corresponde aos dados de qualquer um dos valores na lista. Confira um dimensionFilter que retorna dados de eventos em que eventName é qualquer um de purchase, in_app_purchase e app_store_subscription_renew:
 
 HTTP
 Java
@@ -333,9 +333,9 @@ Node.js
 
 Navegar por relatórios longos
 
-Por padrão, o relatório contém apenas as primeiras 10.000 linhas de dados de eventos. Para ver até 250.000 linhas no relatório, inclua "limit": 250000 no RunReportRequest.
+Por padrão, o relatório contém apenas as primeiras 10.000 linhas de dados de eventos. Para visualizar até 250.000 linhas no relatório, inclua "limit": 250000 no RunReportRequest.
 
-Para relatórios com mais de 250.000 linhas, é necessário enviar uma série de solicitações e navegar pelos resultados. Por exemplo, esta é uma solicitação para as primeiras 250.000 linhas:
+Para relatórios com mais de 250.000 linhas, é necessário enviar uma série de solicitações e paginar os resultados. Por exemplo, veja uma solicitação para as primeiras 250.000 linhas:
 
 HTTP
 Java
@@ -349,14 +349,14 @@ POST https://analyticsdata.googleapis.com/v1beta/properties/GA_PROPERTY_ID:runRe
     "offset": 0
   }
 
-O parâmetro rowCount na resposta indica o número total de linhas, independente dos valores limit e offset na solicitação. Por exemplo, se a resposta mostrar "rowCount": 572345, você precisará de três solicitações:
+O parâmetro rowCount na resposta indica o número total de linhas, independentemente dos valores limit e offset na solicitação. Por exemplo, se a resposta mostrar "rowCount": 572345, você precisará de três solicitações:
 
 offset	limite	Intervalo de índices de linha retornados
 0	250000	[ 0, 249999]
 250000	250000	[250000, 499999]
 500000	250000	[500000, 572345]
 
-Confira um exemplo de solicitação para as próximas 250.000 linhas. Todos os outros parâmetros, como dateRange, dimensions e metrics, precisam ser iguais à primeira solicitação.
+Veja um exemplo de solicitação para as próximas 250.000 linhas. Todos os outros parâmetros, como dateRange, dimensions e metrics, precisam ser iguais aos da primeira solicitação.
 
 HTTP
 Java
@@ -373,7 +373,7 @@ POST https://analyticsdata.googleapis.com/v1beta/properties/GA_PROPERTY_ID:runRe
 Observação: a lógica de paginação da API Data é diferente do padrão de design de paginação comum de outras APIs do Google devido ao formato tabular das respostas da API Data.
 Usar vários períodos
 
-Uma solicitação de relatório pode recuperar dados de vários dateRanges. Por exemplo, este relatório compara as duas primeiras semanas de agosto em 2022 e 2023:
+Uma solicitação de relatório pode recuperar dados de vários dateRanges. Por exemplo, este relatório compara as duas primeiras semanas de agosto de 2022 e 2023:
 
 HTTP
 Java
@@ -396,9 +396,9 @@ POST https://analyticsdata.googleapis.com/v1beta/properties/GA_PROPERTY_ID:runRe
     "metrics": [{ "name": "activeUsers" }]
   }
 
-Quando você inclui vários dateRanges em uma solicitação, uma coluna dateRange é adicionada automaticamente à resposta. Quando a coluna dateRange é date_range_0, os dados dessa linha são referentes ao primeiro período. Quando a coluna dateRange é date_range_1, os dados dessa linha são referentes ao segundo período.
+Quando você inclui vários dateRanges em uma solicitação, uma coluna dateRange é adicionada automaticamente à resposta. Quando a coluna dateRange é date_range_0, os dados dessa linha são referentes ao primeiro período. Quando a coluna dateRange é date_range_1, os dados dessa linha são do segundo período.
 
-Confira um exemplo de resposta para dois períodos:
+Veja um exemplo de resposta para dois períodos:
 
 {
   "dimensionHeaders": [
@@ -452,7 +452,7 @@ Confira um exemplo de resposta para dois períodos:
 
 Próximas etapas
 
-Consulte recursos avançados e relatório de tempo real para uma visão geral dos recursos de relatórios mais avançados da API Data v1.
+Consulte os recursos avançados e os relatórios de tempo real para uma visão geral dos recursos de relatórios mais avançados da API Data v1.
 
 Isso foi útil?
 Envie comentários
@@ -463,4 +463,4 @@ Tente fazer login na sua Conta do Google.
 
 Exceto em caso de indicação contrária, o conteúdo desta página é licenciado de acordo com a Licença de atribuição 4.0 do Creative Commons, e as amostras de código são licenciadas de acordo com a Licença Apache 2.0. Para mais detalhes, consulte as políticas do site do Google Developers. Java é uma marca registrada da Oracle e/ou afiliadas.
 
-Última atualização 2026-11-02 UTC.
+Última atualização 2026-12-22 UTC.

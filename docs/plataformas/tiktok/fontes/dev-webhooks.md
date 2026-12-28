@@ -1,14 +1,14 @@
 ---
 titulo: "Webhooks Overview — eventos de publicação e de autorização"
 url: https://developers.tiktok.com/doc/webhooks-overview
-capturado_em: 2026-11-08
-hash: eeb678d7add366ac
+capturado_em: 2026-12-28
+hash: a048f283727f4a17
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
 > este arquivo é a cópia de trabalho da biblioteca. Não edite à mão.
 
-Last updated August 4, 2026
+Last updated November 30, 2026
 Overview
 Overview
 
@@ -28,6 +28,9 @@ If a 200 HTTP status code is not returned, TikTok assumes that the delivery was 
 TikTok makes a best effort for "at least once delivery" of webhooks. Webhook endpoints might receive the same event more than once. There should be a guard against duplicated event receipts by making your event processing idempotent.
 
 Was this document helpful?
+Need help?
+Ask AI
+Submit feedback
 On this page
 Overview
 Requirements and Limitations

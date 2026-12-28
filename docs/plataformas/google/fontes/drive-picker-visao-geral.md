@@ -1,8 +1,8 @@
 ---
 titulo: "Google Picker API — visão geral (o seletor de arquivos do Google)"
 url: https://developers.google.com/workspace/drive/picker/guides/overview
-capturado_em: 2026-11-08
-hash: a8beb8a22c127280
+capturado_em: 2026-12-28
+hash: 234a333e5fdabe59
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -10,7 +10,7 @@ hash: a8beb8a22c127280
 
 O Google usa tecnologia de IA na tradução de conteúdos para seu idioma de preferência. As traduções com IA podem ter erros.
 Envie comentários
-Visão geral do Google Picker
+Visão geral do Google Picker 
 Nesta página
 Principais casos de uso
 Comparação entre apps da Web e apps para computador e dispositivos móveis

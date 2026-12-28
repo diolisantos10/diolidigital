@@ -1,15 +1,15 @@
 ---
 titulo: "Google Analytics — política do Measurement Protocol, SDK e User-ID"
 url: https://developers.google.com/analytics/devguides/collection/protocol/ga4/policy?hl=pt-br
-capturado_em: 2026-11-08
-hash: 07b4df7233b588cc
+capturado_em: 2026-12-28
+hash: e33a98df3689c963
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
 > este arquivo é a cópia de trabalho da biblioteca. Não edite à mão.
 
 Envie comentários
-Política do Measurement Protocol, SDK e User-ID
+Política do Measurement Protocol, SDK e User-ID 
 
 As políticas a seguir se aplicam a todos os aplicativos que usam os recursos de Protocolo de avaliação do Google Analytics, SDKs e/ou User ID:
 

@@ -1,14 +1,14 @@
 ---
 titulo: "Business Profile APIs — enviar fotos e mídia"
 url: https://developers.google.com/my-business/content/upload-photos?hl=pt-br
-capturado_em: 2026-11-08
-hash: d0752d438d76213a
+capturado_em: 2026-12-28
+hash: 0c49dd4639e66504
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
 > este arquivo é a cópia de trabalho da biblioteca. Não edite à mão.
 
-Fazer upload de mídia
+Fazer upload de mídia 
 Nesta página
 Upload usando um URL
 Upload usando bytes

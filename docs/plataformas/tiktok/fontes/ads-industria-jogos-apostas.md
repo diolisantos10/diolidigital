@@ -1,8 +1,8 @@
 ---
 titulo: "TikTok Advertising Policies — Gambling and Games (por mercado, inclui Brasil)"
 url: https://ads.tiktok.com/help/article/tiktok-ads-policy-gambling-and-games
-capturado_em: 2026-11-08
-hash: fc3aadff381d36b8
+capturado_em: 2026-12-28
+hash: 199485a64930528c
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -65,7 +65,7 @@ Policies and security /
 Advertising Policies /
 Advertising policies /
 Gambling and Games
-Last updated: October 2026
+Last updated: December 2026
 Principle
 
 Many people around the world find entertainment through games of chance. To support responsible gambling practices, gambling ads may not feature or appeal to young people. Ads showing gambling-like activities may also be limited in certain formats. See the Market-specific requirements section for more details.
@@ -191,53 +191,19 @@ Argentina
 
 Offline gambling
 
-Brick and mortar casinos are allowed if the following requirement is met:
+Brick and mortar casinos or any other forms of offline gambling are not allowed.
 
-Work with a TikTok sales representative to determine eligibility and obtain permission to run ads.
+Online gambling is not allowed.
 
-Online gambling
+Online casinos, sports betting, horse racing or any other forms of online gambling are not allowed.
 
-Online casinos are allowed if the following requirement is met:
+Non-casino games are not allowed.
 
-Work with a TikTok sales representative to determine eligibility and obtain permission to run ads.
+Fantasy and daily-fantasy sports, rewarded gaming, lotteries or any other forms of non-casino gambling are not allowed.
 
-Sports betting is allowed if the following requirement is met:
+Social casino games are not allowed.
 
-Work with a TikTok sales representative to determine eligibility and obtain permission to run ads.
-
-Examples of what is not allowed:
-
-Horse racing
-
-All other forms of online gambling ads
-
-Non-casino games
-
-Fantasy sports is allowed if the following requirement is met:
-
-Work with a TikTok sales representative to determine eligibility and obtain permission to run ads.
-
-Rewarded gaming is allowed if the following requirement is met:
-
-Work with a TikTok sales representative to determine eligibility and obtain permission to run ads.
-
-Examples of what is allowed:
-
-Free skill-based games with money-out options
-
-Lotteries are allowed if the following requirement are met:
-
-Work with a TikTok sales representative to determine eligibility and obtain permission to run ads.
-
-Examples of what is not allowed:
-
-Daily fantasy sports
-
-All other forms of non-casino games are not allowed
-
-Gambling Information is allowed if the following requirements are met:
-
-Work with a TikTok Sales Representative to determine eligibility and obtain permission to run ads.
+Gambling Information services are not allowed.
 
 Australia
 
@@ -1759,19 +1725,21 @@ Examples of what is not allowed:
 
 Casinos & Gambling Venues
 
-Fantasy Sports
-
 Gambling Games
 
 Offline Gambling Services
 
-Non-casino games are not allowed.
+Non-casino games:
 
-Exception: National lotteries are allowed if the following requirements are met:
+National lotteries are allowed if the following requirements are met:
 
 Work with a TikTok sales representative to determine eligibility and obtain permission to run ads.
 
 Be owned, operated, or regulated by a government entity.
+
+Fantasy sports and daily fantasy sports are allowed if the following requirement is met:
+
+Work with a TikTok sales representative to determine eligibility and obtain permission to run ads.
 
 Social casino games are allowed if the following requirements are met:
 
@@ -2267,11 +2235,7 @@ Online gambling is not allowed.
 
 Non-casino games are not allowed.
 
-Social casino games are allowed if the following requirements are met:
-
-Work with a TikTok sales representative to determine eligibility and obtain permission to run ads.
-
-Do not involve real money or financial rewards. It should be clear from the presentation of the ad that players cannot win real money.
+Social casino games are not allowed.
 
 Slovakia
 

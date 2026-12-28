@@ -1,8 +1,8 @@
 ---
 titulo: "Marketing API — referência de Campaign (ad-campaign-group)"
 url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-campaign-group
-capturado_em: 2026-11-08
-hash: 4d6122084832f301
+capturado_em: 2026-12-28
+hash: 5e04e38735edb37c
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -40,8 +40,8 @@ PHP SDK
 JavaScript SDK
 Android SDK
 iOS SDK
-GET v25.0/...?fields={fieldname_of_type_Campaign} HTTP/1.1
-Host: graph.facebook.com
+GET v25.0/...?fields={fieldname_of_type_Campaign} HTTP/1.1
+Host: graph.facebook.com
 
 Teste no Explorador da Graph API
 Para saber como usar a Graph API, leia nosso guia Como usar a Graph API
@@ -473,8 +473,8 @@ JavaScript SDK
 Android SDK
 iOS SDK
 cURL
-POST /v25.0/act_<AD_ACCOUNT_ID>/campaigns HTTP/1.1
-Host: graph.facebook.com
+POST /v25.0/act_<AD_ACCOUNT_ID>/campaigns HTTP/1.1
+Host: graph.facebook.com
 
 name=My+campaign&objective=OUTCOME_TRAFFIC&status=PAUSED&special_ad_categories=%5B%5D&is_adset_budget_sharing_enabled=0
 

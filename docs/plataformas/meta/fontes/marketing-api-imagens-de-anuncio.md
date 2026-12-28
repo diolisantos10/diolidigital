@@ -1,8 +1,8 @@
 ---
 titulo: "Marketing API — upload de imagens de anúncio (adimages)"
 url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-account/adimages
-capturado_em: 2026-11-08
-hash: be4e49b8267579c5
+capturado_em: 2026-12-28
+hash: afda5721e88848ff
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -29,8 +29,8 @@ PHP SDK
 JavaScript SDK
 Android SDK
 iOS SDK
-GET /v25.0/{ad-account-id}/adimages HTTP/1.1
-Host: graph.facebook.com
+GET /v25.0/{ad-account-id}/adimages HTTP/1.1
+Host: graph.facebook.com
 
 Teste no Explorador da Graph API
 Para saber como usar a Graph API, leia nosso guia Como usar a Graph API

@@ -1,14 +1,14 @@
 ---
 titulo: "Display API — List Videos (/v2/video/list/, métricas de like/comment/share/view)"
 url: https://developers.tiktok.com/doc/tiktok-api-v2-video-list
-capturado_em: 2026-11-08
-hash: 94f9dd7f035ae956
+capturado_em: 2026-12-28
+hash: d7e05ba0f9839dd7
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
 > este arquivo é a cópia de trabalho da biblioteca. Não edite à mão.
 
-Last updated August 4, 2026
+Last updated November 26, 2026
 List Videos
 Overview
 

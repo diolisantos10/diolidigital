@@ -1,14 +1,14 @@
 ---
 titulo: "Business Profile APIs — conceito de local (location)"
 url: https://developers.google.com/my-business/content/locations?hl=pt-br
-capturado_em: 2026-11-08
-hash: 618dc6f1a322023f
+capturado_em: 2026-12-28
+hash: e59312f189a4db72
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
 > este arquivo é a cópia de trabalho da biblioteca. Não edite à mão.
 
-Locais
+Locais 
 Nesta página
 Grupo de unidades da empresa (ou grupos por locais)
 Agências e terceiros

@@ -1,8 +1,8 @@
 ---
 titulo: "Google Ads API — níveis de acesso e RMF"
 url: https://developers.google.com/google-ads/api/docs/productionize/access-levels?hl=pt-br
-capturado_em: 2026-11-08
-hash: c10e5f6f6c645552
+capturado_em: 2026-12-28
+hash: 0215437c23a40bd3
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -10,7 +10,7 @@ hash: c10e5f6f6c645552
 
 O Google usa tecnologia de IA na tradução de conteúdos para seu idioma de preferência. As traduções com IA podem ter erros.
 Envie comentários
-Níveis de acesso e RMF
+Níveis de acesso e RMF 
 
 A API Google Ads tem níveis de acesso associados ao projeto do Google Cloud e usa um processo de análise de aplicativos para conceder vários níveis de acesso. É importante planejar e conseguir os níveis de acesso corretos antes de produzir o aplicativo.
 
@@ -35,4 +35,4 @@ Tente fazer login na sua Conta do Google.
 
 Exceto em caso de indicação contrária, o conteúdo desta página é licenciado de acordo com a Licença de atribuição 4.0 do Creative Commons, e as amostras de código são licenciadas de acordo com a Licença Apache 2.0. Para mais detalhes, consulte as políticas do site do Google Developers. Java é uma marca registrada da Oracle e/ou afiliadas.
 
-Última atualização 2026-10-30 UTC.
+Última atualização 2026-12-03 UTC.

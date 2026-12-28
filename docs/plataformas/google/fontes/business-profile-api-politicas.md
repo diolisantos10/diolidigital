@@ -1,8 +1,8 @@
 ---
 titulo: "Business Profile APIs — políticas de uso"
 url: https://developers.google.com/my-business/content/policies?hl=pt-br
-capturado_em: 2026-11-08
-hash: 6ed123ab5097f373
+capturado_em: 2026-12-28
+hash: 99f7747f8de348d2
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -20,7 +20,7 @@ Rescisão do relacionamento com o cliente final
 
 Projeto: /my-business/_project.yaml Reserva: /my-business/_book.yaml
 
-Políticas das APIs do Perfil da Empresa
+Políticas das APIs do Perfil da Empresa 
 
 A meta das nossas políticas é garantir que as APIs do Perfil da Empresa sejam usadas para oferecer suporte e aprimorar a ferramenta, além de proporcionar uma experiência transparente e consistente ao cliente final, ou seja, ao proprietário da empresa.
 

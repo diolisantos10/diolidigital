@@ -1,8 +1,8 @@
 ---
 titulo: "Perfil de Empresa — denunciar avaliações impróprias"
 url: https://support.google.com/business/answer/4596773?hl=pt-BR
-capturado_em: 2026-11-08
-hash: 8e06e17ee88b7943
+capturado_em: 2026-12-28
+hash: b571363f980ed544
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -91,12 +91,12 @@ Depois que você denunciar a atividade e as contribuições de um usuário, vamo
 
 Sobre a detecção automática de spam e a remoção de avaliações
 
-Para remover avaliações identificadas como spam, o Google usa a detecção automática de spam. Isso ajuda a melhorar a experiência dos usuários e a destacar avaliações autênticas, relevantes e úteis. Às vezes, o sistema também pode remover avaliações legítimas por engano. Se isso acontecer, fale com o suporte para receber ajuda.
+Para remover avaliações identificadas como spam, o Google usa um mecanismo de detecção automática. Isso ajuda a melhorar a experiência dos usuários e a destacar avaliações autênticas, relevantes e úteis. Às vezes, o sistema também pode remover avaliações legítimas por engano. Se isso acontecer, entre em contato com o suporte.
 
 Recursos relacionados
 Entender as avaliações ausentes e atrasadas
 Restrições no Perfil da Empresa por violações da política
-Dicas para receber mais avaliações no Google
+Dicas para receber mais avaliações do Google
 Esta página pode ter conteúdo que foi traduzido com tecnologia de IA. As traduções de IA podem conter erros.
 Precisa de mais ajuda?
 Siga as próximas etapas:

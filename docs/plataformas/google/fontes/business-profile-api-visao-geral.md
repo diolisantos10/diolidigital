@@ -1,14 +1,14 @@
 ---
 titulo: "Business Profile APIs — visão geral"
 url: https://developers.google.com/my-business/content/overview?hl=pt-br
-capturado_em: 2026-11-08
-hash: 0d15beda3661c969
+capturado_em: 2026-12-28
+hash: a0cb32d641c96a46
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
 > este arquivo é a cópia de trabalho da biblioteca. Não edite à mão.
 
-Visão geral do Perfil da Empresa
+Visão geral do Perfil da Empresa 
 Nesta página
 APIs do Perfil da Empresa
 Qualificação para uso das APIs Business Profile

@@ -1,8 +1,8 @@
 ---
 titulo: "Marketing API — referência de AdCreative"
 url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative
-capturado_em: 2026-11-08
-hash: 6d079804a262a6cb
+capturado_em: 2026-12-28
+hash: b37551b352dfa630
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -129,8 +129,8 @@ JavaScript SDK
 Android SDK
 iOS SDK
 cURL
-GET /v25.0/<CREATIVE_ID>/?fields=asset_feed_spec HTTP/1.1
-Host: graph.facebook.com
+GET /v25.0/<CREATIVE_ID>/?fields=asset_feed_spec HTTP/1.1
+Host: graph.facebook.com
 
 Teste no Explorador da Graph API
 Para saber como usar a Graph API, leia nosso guia Como usar a Graph API

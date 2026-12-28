@@ -1,88 +1,189 @@
 ---
 titulo: "Content Posting API — Get Post Status (/v2/post/publish/status/fetch/ e códigos de erro)"
 url: https://developers.tiktok.com/doc/content-posting-api-reference-get-video-status
-capturado_em: 2026-11-08
-hash: 895fb0ef7d3b47aa
+capturado_em: 2026-12-28
+hash: bda61aceb3887446
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
 > este arquivo é a cópia de trabalho da biblioteca. Não edite à mão.
 
-Last updated August 4, 2026
+Last updated December 16, 2026
 Get Post Status
 
-New: Content Posting API now supports posting photos!
+Retrieves the status of a post or upload that you started with the Content Posting API. Pass the publish_id returned when you initialized the post. To be notified of status changes instead of polling, see Track Post Status.
 
-For content uploaded with the Content Posting API, two mechanisms are provided for developers to check the status of the post by the TikTok user:
-
-Fetch Status endpoint: An API endpoint for polling the status of the post.
-Content Posting webhooks: Events that notify your registered endpoint of the final outcome of the post.
-Content Status Overview
-
-Content uploaded to TikTok undergoes several stages before it is published. This process can be visualized with the following diagram:
-
-Direct Post:
-Content Upload
-
-The time taken in any given stage can vary by use cases and a time limit is not guaranteed for the content posting process. The following are some helpful details:
-
-The average processing times for content processing vary by content size:
-512 MB: Less than half a minute
-1 GB: About one minute
-4 GB: More than two minutes
-If the post was created for public viewership, it must undergo TikTok's moderation process. Based on TikTok's policies, developers are not provided with the post_id until this process is complete.
-Moderation usually finishes within one minute.
-In some cases, moderation may take a few hours.
-Fetch Status endpoint
+Endpoint
 
 HTTP URL
 
 	
 
-/v2/post/publish/status/fetch/
+https://open.tiktokapis.com/v2/post/publish/status/fetch/
 
-HTTP Method
+HTTP method
 
 	
 
 POST
 
-Scope
+Scopes
 
 	
 
-video.upload/video.publish
+video.publish, video.upload
+
+Content type
+
+	
+
+application/json; charset=UTF-8
+
+Rate limit
+
+Each user access token is limited to 30 requests per minute.
 
 Request
+Headers
 
-Note: Each user access_token is limited to 30 requests per minute.
+Field
 
-POST /v2/post/publish/status/fetch/ HTTP /1.1
-Host: open.tiktokapis.com
-Authorization: Bearer {{AccessToken}}
-Content-Type: application/json; charset=UTF-8
+	
 
-{
-    "publish_id": {PUBLISH_ID}
-}
+Type
+
+	
+
+Description
+
+	
+
+Required
+
+	
+
+Example
+
+Authorization
+
+	
+
+string
+
+	
+
+The user access token used to initialize the post, prefixed with Bearer.
+
+	
+
+Yes
+
+	
+
+Bearer act.example12345Example12345Example
+
+Content-Type
+
+	
+
+string
+
+	
+
+The media type of the request body.
+
+	
+
+Yes
+
+	
+
+application/json; charset=UTF-8
+
+Request body
+
+Field
+
+	
+
+Type
+
+	
+
+Description
+
+	
+
+Required
+
+	
+
+Example
+
+publish_id
+
+	
+
+string
+
+	
+
+The ID returned when you initialized the post or upload.
+
+	
+
+Yes
+
+	
+
+v_pub_url~v2.123456789
+
+Request example
+curl --location 'https://open.tiktokapis.com/v2/post/publish/status/fetch/' \
+--header 'Authorization: Bearer ACCESS_TOKEN' \
+--header 'Content-Type: application/json; charset=UTF-8' \
+--data '{
+  "publish_id": "PUBLISH_ID"
+}'
+
+Replace the following:
+
+ACCESS_TOKEN: the user access token used to initialize the post.
+PUBLISH_ID: the publish_id returned when you initialized the post.
 Response
-200 OK
+Response body
 
-{
-    "data": {
-        "status": "FAILED",
-        "fail_reason": "picture_size_check_failed",
-        "publicaly_available_post_id": [],
-        "uploaded_bytes": 10000
-    },
-    
-    "error": {
-         "code": "ok",
-         "message": "",
-         "log_id": "202210112248442CB9319E1FB30C1073F3"
-     }
-}
-Nested data struct
+Field
+
+	
+
+Type
+
+	
+
+Description
+
+data
+
+	
+
+PostStatus
+
+	
+
+The status of the post.
+
+error
+
+	
+
+ErrorStruct
+
+	
+
+The error object. error.code is ok on success.
+
+PostStatus
 
 Field
 
@@ -102,13 +203,12 @@ string
 
 	
 
-The following are the available statuses:
-
-PROCESSING_UPLOAD: Only available for FILE_UPLOAD. Indicates that the upload is in process.
-PROCESSING_DOWNLOAD: Only available for PULL_FROM_URL. Indicates that the download from the URL is in process.
-SEND_TO_USER_INBOX: Only available when you choose to upload content. Indicates that a notification has been sent to creator's inbox to complete the draft post using TikTok's editing flow.
-PUBLISH_COMPLETE: For the Direct Post, it indicates that the content has been posted. For the Upload Content, it indicates that the user has clicked on the inbox notification and has successfully posted the media using TikTok editing flow.
-FAILED: Indicates that an error has occurred and the entire process has failed.
+The status of the post. One of:
+• PROCESSING_UPLOAD: TikTok is receiving the file. Returned only for FILE_UPLOAD.
+• PROCESSING_DOWNLOAD: TikTok is downloading the file from the URL. Returned only for PULL_FROM_URL.
+• SEND_TO_USER_INBOX: TikTok has sent the user an inbox notification to finish the draft in TikTok's editing flow. Returned only for uploads.
+• PUBLISH_COMPLETE: For a direct post, the content is posted. For an upload, the user has opened the notification and posted the content.
+• FAILED: The process failed. See fail_reason.
 
 fail_reason
 
@@ -118,7 +218,7 @@ string
 
 	
 
-Refer to the fail_reason table to see whether the issue is with the developer, the TikTok creator, or TikTok APIs
+The reason the post failed. Returned only when status is FAILED. See Fail reasons.
 
 publicaly_available_post_id
 
@@ -128,9 +228,7 @@ list<int64>
 
 	
 
-post_id is returned only if the post is published for public viewership and has been approved by the TikTok moderation process.
-
-Creators may use the uploaded content draft to create multiple pieces of content.
+The IDs of the published posts. Returned only after the post is published for public viewing and has passed TikTok's moderation. A user can create more than one post from one uploaded draft.
 
 uploaded_bytes
 
@@ -140,7 +238,7 @@ int64
 
 	
 
-The number of bytes uploaded (1-indexed) for FILE_UPLOAD
+The number of bytes TikTok has received. Returned only for FILE_UPLOAD.
 
 downloaded_bytes
 
@@ -150,29 +248,223 @@ int64
 
 	
 
-The number of bytes downloaded (1-indexed) for PULL_FROM_URL
+The number of bytes TikTok has downloaded. Returned only for PULL_FROM_URL.
 
-Nested error struct
+Fail reasons
 
-HTTP Status
+fail_reason and the post.publish.failed webhook return one of the following values:
 
-	
-
-error.code
+Value
 
 	
 
 Description
 
-200
+	
+
+Resolution
+
+auth_removed
 
 	
 
-ok
+The user removed your app's access while the file was being transferred, so the post was stopped.
 
 	
 
-The request was successful
+Don't retry.
+
+duration_check_failed
+
+	
+
+The video doesn't meet the duration requirements.
+
+	
+
+Check the video requirements.
+
+file_format_check_failed
+
+	
+
+The media format isn't supported.
+
+	
+
+Check the media requirements.
+
+frame_rate_check_failed
+
+	
+
+The video's frame rate isn't supported.
+
+	
+
+Check the video requirements.
+
+internal
+
+	
+
+Part of the TikTok server is unavailable.
+
+	
+
+Retry.
+
+photo_pull_failed
+
+	
+
+TikTok couldn't download the photo, because of a connection error or because the download didn't finish within 1 hour.
+
+	
+
+Check that the URL is publicly accessible and not bandwidth-limited. If the URL is valid, retry.
+
+picture_size_check_failed
+
+	
+
+The picture size isn't supported.
+
+	
+
+Check the media requirements.
+
+publish_cancelled
+
+	
+
+You canceled the download.
+
+	
+
+No action needed.
+
+spam_risk
+
+	
+
+TikTok's Trust and Safety team determined that the request is risky.
+
+	
+
+Don't retry.
+
+spam_risk_text
+
+	
+
+TikTok's Trust and Safety team determined that the description text is risky or spam.
+
+	
+
+Don't retry.
+
+spam_risk_too_many_posts
+
+	
+
+The user has made too many posts through the API in the last 24 hours.
+
+	
+
+Ask the user to post from the TikTok app instead.
+
+spam_risk_user_banned_from_posting
+
+	
+
+TikTok's Trust and Safety team has banned the user from making new posts.
+
+	
+
+Don't retry.
+
+video_pull_failed
+
+	
+
+TikTok couldn't download the video, because of a connection error or because the download didn't finish within 1 hour.
+
+	
+
+Check that the URL is publicly accessible and not bandwidth-limited. If the URL is valid, retry.
+
+ErrorStruct
+
+Field
+
+	
+
+Type
+
+	
+
+Description
+
+code
+
+	
+
+string
+
+	
+
+The error code. ok indicates success. Any other value means the request failed. See Error codes.
+
+message
+
+	
+
+string
+
+	
+
+A human-readable description of the error.
+
+log_id
+
+	
+
+string
+
+	
+
+The unique identifier for the request. Include this value when contacting support.
+
+Response example
+{
+  "data": {
+    "status": "FAILED",
+    "fail_reason": "picture_size_check_failed",
+    "publicaly_available_post_id": [],
+    "uploaded_bytes": 10000
+  },
+  "error": {
+    "code": "ok",
+    "message": "",
+    "log_id": "202508010000000000000000000000000"
+  }
+}
+Error codes
+
+HTTP status
+
+	
+
+Error code
+
+	
+
+Description
+
+	
+
+Resolution
 
 400
 
@@ -182,7 +474,11 @@ invalid_publish_id
 
 	
 
-The publish_id does not exist
+The publish_id doesn't exist.
+
+	
+
+Check the publish_id and retry.
 
 400
 
@@ -192,7 +488,11 @@ token_not_authorized_for_specified_publish_id
 
 	
 
-The access_token does not have authorization to cancel the publish
+The access token isn't authorized for this publish_id.
+
+	
+
+Use the access token of the user who initialized the post.
 
 401
 
@@ -202,13 +502,25 @@ access_token_invalid
 
 	
 
-The access_token is invalid or has expired
+The access token is invalid or has expired.
+
+	
+
+Refresh the access token and retry.
+
+401
+
+	
 
 scope_not_authorized
 
 	
 
-The access_token does not bear user's grant on video.upload or video.publish
+The access token doesn't carry the user's grant of the video.upload or video.publish scope.
+
+	
+
+Ask the user to authorize the scope you used to initialize the post, then retry.
 
 429
 
@@ -218,7 +530,11 @@ rate_limit_exceeded
 
 	
 
-Your request is blocked due to exceeding the API rate limit
+The request exceeds the rate limit.
+
+	
+
+Wait until the limit resets, then retry.
 
 5xx
 
@@ -228,202 +544,28 @@ internal_error
 
 	
 
-TikTok server or network error. Try again later.
-
-Content Posting webhooks
-
-These events will be sent to your registered server when you have a webhook URL configured for your app in the TikTok for Developers website.
-
-Event Name
+A TikTok server or network error occurred.
 
 	
 
-Event Values
-
-	
-
-Description
-
-post.publish.failed
-
-	
-
-publish_id
-
-reason
-
-publish_type
-
-	
-
-The publishing action is not successful. The failure reason is sent as an enum string.
-
-publish_type should be INBOX_SHARE when using Upload endpoint (for users to review, edit and post in TikTok once they click inbox notification).
-
-post.publish.complete
-
-	
-
-publish_id
-
-publish_type
-
-	
-
-When uploading content, the event indicates that the TikTok user has created a post from the content you sent.
-
-It's possible for the user to make multiple posts from the content associated with one publish_id.
-
-post.publish.inbox_delivered
-
-	
-
-publish_id
-
-publish_type
-
-	
-
-Indicates that a notification has been sent to the creator's inbox to complete the draft post using TikTok's editing flow.
-
-publish_type can only be INBOX_SHARE when using upload endpoints.
-
-post.publish.publicly_available
-
-	
-
-publish_id
-
-post_id
-
-publish_type
-
-	
-
-This event is sent when a post associated with the publish_id has become publicly viewable on TikTok. Non-public posts will not trigger this event unless the user makes them public later.
-
-post.publish.no_longer_publicaly_available
-
-	
-
-publish_id
-
-post_id
-
-publish_type
-
-	
-
-The event is sent when a post associated with the publish_id has ceased to be publicly viewable.
-
-Fail reasons
-
-The following is a list of fail_reason that may be returned by the HTTP endpoint or webhook events.
-
-fail_reason
-
-	
-
-Guidance
-
-file_format_check_failed
-
-	
-
-Unsupported media format. See Video Restrictions and Photo Restrictions.
-
-duration_check_failed
-
-	
-
-Video does not meet our duration restrictions. See Video Restrictions.
-
-frame_rate_check_failed
-
-	
-
-Unsupported frame rate. See Video Restrictions.
-
-picture_size_check_failed
-
-	
-
-Upsupported picture size. See Video Restrictions and Photo Restrictions.
-
-internal
-
-	
-
-Some parts of the TikTok server may currently be unavailable. This is a retryable error.
-
-video_pull_failed
-
-	
-
-The TikTok server encountered a connection error while downloading the specified video resource, or the download is terminated since it can not be completed within the one-hour timeout.
-
-Check if the supplied URL is publicly accessible or bandwidth-limited. If developers are certain that the URL is valid, a retry is recommended.
-
-photo_pull_failed
-
-	
-
-The TikTok server encountered a connection error while downloading the specified photo resource, or the download is terminated since it can not be completed within the one-hour timeout.
-
-Check if the supplied URL is publicly accessible or bandwidth-limited. If developers are certain that the URL is valid, a retry is recommended.
-
-publish_cancelled
-
-	
-
-Developers can cancel an ongoing download. After a successful cancellation, developers will receive a webhook containing this error reason.
-
-auth_removed
-
-	
-
-This TikTok creator has removed the developer's access while the download/uploading is being processed, so the publishing effort must be terminated.
-
-Retry should not be done.
-
-spam_risk_too_many_posts
-
-	
-
-This TikTok creator has created too many posts within the last 24 hours via OpenAPI.
-
-Try to post the videos from the TikTok Mobile App.
-
-spam_risk_user_banned_from_posting
-
-	
-
-TikTok TnS team has banned the creator from making new posts.
-
-Retry should not be done.
-
-spam_risk_text
-
-	
-
-TikTok TnS team determines that the description text has risky or spammy contents, so the publishing attempt is terminated.
-
-Retry should not be done.
-
-spam_risk
-
-	
-
-TikTok TnS team determines the publishing request is risky, so the publishing attempt is terminated
-
-Retry should not be done.
-
+Retry later.
+
+Related
+Track Post Status
+Cancel a Pull from URL Task
+Content Posting API Error Handling
 On this page
-Content Status Overview
-Fetch Status endpoint
+Endpoint
+Rate limit
 Request
+Headers
+Request body
+Request example
 Response
-Nested data struct
-Nested error struct
-Content Posting webhooks
+Response body
+PostStatus
 Fail reasons
+ErrorStruct
+Response example
+Error codes
+Related

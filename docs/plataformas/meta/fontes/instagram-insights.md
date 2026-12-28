@@ -1,8 +1,8 @@
 ---
 titulo: "Instagram Platform — insights (guia)"
 url: https://developers.facebook.com/documentation/instagram-platform/insights
-capturado_em: 2026-11-08
-hash: f28d2256e5ef38d6
+capturado_em: 2026-12-28
+hash: 2f81487bd4c32ec9
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -11,12 +11,11 @@ hash: f28d2256e5ef38d6
 Esta página foi traduzida do inglês para outro idioma usando IA. O conteúdo traduzido por IA pode conter erros, omissões ou divergências de sentido. Como a tradução automática pode ser imprecisa ou pouco clara, consulte o conteúdo original em inglês desta página para validar as orientações corretas.
 Isso foi útil?
 Insights da plataforma do Instagram
-Updated: 20 de out de 2026
+Updated: 14 de dez de 2026
 Copiar para LLM
 Ver como Markdown
 Este guia mostra como obter insights sobre contas profissionais e mídias do Instagram dos usuários do seu app usando a Plataforma do Instagram.
 Neste guia, os termos usuário do Instagram e conta profissional do Instagram são usados como sinônimos. Um objeto de usuário do Instagram representa a conta profissional do usuário do seu app no Instagram.
-Os insights do Instagram agora estão disponíveis para a API do Instagram com o Login do Instagram. Saiba mais.
 Antes de começar
 Você precisará do seguinte:
 Requisitos
@@ -74,126 +73,110 @@ Assinaturas de eventos de webhook
 story_insights – Disponível somente na API do Instagram com o Login do Facebook.
 Limitações
 Insights sobre a mídia
-Métricas como comments, likes e views retornam o engajamento apenas da mídia do Instagram e não incluem dados de outras plataformas. Por exemplo, comments retorna o número de comentários em uma foto, mas não comentários em anúncios que contêm essa foto. Use total_comments, total_likes e total_views no ponto de extremidade de insights para obter contagens agregadas que incluem engajamento de mídia de anúncio promovida/turbinada. Essas métricas totais estão disponíveis apenas para a API do Instagram com o Login do Facebook.
+Métricas como comments, likes, views e viewers retornam o engajamento apenas da mídia do Instagram e não incluem dados de outras plataformas. Por exemplo, comments retorna o número de comentários em uma foto, mas não comentários em anúncios que contêm essa foto. Use total_comments, total_likes, total_views e total_viewers no ponto de extremidade de insights para receber contagens agregadas que incluem engajamento de mídia de anúncio promovida/turbinada. Essas métricas totais e viewers não estão disponíveis para a API do Instagram com Login do Instagram.
 A mídia do Instagram de vídeo ao vivo só pode ser lida durante a transmissão desse conteúdo.
-Essa API retorna apenas dados de mídia de propriedade de contas profissionais do Instagram. Não é possível usar a API para obter dados de mídia de propriedade de contas pessoais do Instagram.
+Essa API retorna apenas dados de mídia de propriedade de contas profissionais do Instagram. Ela não pode ser usada para obter dados de mídia de propriedade de contas pessoais do Instagram.
 Insights sobre contas
 Algumas métricas não estão disponíveis para contas do Instagram com menos de 100 seguidores.
-Os dados de métricas do usuário são armazenados por até 90 dias.
+Algumas métricas, como viewers, total_views, follower_demographics_percentage e active_follower_count, não estão disponíveis para a API do Instagram com Login do Instagram.
+Os dados de métricas do usuário são armazenados por até 90 dias, a menos que a tabela Métricas indique o contrário.
 Só é possível obter informações de um usuário por vez.
 Insights sobre Páginas do Facebook não poderão ser acessados.
 Se os dados de insights solicitados não existirem ou estiverem indisponíveis, a API retornará um conjunto vazio para as métricas individuais, em vez de 0.
 Exemplos
 Solicitação de conta do Instagram
-O exemplo de API do Instagram com Login do Facebook a seguir obtém o número de impressions, profile_views e reach para a conta profissional do usuário do app no Instagram durante um período de 24 horas.
-Para obter métricas sobre uma conta empresarial ou de criador de conteúdo do Instagram, consulte o ponto de extremidade GET /<INSTAGRAM_USER_ID>/insights com o parâmetro metrics definido como uma lista separada por vírgulas das métricas, impressions, profile_views e reach, e o period definido como day.
+O exemplo de API do Instagram com Login do Facebook a seguir obtém os valores totais das métricas views, viewers e profile_views para a conta profissional do usuário do seu app no Instagram.
+Para obter métricas sobre uma conta comercial ou de criador de conteúdo do Instagram, consulte o ponto de extremidade GET /<INSTAGRAM_USER_ID>/insights com estes parâmetros:
+metric definido como uma lista separada por vírgulas das métricas: views, viewers e profile_views.
+period definido como day
+metric_type definido como total_value
 GET graph.facebook.com/17841405822304914/insights
-    ?metric=impressions,reach,profile_views
+    ?metric=views,viewers,profile_views
     &period=day
+    &metric_type=total_value
 Exemplo de resposta
-Se o processo for bem-sucedido, o app receberá uma matriz para cada métrica que inclui a descrição, o ID, o nome e o título, o período de mensuração e os valores da métrica.
+Se o processo for bem-sucedido, o app receberá uma matriz data com um objeto por métrica. Cada objeto inclui o nome, o período, o título, a descrição, o valor total e a identificação da métrica.
 {
   "data": [
     {
-      "name": "impressions",
+      "name": "views",
       "period": "day",
-      "values": [
-        {
-          "value": 32,
-          "end_time": "2018-01-11T08:00:00+0000"
-        },
-        {
-          "value": 32,
-          "end_time": "2018-01-12T08:00:00+0000"
-        }
-      ],
-      "title": "Impressions",
-      "description": "Total number of times the Business Account's media objects have been viewed",
-      "id": "instagram_business_account_id/insights/impressions/day"
+      "title": "Views",
+      "description": "The number of times your content was played or displayed. Content includes reels, posts, stories.",
+      "total_value": {
+        "value": 32
+      },
+      "id": "instagram_business_account_id/insights/views/day"
     },
     {
-      "name": "reach",
+      "name": "viewers",
       "period": "day",
-      "values": [
-        {
-          "value": 12,
-          "end_time": "2018-01-11T08:00:00+0000"
-        },
-        {
-          "value": 12,
-          "end_time": "2018-01-12T08:00:00+0000"
-        }
-      ],
-      "title": "Reach",
-      "description": "Total number of times the Business Account's media objects have been uniquely viewed",
-      "id": "instagram_business_account_id/insights/reach/day"
+      "title": "Viewers",
+      "description": "The number of Accounts Center accounts that have viewed your content at least once. Content includes reels, posts, stories, videos, live videos and ads. This metric is estimated.",
+      "total_value": {
+        "value": 12
+      },
+      "id": "instagram_business_account_id/insights/viewers/day"
     },
     {
       "name": "profile_views",
       "period": "day",
-      "values": [
-        {
-          "value": 15,
-          "end_time": "2018-01-11T08:00:00+0000"
-        },
-        {
-          "value": 15,
-          "end_time": "2018-01-12T08:00:00+0000"
-        }
-      ],
-      "title": "Profile Views",
-      "description": "Total number of users who have viewed the Business Account's profile within the specified period",
+      "title": "Profile visits",
+      "description": "The number of times your profile was visited.",
+      "total_value": {
+        "value": 15
+      },
       "id": "instagram_business_account_id/insights/profile_views/day"
     }
   ]
 }
 Solicitação de mídia do Instagram
-O exemplo de API do Instagram com Login do Instagram a seguir obtém o número de engagement, impressions e reach para a mídia do Instagram do usuário do seu app ao longo de um período de 24 horas.
-Para obter métricas sobre a mídia de uma conta empresarial ou de criador de conteúdo do Instagram, consulte o ponto de extremidade GET /<INSTAGRAM_MEDIA_ID>/insights com o parâmetro metrics definido como uma lista separada por vírgulas das métricas, engagement, impressions e reach, e o period definido como day.
-GET graph.instagram.com/17841491440582230/insights
-    ?metric=engagement,impressions,reach
+O exemplo de API do Instagram com o Login do Facebook a seguir obtém as métricas views, viewers e total_interactions para a publicação no Instagram do usuário do seu app durante a vida útil da publicação.
+Para obter métricas de mídia de uma conta empresarial ou de criador de conteúdo do Instagram, consulte o ponto de extremidade GET /<INSTAGRAM_MEDIA_ID>/insights com o parâmetro metric definido como uma lista separada por vírgulas das métricas: views, viewers e total_interactions.
+GET graph.facebook.com/17841491440582230/insights
+    ?metric=views,viewers,total_interactions
 Exemplo de resposta
-Se o processo for bem-sucedido, o app receberá uma matriz para cada métrica que inclui a descrição, o ID, o nome e o título, o período de mensuração e os valores da métrica.
+Se o processo for bem-sucedido, o app receberá uma matriz data com um objeto por métrica. Cada objeto inclui o nome, o período, os valores, o título, a descrição e a identificação da métrica.
 {
   "data": [
     {
-      "name": "engagement",
+      "name": "views",
+      "period": "lifetime",
+      "values": [
+        {
+          "value": 13
+        }
+      ],
+      "title": "Views",
+      "description": "The number of times your post was played or displayed.",
+      "id": "media_id/insights/views/lifetime"
+    },
+    {
+      "name": "viewers",
+      "period": "lifetime",
+      "values": [
+        {
+          "value": 13
+        }
+      ],
+      "title": "Viewers",
+      "description": "The number of Accounts Center accounts that have viewed your post at least once, not including views from ads. This metric is estimated.",
+      "id": "media_id/insights/viewers/lifetime"
+    },
+    {
+      "name": "total_interactions",
       "period": "lifetime",
       "values": [
         {
           "value": 8
         }
       ],
-      "title": "Engagement",
-      "description": "Total number of likes and comments on the media object",
-      "id": "media_id/insights/engagement/lifetime"
-    },
-    {
-      "name": "impressions",
-      "period": "lifetime",
-      "values": [
-        {
-          "value": 13
-        }
-      ],
-      "title": "Impressions",
-      "description": "Total number of times the media object has been seen",
-      "id": "media_id/insights/impressions/lifetime"
-    },
-    {
-      "name": "reach",
-      "period": "lifetime",
-      "values": [
-        {
-          "value": 13
-        }
-      ],
-      "title": "Reach",
-      "description": "Total number of unique accounts that have seen the media object",
-      "id": "media_id/insights/reach/lifetime"
+      "title": "Post interactions",
+      "description": "The number of likes, saves, comments and shares on your post minus the number of unlikes, unsaves and deleted comments.",
+      "id": "media_id/insights/total_interactions/lifetime"
     }
   ]
 }
 Próximas etapas
-Acesse a referência da API para ver todas as métricas disponíveis para contas empresariais e de criadores de conteúdo do Instagram e os respectivos objetos de mídia do Instagram.
+Consulte a referência da API para ver todas as métricas disponíveis para contas empresariais e de criadores de conteúdo do Instagram e os respectivos objetos de mídia do Instagram.
 Você achou esta página útil?

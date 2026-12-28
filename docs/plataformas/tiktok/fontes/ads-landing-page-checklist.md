@@ -1,8 +1,8 @@
 ---
 titulo: "Best Practices for your landing page (Ad Review Checklist)"
 url: https://ads.tiktok.com/help/article/ad-review-checklist-landing-page?lang=en
-capturado_em: 2026-11-08
-hash: 82df89d07336b10e
+capturado_em: 2026-12-28
+hash: 35e53df700502081
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -23,6 +23,7 @@ How to create an ad
 
 How to create an ad in TikTok Ads Manager
 How to duplicate an ad in TikTok Ads Manager
+About Creative Selection
 About Recommended Creatives in TikTok Ads Manager
 About Call-to-Action (CTA) Buttons in your ads
 About Show through ads only mode

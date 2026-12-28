@@ -1,8 +1,8 @@
 ---
 titulo: "Tokens de longa duração — troca, validade e renovação"
 url: https://developers.facebook.com/documentation/facebook-login/guides/access-tokens/get-long-lived
-capturado_em: 2026-11-08
-hash: ec5312310ccedbe2
+capturado_em: 2026-12-28
+hash: 68800272ad298eda
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -31,9 +31,9 @@ curl -i -X GET "https://graph.facebook.com/{graph-api-version}/oauth/access_toke
     fb_exchange_token={your-access-token}"
 Exemplo de resposta
 {
-  "access_token":"{long-lived-user-access-token}",
-  "token_type": "bearer",
-  "expires_in": 5183944            //The number of seconds until the token expires
+  "access_token":"{long-lived-user-access-token}",
+  "token_type": "bearer",
+  "expires_in": 5183944            //The number of seconds until the token expires
 }
 
 Este é o fluxo de trabalho para gerar um token de longa duração para acesso do usuário:
@@ -51,33 +51,33 @@ curl -i -X GET "https://graph.facebook.com/{graph-api-version}/{app-scoped-user-
   access_token={long-lived-user-access-token}"
 Exemplo de resposta
 {
-  "data":[
-    {
-      "access_token":"{long-lived-page-access-token}",
-      "category":"Brand",
-      "category_list":[
-        {
-          "id":"1605186416478696",
-          "name":"Brand"
-        }
-      ],
-      "name":"Cute Kitten Page",
-      "id":"{page-id}",
-      "tasks":[
-        "ANALYZE",
-        "ADVERTISE",
-        "MODERATE",
-        "CREATE_CONTENT",
-        "MANAGE"
-      ]
-    }
-  ],
-  "paging":{
-    "cursors":{
-      "before":"MTM1MzI2OTg2NDcyODg3OQZDZD",
-      "after":"MTM1MzI2OTg2NDcyODg3OQZDZD"
-    }
-  }
+  "data":[
+    {
+      "access_token":"{long-lived-page-access-token}",
+      "category":"Brand",
+      "category_list":[
+        {
+          "id":"1605186416478696",
+          "name":"Brand"
+        }
+      ],
+      "name":"Cute Kitten Page",
+      "id":"{page-id}",
+      "tasks":[
+        "ANALYZE",
+        "ADVERTISE",
+        "MODERATE",
+        "CREATE_CONTENT",
+        "MANAGE"
+      ]
+    }
+  ],
+  "paging":{
+    "cursors":{
+      "before":"MTM1MzI2OTg2NDcyODg3OQZDZD",
+      "after":"MTM1MzI2OTg2NDcyODg3OQZDZD"
+    }
+  }
 }
 
 Obter tokens Long_lived para clientes
@@ -99,7 +99,7 @@ curl -i -X GET "https://graph.facebook.com/{graph-api-version}/oauth/client_code
     access_token={long-lived-user-access-token}"
 Exemplo de resposta
 {
-  "code":"{code-for-your-client}"
+  "code":"{code-for-your-client}"
 }
 
 Resgatar o código de um token de longa duração de acesso

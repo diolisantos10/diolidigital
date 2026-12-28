@@ -1,8 +1,8 @@
 ---
 titulo: "Instagram Platform — publicação de conteúdo por API"
 url: https://developers.facebook.com/documentation/instagram-platform/content-publishing
-capturado_em: 2026-11-08
-hash: c5898b50a10ee5d7
+capturado_em: 2026-12-28
+hash: e39cd3b6e5772b11
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -87,7 +87,7 @@ upload_type=resumable – Crie uma sessão de carregamento retomável para carre
 /<IG_CONTAINER_ID>?fields=status_code: para verificar a qualificação e o status da publicação do contêiner de mídia.
 /<IG_ID>/content_publishing_limit: para verificar o uso atual do limite de volume de publicações do usuário do app.
 POST https://rupload.facebook.com/ig-api-upload/<IG_MEDIA_CONTAINER_ID> – Carregar o vídeo nos servidores da Meta
-GET /<IG_MEDIA_CONTAINER_ID>?fields=status_code – Verifique a qualificação e o status da publicação do vídeo
+GET /<IG_MEDIA_CONTAINER_ID>?fields=status_code – Verificar a qualificação e o status da publicação do vídeo
 Solução de problemas de codificação de URL HTML
 Alguns parâmetros são suportados no formato lista/dict.
 Alguns caracteres precisam ser codificados em um formato que possa ser transmitido pela internet. Por exemplo: user_tags=[{username:'ig_user_name'}] é codificado como user_tags=%5B%7Busername:ig_user_name%7D%5D, onde [ é codificado como %5B e { é codificado como %7B. Para ver mais conversões, consulte o padrão de codificação de URL HTML.
@@ -97,7 +97,7 @@ Não há compatibilidade com tags de compras.
 Não há compatibilidade com filtros.
 Para ver outras limitações, consulte a referência de cada endpoint.
 Limite de volume
-Em um período de 24 horas, a API pode fazer no máximo 100 posts por conta do Instagram. Os carrosséis contam como um único post. Esse limite é aplicado no ponto de extremidade POST /<IG_ID>/media_publish quando você tenta publicar um contêiner de mídia. Também recomendamos que seu app imponha o limite, principalmente se ele permitir que os usuários agendem publicações futuras.
+Em um período de 24 horas, a API pode fazer no máximo 100 posts por conta do Instagram. Os carrosséis contam como uma publicação. Esse limite é aplicado no endpoint POST /<IG_ID>/media_publish quando você tenta publicar um contêiner de mídia. Também recomendamos que seu app imponha o limite, principalmente se ele permitir que os usuários agendem publicações futuras.
 Para verificar o uso atual do limite de volume de uma conta profissional do Instagram, consulte o ponto de extremidade GET /<IG_ID>/content_publishing_limit.
 Criar um contêiner
 Para publicar um objeto de mídia, é necessário que ele tenha um contêiner. Para criar o contêiner e carregar um arquivo de mídia, envie uma solicitação POST ao ponto de extremidade /<IG_ID>/media com estes parâmetros:
@@ -127,7 +127,7 @@ children: é uma lista separada por vírgulas de até 20 identificações de con
 Limitações
 Os carrosséis podem ter no máximo 20 imagens, vídeos ou uma combinação dos dois.
 Todas as imagens do carrossel são cortadas com base na primeira escolhida. A taxa de proporção padrão é de 1:1.
-Em um período de 24 horas, as contas podem fazer no máximo 50 publicações. Publicar um carrossel conta como um único post.
+Em um período de 24 horas, as contas podem fazer no máximo 50 publicações. Publicar um carrossel conta como uma única publicação.
 Exemplo de solicitação
 Texto formatado para facilitar a leitura.
 curl -X POST "https://graph.instagram.com/v27.0/90010177253934/media"
@@ -168,19 +168,19 @@ curl -X POST "https://rupload.facebook.com/ig-api-upload/<API_VERSION>/<IG_MEDIA
      -H "Authorization: OAuth <ACCESS_TOKEN>" \
      -H "file_url: https://example_hosted_video.com"
 Exemplo de resposta
-// Success Response Message
+// Success Response Message
 {
-  "success":true,
-  "message":"Upload successful."
+  "success":true,
+  "message":"Upload successful."
 }
 
-// Failure Response Message
+// Failure Response Message
 {
-  "debug_info":{
-    "retriable":false,
-    "type":"ProcessingFailedError",
-    "message":"{\"success\":false,\"error\":{\"message\":\"unauthorized user request\"}}"
-  }
+  "debug_info":{
+    "retriable":false,
+    "type":"ProcessingFailedError",
+    "message":"{\"success\":false,\"error\":{\"message\":\"unauthorized user request\"}}"
+  }
 }
 
 Publicar o contêiner
@@ -195,12 +195,12 @@ curl -X POST "https://<HOST_URL>/<LATEST_API_VERSION>/<IG_ID>/media_publish"
      -d '{
            "creation_id":"<IG_CONTAINER_ID>"
          }'
-Caso ela seja bem-sucedida, o app receberá uma resposta JSON com a identificação de mídia do Instagram.
+Caso ela seja bem-sucedida, o app receberá uma resposta JSON com a identificação da mídia do Instagram.
 {
   "id": "<IG_MEDIA_ID>"
 }
 Posts no Reels
-Os reels são vídeos curtos que aparecem na aba Reels do app do Instagram. Para publicar um reel, crie um contêiner para o vídeo e inclua o parâmetro media_type=REELS com o caminho do vídeo usando o parâmetro video_url.
+Os Reels são vídeos curtos que aparecem na aba Reels do app do Instagram. Para publicar um reel, crie um contêiner para o vídeo e inclua o parâmetro media_type=REELS com o caminho do vídeo usando o parâmetro video_url.
 Se você solicitar o campo media_type depois de publicar um reel, o valor será retornado como VIDEO. Para verificar se um vídeo publicado foi designado como reel, é preciso solicitar o campo media_product_type.
 Você pode usar o exemplo de código no GitHub (insta_reels_publishing_api_sample)⁠ para saber como publicar reels no Instagram.
 Posts de reels de teste
@@ -227,7 +227,7 @@ Posts de story
 Para publicar um reel, crie um contêiner para o objeto de mídia e inclua o parâmetro media_type definido como STORIES.
 Se você solicitar o campo media_type após publicar um story, o valor será retornado como IMAGE/VIDEO. Para verificar se uma mídia de imagem/vídeo publicada é um story, será preciso solicitar o campo media_product_type.
 Conteúdo de IA
-Para fornecer uma autodivulgação do uso de IA na mídia, defina o parâmetro is_ai_generated como true ao criar um contêiner de mídia. Nos carrosséis, somente o contêiner do carrossel precisa ter o parâmetro is_ai_generated definido como true. Se você definir esse parâmetro em filhos de carrossel, ocorrerá um erro. Esse parâmetro está disponível para a API do Instagram com Login do Facebook e para a API do Instagram com Login do Instagram.
+Para fornecer uma autodivulgação do uso de IA na mídia, defina o parâmetro is_ai_generated como true ao criar um contêiner de mídia. Nos carrosséis, somente o contêiner precisa ter o parâmetro is_ai_generated definido como true. Se você definir esse parâmetro em filhos de carrossel, ocorrerá um erro. Esse parâmetro está disponível para a API do Instagram com Login do Facebook e para a API do Instagram com Login do Instagram.
 Exemplo de solicitação
 curl -X POST "https://graph.facebook.com/<LATEST_API_VERSION>/<IG_USER_ID>/media" \
      -H "Authorization: Bearer <ACCESS_TOKEN>" \
@@ -235,13 +235,13 @@ curl -X POST "https://graph.facebook.com/<LATEST_API_VERSION>/<IG_USER_ID>/media
      -d "caption=<CAPTION>" \
      -d "is_ai_generated=true"
 Etiqueta de anúncios em parceria
-Adicione um rótulo de anúncios em parceria aos posts incluindo os parâmetros branded_content_sponsor_ids e/ou is_paid_partnership ao criar um contêiner de mídia. Disponível somente para a API do Instagram com o Login do Facebook.
+Adicione um rótulo de anúncios em parceria aos posts incluindo os parâmetros branded_content_sponsor_ids e/ou is_paid_partnership ao criar um contêiner de mídia. Disponível apenas para a API do Instagram com Login do Facebook.
 Limitações
 O token de acesso do usuário do seu app deve incluir a permissão instagram_branded_content_creator ou instagram_basic.
 As contas de patrocinador devem ser contas profissionais.
 Máximo de 2 tags de patrocinador por publicação.
 Não há suporte para posts somente de amigos próximos nem mídia remixada.
-Isso está disponível apenas para a API do Instagram com o Login do Facebook.
+Esse recurso está disponível apenas para a API do Instagram com o Login do Facebook.
 Parâmetros
 Nome	Descrição
 
@@ -267,7 +267,7 @@ curl -X POST "https://graph.facebook.com/<LATEST_API_VERSION>/<IG_USER_ID>/media
      -d "is_paid_partnership=true"
 Solução de problemas
 Status de publicação do contêiner.
-Se você conseguir criar um contêiner para um vídeo, mas o ponto de extremidade POST /<IG_ID>/media_publish não retornar a identificação de mídia publicada, será possível receber o status de publicação do contêiner consultando o ponto de extremidade GET /<IG_CONTAINER_ID>?fields=status_code. O ponto de extremidade retornará um dos status a seguir:
+Se você conseguir criar um contêiner para um vídeo, mas o endpoint POST /<IG_ID>/media_publish não retornar a identificação de mídia publicada, será possível receber o status de publicação do contêiner consultando o endpoint GET /<IG_CONTAINER_ID>?fields=status_code. O ponto de extremidade retornará um dos status a seguir:
 EXPIRED: o contêiner não foi publicado dentro de 24 horas e expirou.
 ERROR: o processo de publicação do contêiner não foi concluído.
 FINISHED: o contêiner e o objeto de mídia estão prontos para publicação.
@@ -279,7 +279,7 @@ Título do código de erro	Mensagem
 
 INSTAGRAM_PLATFORM_API__PERMISSION
 	
-O criador de conteúdo não é qualificado para conteúdo de marca. Verifique se as ferramentas para conteúdo de marca estão habilitadas na conta do criador.
+O criador de conteúdo não é qualificado para conteúdo de marca. Confirme que as ferramentas para conteúdo de marca estejam habilitadas na conta do criador.
 
 INSTAGRAM_PLATFORM_API__INVALID_PARAM
 	
@@ -292,7 +292,7 @@ Número máximo de patrocinadores excedido. O limite é de 2 por publicação.
 INSTAGRAM_PLATFORM_API__INVALID_PARAM
 	
 Não é possível se marcar como patrocinador.
-Consulte a referência Códigos de erro para ver outros erros.
+Consulte a referência de Códigos de erro para ver outros erros.
 Próximas etapas
 Agora que você fez a publicação em uma conta profissional do Instagram, saiba como moderar comentários na sua mídia.
 Você achou esta página útil?

@@ -1,8 +1,8 @@
 ---
 titulo: "Business Profile APIs — limites de uso (cotas por projeto)"
 url: https://developers.google.com/my-business/content/limits?hl=pt-br
-capturado_em: 2026-11-08
-hash: 3c76a44b0eebbec6
+capturado_em: 2026-12-28
+hash: 84e3a303eee81ff3
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -15,7 +15,7 @@ API My Business Account Management
 API Business Profile Performance
 API My Business Verifications
 
-Limites de uso
+Limites de uso 
 Observação: se o limite da sua cota da API do Perfil da Empresa no Google for "0", você precisará solicitar acesso às APIs do Perfil da Empresa no Google. Isso não se aplica ao aumento de uma cota.
 Como solicitar um aumento de cota
 

@@ -1,15 +1,16 @@
 ---
 titulo: "Google Ads API — Termos e Condições"
 url: https://developers.google.com/google-ads/api/terms?hl=pt-br
-capturado_em: 2026-11-08
-hash: 6d4a21f88e629f10
+capturado_em: 2026-12-28
+hash: fb6737c8a53f2dda
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
 > este arquivo é a cópia de trabalho da biblioteca. Não edite à mão.
 
+Do you build with Node.js? To help shape the Google Ads API client library roadmap, complete a 60-second survey on Discord. Take the Survey → Not on Discord? Join the conversation here!
 Send feedback
-Google Ads API Terms and Conditions
+Google Ads API Terms and Conditions 
 
 If your principal place of business is Russia, please refer to these Terms and Conditions.
 
@@ -110,4 +111,4 @@ Send feedback
 
 Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License. For details, see the Google Developers Site Policies. Java is a registered trademark of Oracle and/or its affiliates.
 
-Last updated 2026-10-30 UTC.
+Last updated 2026-12-02 UTC.

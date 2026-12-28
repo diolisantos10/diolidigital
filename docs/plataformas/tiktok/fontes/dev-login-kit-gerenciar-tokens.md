@@ -1,14 +1,14 @@
 ---
 titulo: "Manage User Access Tokens with OAuth v2 (troca de code, refresh, revogação)"
 url: https://developers.tiktok.com/doc/login-kit-manage-user-access-tokens
-capturado_em: 2026-11-08
-hash: 371165638d9a7f7d
+capturado_em: 2026-12-28
+hash: ffcbea9f839bcd05
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
 > este arquivo é a cópia de trabalho da biblioteca. Não edite à mão.
 
-Last updated November 2, 2026
+Last updated November 26, 2026
 Manage User Access Tokens
 
 TikTok Login Kit manages the token life cycle, allowing you to integrate login and authentication flows directly in your application. A successful authorization flow grants you refreshable access tokens. Those tokens enable you to perform endpoint access with user permissions.
@@ -47,6 +47,9 @@ Endpoints for desktop
 You must register a redirect URI for your desktop app and use https://www.tiktok.com/v2/auth/authorize/ to authorize. Please refer to the new generation user access token management API guide to manage the user access token.
 
 Was this document helpful?
+Need help?
+Ask AI
+Submit feedback
 On this page
 Authorization scopes
 Token security

@@ -1,8 +1,8 @@
 ---
 titulo: "Perfil de Empresa — ler e responder avaliações"
 url: https://support.google.com/business/answer/3474050?hl=pt-BR
-capturado_em: 2026-11-08
-hash: cd397eec653a78da
+capturado_em: 2026-12-28
+hash: 6a2d15ecf3caf3da
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -31,7 +31,7 @@ O Google analisa suas respostas: isso garante que elas sigam as políticas de co
 Sua resposta é postada publicamente: se ela for aprovada, será publicada abaixo da avaliação do cliente. Ela vai aparecer como se a sua empresa tivesse respondido, e seu nome pessoal não será mostrado.
 O cliente recebe uma notificação: a pessoa que escreveu a avaliação recebe uma notificação quando você responde. Os clientes ainda podem mudar a avaliação depois de ler sua resposta. Se eles fizerem isso, a data será atualizada para a mais recente.
 Editar ou excluir sua resposta
-Acesse o seu Perfil da Empresa.
+Acesse seu Perfil da Empresa.
 Selecione Ler avaliações.
 Abaixo da resposta que você quer editar, selecione Editar .
 Se quiser excluir a resposta, selecione Excluir   Excluir.
@@ -39,7 +39,7 @@ Na caixa de diálogo, edite sua resposta.
 Selecione Atualizar.
 Obter um link para a avaliação do cliente
 
-As avaliações positivas são depoimentos úteis para sua empresa. Para mostrar seus produtos e serviços a novos clientes, compartilhe um link direto para uma avaliação de cliente.
+As avaliações positivas fornecem depoimentos úteis para sua empresa. Para mostrar seus produtos e serviços a novos clientes, compartilhe um link direto para uma avaliação de cliente.
 
 Acesse o Google Maps.
 Procure o nome e a cidade da sua empresa.

@@ -1,8 +1,8 @@
 ---
 titulo: "Instagram — webhooks (campos e assinatura)"
 url: https://developers.facebook.com/documentation/instagram-platform/webhooks
-capturado_em: 2026-11-08
-hash: 097ff809544c4b75
+capturado_em: 2026-12-28
+hash: e8a7745079d98d9c
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -21,13 +21,13 @@ Crie e verifique um endpoint de retorno de chamada HTTPS no seu servidor.
 Inscreva o app da Meta nos campos de webhook do Instagram exigidos pela integração.
 Habilite as notificações para a conta profissional do Instagram de cada usuário do app.
 Teste o retorno de chamada, a assinatura e o processamento de payload juntos.
-Siga Configurar webhooks do Instagram para ver o fluxo de trabalho completo.
+Acesse Configurar os Webhooks do Instagram para ver o fluxo de trabalho completo.
 Links de configuração anteriores
 As seções a seguir foram movidas para o guia de configuração de Webhooks:
 Etapas de configuração
 Requisitos
 Limitações
-Criar um ponto de extremidade de retorno de ligação
+Criar um endpoint de retorno de ligação
 Solicitações de verificação
 Notificações de eventos
 Validar solicitações de verificação
@@ -44,7 +44,7 @@ Configuração da API	Modelo de webhook
 
 API do Instagram com login unificado
 	
-Usa um token de acesso do usuário do sistema de integração comercial e graph.facebook.com. Defina o URL de retorno de chamada e os campos em Configurar webhooks na aba Configuração da API com login unificado no Painel de Apps.
+Usa um token de acesso do usuário do sistema de integração comercial e graph.facebook.com. Defina o URL de retorno de chamada e os campos em Configurar webhooks na aba Configuração da API com login unificado no Painel do app.
 
 API do Instagram com o Login do Instagram
 	

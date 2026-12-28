@@ -1,8 +1,8 @@
 ---
 titulo: "Instagram — IG Media Insights (métricas por post/reel/story)"
 url: https://developers.facebook.com/documentation/instagram-platform/reference/instagram-media/insights
-capturado_em: 2026-11-08
-hash: c436094d4c796029
+capturado_em: 2026-12-28
+hash: d788a18d747f0c93
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -11,7 +11,7 @@ hash: c436094d4c796029
 Esta página foi traduzida do inglês para outro idioma usando IA. O conteúdo traduzido por IA pode conter erros, omissões ou divergências de sentido. Como a tradução automática pode ser imprecisa ou pouco clara, consulte o conteúdo original em inglês desta página para validar as orientações corretas.
 Isso foi útil?
 Insights de mídia do Instagram
-Updated: 11 de set de 2026
+Updated: 17 de dez de 2026
 Copiar para LLM
 Ver como Markdown
 Representa as métricas de interação social no objeto de mídia do usuário do app no Instagram.
@@ -23,13 +23,14 @@ Obtenha dados de insights sobre um objeto de mídia do Instagram.
 Limitações
 Caso os dados de análise solicitados não existam ou estejam indisponíveis, a API retornará um conjunto vazio, em vez de 0 para as métricas individuais.
 Pode haver um atraso de até 48 horas nos dados usados para calcular as métricas.
-Os dados de métricas são armazenados por até dois anos.
-As métricas comments, likes, views e total_interactions registram apenas métricas de interação orgânica. As interações em anúncios que contêm um objeto de mídia não são contabilizadas. As métricas total_likes, total_comments e total_views retornam contagens agregadas que incluem engajamento de mídia de anúncio promovida/turbinada. Essas métricas totais estão disponíveis apenas para a API do Instagram com o Login do Facebook. A contagem de posts cruzados do Facebook pode ser incluída quando o post é acessível pelo usuário da sessão.
+Os dados de métricas são armazenados por até 2 anos.
+Métricas como comments, likes, views, viewers e total_interactions registram apenas métricas de interação orgânica. As interações em anúncios que contêm um objeto de mídia não são contabilizadas. As métricas total_likes, total_comments, total_views e total_viewers retornam contagens agregadas que incluem engajamento de mídia de anúncio promovida/turbinada. Essas métricas totais não estão disponíveis para a API do Instagram com o Login do Instagram. A contagem de posts cruzados do Facebook pode ser incluída se esses posts forem acessados pelo usuário da sessão.
 Métricas de álbum
 Não serão disponibilizados dados de insights sobre mídias que pertencem a um álbum de mídia do Instagram.
 Métricas de mídia de stories
 As métricas de mídia de story só ficam disponíveis por 24 horas.
 Configure webhooks do Instagram e assine o campo story_insights para receber insights sobre stories antes da expiração. Você poderá receber dados depois da expiração caso o story seja adicionado a um destaque. Os resultados podem ser diferentes em chamadas de API, notificações de API e interfaces do usuário.
+Se um story for arquivado antes do término do período de 24 horas, ele expirará nesse momento. Além disso, as solicitações pelo número de identificação de mídia do Instagram poderão retornar um erro. nem dispara uma notificação story_insights. Consulte as limitações de Webhooks do Instagram.
 As métricas de mídia de stories com valores menores que 5 retornam o código de erro 10 com a mensagem (#10) Not enough viewers for the media to show insights.
 Para stories criados por usuários na Europa e no Japão, a métrica replies agora retorna o valor 0.
 Respostas publicadas por usuários na Europa e no Japão não são incluídas nos cálculos de replies para métricas de mídia de stories.
@@ -141,7 +142,7 @@ Número de comentários no objeto de mídia.
 FEED (publicações), REELS
 
 crossposted_views
-O total de reproduções da mídia de vídeo do Instagram, agregado no Facebook e no Instagram. É lançado se a mídia não for compartilhada no Facebook.
+O total de reproduções da mídia do Instagram de vídeo, agregado no Facebook e no Instagram. É lançado se a mídia não for compartilhada no Facebook.
 	
 REELS
 
@@ -178,7 +179,7 @@ Número de curtidas no objeto de mídia.
 FEED (publicações), REELS
 
 link_clicks
-O número de toques em links no seu story.
+O número de toques em links no seu story. Não está disponível para a API do Instagram com Login do Instagram.
 	
 STORY
 
@@ -202,6 +203,7 @@ FEED (publicações), STORY
 reach
 
 O número de usuários únicos do Instagram que viram o reel pelo menos uma vez. O alcance é diferente das impressões, que podem incluir várias visualizações do reel pela mesma conta. A métrica é estimada⁠.
+Recomendado: use viewers para obter valores mais precisos. Para incluir visualizações de anúncios, use total_viewers.
 	
 FEED (publicações), REELS, STORY
 
@@ -217,7 +219,7 @@ O total de respostas (comentários) no objeto de mídia de story do Instagram. O
 STORY
 
 reposts
-O número de reposts na mídia do Instagram menos o número de reposts excluídos.
+O número de reposts na mídia do Instagram menos o número de reposts excluídos. Não está disponível para a API do Instagram com Login do Instagram.
 	
 FEED (publicações), REELS, STORY
 
@@ -243,23 +245,35 @@ Métrica em desenvolvimento⁠.
 	
 FEED (publicações), REELS, STORY
 
+viewers
+O número de contas da Central de Contas que visualizaram a mídia pelo menos uma vez, sem incluir visualizações de anúncios. Não está disponível para a API do Instagram com Login do Instagram.
+A métrica é estimada⁠.
+	
+FEED (publicações), REELS, STORY
+
 total_comments
-O total de comentários na mídia, em todas as plataformas, incluindo comentários em mídias de anúncios promovidas/turbinadas associadas. Disponível apenas para a API do Instagram com o Login do Facebook.
+O total de comentários na mídia, em todas as plataformas, incluindo comentários em mídias de anúncios promovidas/turbinadas associadas. Não está disponível para a API do Instagram com Login do Instagram.
 	
 FEED (publicações), REELS
 
 total_likes
-O total de curtidas na mídia, em todas as plataformas, incluindo curtidas em mídias de anúncios promovidas/turbinadas associadas. Disponível apenas para a API do Instagram com o Login do Facebook.
+O total de curtidas na mídia, em todas as plataformas, incluindo curtidas em mídias de anúncios promovidas/turbinadas associadas. Não está disponível para a API do Instagram com Login do Instagram.
 	
 FEED (publicações), REELS
 
 total_views
-O total de vezes que a mídia foi vista, em todas as plataformas, incluindo visualizações de mídias promovidas/turbinadas/anúncio e do Facebook. Disponível apenas para a API do Instagram com o Login do Facebook.
+O total de impressões da mídia em todas as plataformas, incluindo visualizações de mídia de anúncio/promovida/turbinada e do Facebook. Não está disponível para a API do Instagram com Login do Instagram.
+	
+FEED (publicações), REELS, STORY
+
+total_viewers
+O número de contas da Central de Contas que visualizaram a mídia pelo menos uma vez, incluindo mídias promovidas/turbinadas/de anúncio. Uma conta que viu a mídia e um anúncio relacionado pode ser contabilizada duas vezes. Não está disponível para a API do Instagram com Login do Instagram.
+A métrica é estimada⁠.
 	
 FEED (publicações), REELS, STORY
 Detalhamentos
 Você também pode incluir o parâmetro breakdown em métricas específicas para dividir dados em conjuntos menores com base no valor de detalhamento especificado. Os valores podem ser os seguintes:
-Valor do breakdown	Valores de resposta
+Valor do breakdown	Valores da resposta
 
 action_type
 Compatível apenas com a métrica profile_activity.
@@ -282,7 +296,7 @@ TAP_EXIT significa "Sair"
 TAP_FORWARD significa "Avançar"
 OBSERVAÇÃO: se você solicitar uma métrica que não seja compatível com um detalhamento, a API retornará um erro (“An unknown error has occurred.”). Por isso, tenha cuidado ao solicitar várias métricas em uma única consulta.
 Sintaxe da resposta
-Em caso de sucesso, o app receberá um objeto JSON contendo os resultados da sua consulta. Os resultados podem incluir os seguintes dados, com base nas especificações da consulta:
+Em caso de sucesso, o app receberá um objeto JSON contendo os resultados da sua consulta. Os resultados podem incluir os seguintes dados, com base nas especificações da sua consulta:
 {
   "data": [
     {
@@ -409,7 +423,7 @@ paging
 	
 Objeto
 	
-Um objeto que contém URLs usados para solicitar o próximo conjunto de resultados. Consulte Resultados paginados para mais informações.
+Um objeto que contém URLs usadas para solicitar o próximo conjunto de resultados. Consulte Resultados paginados para mais informações.
 
 previous
 	
@@ -423,120 +437,120 @@ String
 	
 URL para recuperar a próxima página de resultados. Consulte Resultados paginados para mais informações.
 Exemplos
-Exemplo de solicitação para métrica de publicação
+Exemplo de solicitação para métrica de post
 Veja a seguir a solicitação de um app que usa o Login do Facebook.
 curl -i -X GET \
  "https://graph.facebook.com/v27.0/17932174733377207/insights?metric=profile_activity&breakdown=action_type&access_token=EAAOc..."
-Exemplo de resposta para métrica de publicação
+Exemplo de resposta para métrica de post
 {
-  "data": [
-    {
-      "name": "profile_activity",
-      "period": "lifetime",
-      "values": [
-        {
-          "value": 4
-        }
-      ],
-      "title": "Profile activity",
-      "description": "[IG Insights] This header is the name of a metric that appears on an educational info sheet for a particular post, story, video or promotion. This metric is the sum of all profile actions people take when they engage with this content.",
-      "total_value": {
-        "value": 4,
-        "breakdowns": [
-          {
-            "dimension_keys": [
-              "action_type"
-            ],
-            "results": [
-              {
-                "dimension_values": [
-                  "email"
-                ],
-                "value": 1
-              },
-              {
-                "dimension_values": [
-                  "text"
-                ],
-                "value": 1
-              },
-              {
-                "dimension_values": [
-                  "direction"
-                ],
-                "value": 1
-              },
-              {
-                "dimension_values": [
-                  "bio_link_clicked"
-                ],
-                "value": 1
-              }
-            ]
-          }
-        ]
-      },
-      "id": "17932174733377207/insights/profile_activity/lifetime"
-    }
-  ]
+  "data": [
+    {
+      "name": "profile_activity",
+      "period": "lifetime",
+      "values": [
+        {
+          "value": 4
+        }
+      ],
+      "title": "Profile activity",
+      "description": "[IG Insights] This header is the name of a metric that appears on an educational info sheet for a particular post, story, video or promotion. This metric is the sum of all profile actions people take when they engage with this content.",
+      "total_value": {
+        "value": 4,
+        "breakdowns": [
+          {
+            "dimension_keys": [
+              "action_type"
+            ],
+            "results": [
+              {
+                "dimension_values": [
+                  "email"
+                ],
+                "value": 1
+              },
+              {
+                "dimension_values": [
+                  "text"
+                ],
+                "value": 1
+              },
+              {
+                "dimension_values": [
+                  "direction"
+                ],
+                "value": 1
+              },
+              {
+                "dimension_values": [
+                  "bio_link_clicked"
+                ],
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "id": "17932174733377207/insights/profile_activity/lifetime"
+    }
+  ]
 }
 
 Exemplo de solicitação para métrica de story
-Veja a seguir a solicitação de um app que usa o Login do Instagram.
+Veja a seguir a solicitação de um app que usa o Login do Facebook.
 curl -i -X GET \
- "https://graph.instagram.com/v27.0/17969782069736348/insights?metric=navigation&breakdown=story_navigation_action_type&access_token=EAAOc..."
+ "https://graph.facebook.com/v27.0/17969782069736348/insights?metric=navigation&breakdown=story_navigation_action_type&access_token=EAAOc..."
 Exemplo de resposta para métrica de story
 {
-  "data": [
-    {
-      "name": "navigation",
-      "period": "lifetime",
-      "values": [
-        {
-          "value": 25
-        }
-      ],
-      "title": "Navigation",
-      "description": "This is the total number of actions taken from your story. These are made up of metrics like exited, forward, back and next story.",
-      "total_value": {
-        "value": 25,
-        "breakdowns": [
-          {
-            "dimension_keys": [
-              "story_navigation_action_type"
-            ],
-            "results": [
-              {
-                "dimension_values": [
-                  "tap_forward"
-                ],
-                "value": 19
-              },
-              {
-                "dimension_values": [
-                  "tap_back"
-                ],
-                "value": 4
-              },
-              {
-                "dimension_values": [
-                  "tap_exit"
-                ],
-                "value": 1
-              },
-              {
-                "dimension_values": [
-                  "swipe_forward"
-                ],
-                "value": 1
-              }
-            ]
-          }
-        ]
-      },
-      "id": "17969782069736348/insights/navigation/lifetime"
-    }
-  ]
+  "data": [
+    {
+      "name": "navigation",
+      "period": "lifetime",
+      "values": [
+        {
+          "value": 25
+        }
+      ],
+      "title": "Navigation",
+      "description": "This is the total number of actions taken from your story. These are made up of metrics like exited, forward, back and next story.",
+      "total_value": {
+        "value": 25,
+        "breakdowns": [
+          {
+            "dimension_keys": [
+              "story_navigation_action_type"
+            ],
+            "results": [
+              {
+                "dimension_values": [
+                  "tap_forward"
+                ],
+                "value": 19
+              },
+              {
+                "dimension_values": [
+                  "tap_back"
+                ],
+                "value": 4
+              },
+              {
+                "dimension_values": [
+                  "tap_exit"
+                ],
+                "value": 1
+              },
+              {
+                "dimension_values": [
+                  "swipe_forward"
+                ],
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "id": "17969782069736348/insights/navigation/lifetime"
+    }
+  ]
 }
 
 Atualização

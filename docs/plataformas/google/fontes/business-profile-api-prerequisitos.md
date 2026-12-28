@@ -1,14 +1,14 @@
 ---
 titulo: "Business Profile APIs — pré-requisitos e aprovação de acesso"
 url: https://developers.google.com/my-business/content/prereqs?hl=pt-br
-capturado_em: 2026-11-08
-hash: eb32ae31567474de
+capturado_em: 2026-12-28
+hash: 360b766b27e338ca
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
 > este arquivo é a cópia de trabalho da biblioteca. Não edite à mão.
 
-Pré-requisitos
+Pré-requisitos 
 Nesta página
 Criar uma Conta do Google
 Usar o Perfil da Empresa

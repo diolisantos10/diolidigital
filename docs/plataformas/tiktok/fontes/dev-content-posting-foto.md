@@ -1,48 +1,56 @@
 ---
 titulo: "Content Posting API — Photo Post (/v2/post/publish/content/init/)"
 url: https://developers.tiktok.com/doc/content-posting-api-reference-photo-post
-capturado_em: 2026-11-08
-hash: c6ccfc321fcbb2eb
+capturado_em: 2026-12-28
+hash: f84104ad56e1b65b
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
 > este arquivo é a cópia de trabalho da biblioteca. Não edite à mão.
 
-Last updated October 27, 2026
-Photo
-Overview
+Last updated December 16, 2026
+Post or Upload Photos
 
-The /v2/post/publish/content/init/ endpoint allows you to post directly or upload photos to TikTok.
+Posts photos directly to the TikTok account of the user who authorized your app, or uploads them as a draft for the user to finish in TikTok. Set post_mode to choose. A direct post requires the video.publish scope, and you must query creator info first. An upload requires the video.upload scope.
+
+Endpoint
 
 HTTP URL
 
 	
 
-/v2/post/publish/content/init/
+https://open.tiktokapis.com/v2/post/publish/content/init/
 
-HTTP Method
+HTTP method
 
 	
 
 POST
 
-Scope
+Scopes
 
 	
 
-video.publish or video.upload
+video.publish, video.upload
 
-To directly post photos to users' TikTok accounts, you must query creator information to render the UI elements to be displayed on the export page of your app before you call this Content Posting API.
+Content type
 
-Learn more about the UX guidelines.
-Learn more about the creator_info/query API.
+	
+
+application/json; charset=UTF-8
+
+Rate limit
+
+Each user access token is limited to 6 requests per minute.
+
 Request
+Headers
 
-Note: Each user access_token is limited to six requests per minute.
+Field
 
-Header
+	
 
-Field Name
+Type
 
 	
 
@@ -50,39 +58,47 @@ Description
 
 	
 
-Value
+Required
 
 	
 
-Required
+Example
 
 Authorization
 
 	
 
-The token that bears the authorization of the TikTok user, which is obtained through /oauth/access_token/
+string
 
 	
 
-Bearer {$UserAccessToken}
+The user access token, prefixed with Bearer. The token must carry video.publish for a direct post or video.upload for an upload.
 
 	
 
-true
+Yes
+
+	
+
+Bearer act.example12345Example12345Example
 
 Content-Type
 
 	
 
-The content format of the body of this HTTP request
+string
+
+	
+
+The media type of the request body.
+
+	
+
+Yes
 
 	
 
 application/json; charset=UTF-8
-
-	
-
-true
 
 Body
 
@@ -100,6 +116,10 @@ Description
 
 Required
 
+	
+
+Example
+
 media_type
 
 	
@@ -108,11 +128,15 @@ string
 
 	
 
-Currently only PHOTO is allowed
+The type of media. Must be PHOTO.
 
 	
 
-true
+Yes
+
+	
+
+PHOTO
 
 post_mode
 
@@ -122,59 +146,73 @@ string
 
 	
 
-Enum of:
-
-DIRECT POST: Directly post the content to TikTok user's account.
-
-MEDIA_UPLOAD: Upload content to TikTok for users to complete the post using TikTok's editing flow. Users will receive an inbox notification.
+How the photos reach TikTok. One of:
+• DIRECT_POST: Posts the photos directly to the user's account.
+• MEDIA_UPLOAD: Uploads the photos as a draft. The user gets an inbox notification and finishes the post in TikTok's editing flow.
 
 	
 
-true
+Yes
+
+	
+
+DIRECT_POST
 
 post_info
 
 	
 
-Post Info Object
+PhotoPostInfo
 
 	
 
-The post information
+The post's text, privacy level, and settings.
 
 	
 
-true
+Yes
+
+	
+
+See PhotoPostInfo.
 
 source_info
 
 	
 
-Source Info Object
+PhotoSourceInfo
 
 	
 
-The media source information
+Where TikTok gets the photos.
 
 	
 
-true
+Yes
+
+	
+
+See PhotoSourceInfo.
 
 is_aigc
 
 	
 
-bool
+Boolean
 
 	
 
-Set to `true` if the photo is AI generated content. If set, the photo will be labeled with an AI-generated tag in the description.
+If true, the post is labeled with an AI-generated tag in its description. If false, it isn't.
+
+	
+
+No
 
 	
 
 false
 
-Post Info Object
+PhotoPostInfo
 
 Field
 
@@ -189,6 +227,10 @@ Description
 	
 
 Required
+
+	
+
+Example
 
 title
 
@@ -198,11 +240,15 @@ string
 
 	
 
-The post title. The maximum length for photo posts is 90 in UTF-16 runes.
+The post title. Maximum: 90 UTF-16 runes.
 
 	
 
-false
+No
+
+	
+
+funny cat
 
 description
 
@@ -212,11 +258,15 @@ string
 
 	
 
-The post description. The maximum length for photo posts is 4000 in UTF-16 runes.
+The post description. Maximum: 4,000 UTF-16 runes.
 
 	
 
-false
+No
+
+	
+
+this will be a #funny photomode on your @tiktok #fyp
 
 privacy_level
 
@@ -226,87 +276,93 @@ string
 
 	
 
-Enum of:
-
-PUBLIC_TO_EVERYONE
-
-MUTUAL_FOLLOW_FRIENDS
-
-FOLLOWER_OF_CREATOR
-
-SELF_ONLY
-
-The provided value must match one of the privacy_level_options returned in the /creator_info/query/ API.
+Required when post_mode is DIRECT_POST. The privacy level of the post. Must be one of the privacy_level_options returned by Query Creator Info. One of:
+• PUBLIC_TO_EVERYONE: Visible to everyone.
+• MUTUAL_FOLLOW_FRIENDS: Visible to accounts that follow each other.
+• FOLLOWER_OF_CREATOR: Visible to the creator's followers.
+• SELF_ONLY: Visible only to the creator.
 
 	
 
-Required for DIRECT POST
+Conditional
+
+	
+
+PUBLIC_TO_EVERYONE
 
 disable_comment
 
 	
 
-bool
+Boolean
 
 	
 
-Only works for post_mode = DIRECT POST.
-
-If set to true, other TikTok users will not be allowed to make comments on this post.
+Applies only when post_mode is DIRECT_POST. If true, other TikTok users can't comment on the post. If false, the creator's own setting applies.
 
 	
 
-false
+No
+
+	
+
+true
 
 auto_add_music
 
 	
 
-bool
+Boolean
 
 	
 
-Only works for post_mode = DIRECT POST.
-
-If set to true, recommended music will be automatically added to photos, and users can later choose to change the post's music in TikTok if they prefer other music.
+Applies only when post_mode is DIRECT_POST. If true, TikTok adds recommended music to the photos, and the user can change it later in TikTok. If false, no music is added.
 
 	
 
-false
+No
+
+	
+
+true
 
 brand_content_toggle
 
 	
 
-bool
+Boolean
 
 	
 
-Only works for post_mode = DIRECT POST.
-
-Set to true if the content is a paid partnership to promote a third-party business.
+Required when post_mode is DIRECT_POST. If true, the post is labeled as a paid partnership that promotes a third-party business. If false, it isn't.
 
 	
 
-true
+Conditional
+
+	
+
+false
 
 brand_organic_toggle
 
 	
 
-bool
+Boolean
 
 	
 
-Only works for post_mode = DIRECT POST.
-
-Set to true if this content is promoting the creator's own business.
+Required when post_mode is DIRECT_POST. If true, the post is labeled as promoting the creator's own business. If false, it isn't.
 
 	
 
-true
+Conditional
 
-Source Info Object
+	
+
+false
+
+PhotoSourceInfo
 
 Field
 
@@ -322,6 +378,10 @@ Description
 
 Required
 
+	
+
+Example
+
 source
 
 	
@@ -330,11 +390,15 @@ string
 
 	
 
-Only PULL_FROM_URL is allowed
+How TikTok gets the photos. Must be PULL_FROM_URL.
 
 	
 
-true
+Yes
+
+	
+
+PULL_FROM_URL
 
 photo_images
 
@@ -344,90 +408,87 @@ list<string>
 
 	
 
-An array containing up to 35 photo content URLs. The URLs must be publicly accessible and verified by your app. Learn more about pulling from URLs.
+The URLs of the photos. Maximum: 35 URLs. Each URL must be publicly accessible, and its domain or URL prefix must be verified for your app.
 
 	
 
-true
+Yes
+
+	
+
+["https://example.verified.domain.com/example-image-01.webp"]
 
 photo_cover_index
 
 	
 
-int
+int32
 
 	
 
-Indicates the index (starting from 0) of the photo to be used as the cover
+The index of the photo to use as the cover, starting from 0.
 
 	
 
-true
+Yes
 
-Example
-Direct Post
+	
 
-Note: To use Direct Post, the target TikTok user must have authorized your app for the video.publish scope.
+1
 
-All content posted by unaudited clients will be restricted to private viewing mode. Once you have successfully tested your integration, to lift the restrictions on content visibility, your API client must undergo an audit to verify compliance with our Terms of Service.
-
+Example: DIRECT_POST
 curl --location 'https://open.tiktokapis.com/v2/post/publish/content/init/' \
---header 'Authorization: Bearer act.example12345Example12345Example' \
---header 'Content-Type: application/json' \
+--header 'Authorization: Bearer ACCESS_TOKEN' \
+--header 'Content-Type: application/json; charset=UTF-8' \
 --data-raw '{
-    "post_info": {
-        "title": "funny cat",
-        "description": "this will be a #funny photomode on your @tiktok #fyp",
-        "disable_comment": true,
-        "privacy_level": "PUBLIC_TO_EVERYONE",
-        "auto_add_music": true
-    },
-    "source_info": {
-        "source": "PULL_FROM_URL",
-        "photo_cover_index": 1,
-        "photo_images": [
-            "https://tiktokcdn.com/obj/example-image-01.webp",
-            "https://tiktokcdn.com/obj/example-image-02.webp"
-        ]
-    },
-    "post_mode": "DIRECT_POST",
-    "media_type": "PHOTO"
+  "post_info": {
+    "title": "funny cat",
+    "description": "this will be a #funny photomode on your @tiktok #fyp",
+    "disable_comment": true,
+    "privacy_level": "PUBLIC_TO_EVERYONE",
+    "auto_add_music": true
+  },
+  "source_info": {
+    "source": "PULL_FROM_URL",
+    "photo_cover_index": 1,
+    "photo_images": [
+      "https://example.verified.domain.com/example-image-01.webp",
+      "https://example.verified.domain.com/example-image-02.webp"
+    ]
+  },
+  "post_mode": "DIRECT_POST",
+  "media_type": "PHOTO"
 }'
 
-Upload
+Replace ACCESS_TOKEN with a user access token that carries the video.publish scope.
 
-After uploading from your app, you should inform users that they must click on inbox notifications to continue the editing flow in TikTok and complete the post. Title and description parameters are now supported with sending photos.
-
-Note: To use upload method, the target TikTok user must have authorized your app for the video.upload scope.
-
-We now support sending title and description in this method and it will be reflected in the editing flow once user clicks on the inbox notification.
-
+Example: MEDIA_UPLOAD
 curl --location 'https://open.tiktokapis.com/v2/post/publish/content/init/' \
---header 'Authorization: Bearer act.example12345Example12345Example' \
---header 'Content-Type: application/json' \
+--header 'Authorization: Bearer ACCESS_TOKEN' \
+--header 'Content-Type: application/json; charset=UTF-8' \
 --data-raw '{
-    "post_info": {
-        "title": "funny cat",
-        "description": "this will be a #funny photomode on your @tiktok #fyp"
-    },
-    "source_info": {
-        "source": "PULL_FROM_URL",
-        "photo_cover_index": 1,
-        "photo_images": [
-            "https://tiktokcdn.com/obj/example-image-01.webp",
-            "https://tiktokcdn.com/obj/example-image-02.webp"
-        ]
-    },
-    "post_mode": "MEDIA_UPLOAD",
-    "media_type": "PHOTO"
+  "post_info": {
+    "title": "funny cat",
+    "description": "this will be a #funny photomode on your @tiktok #fyp"
+  },
+  "source_info": {
+    "source": "PULL_FROM_URL",
+    "photo_cover_index": 1,
+    "photo_images": [
+      "https://example.verified.domain.com/example-image-01.webp",
+      "https://example.verified.domain.com/example-image-02.webp"
+    ]
+  },
+  "post_mode": "MEDIA_UPLOAD",
+  "media_type": "PHOTO"
 }'
+
+Replace ACCESS_TOKEN with a user access token that carries the video.upload scope.
+
 Response
+Body
 
-Field Name
-
-	
-
-Nested Field
+Field
 
 	
 
@@ -441,6 +502,34 @@ data
 
 	
 
+PublishInitData
+
+	
+
+The identifier for this post.
+
+error
+
+	
+
+ErrorStruct
+
+	
+
+The error object. error.code is ok on success.
+
+PublishInitData
+
+Field
+
+	
+
+Type
+
+	
+
+Description
+
 publish_id
 
 	
@@ -449,11 +538,19 @@ string
 
 	
 
-An identifier to track the posting action, which you can use to check status. The maximum length of this field is 64.
+The ID of this posting action. Pass it to Get Post Status to track the post. Maximum length: 64 characters.
 
-error
+ErrorStruct
+
+Field
 
 	
+
+Type
+
+	
+
+Description
 
 code
 
@@ -463,7 +560,7 @@ string
 
 	
 
-You can decide whether the request is successful based on the error code. Any code other than ok indicates the request did not succeed. Learn more about error codes.
+The error code. ok indicates success. Any other value means the request failed. See Error codes.
 
 message
 
@@ -473,9 +570,9 @@ string
 
 	
 
-A human-readable description of the error
+A human-readable description of the error.
 
-logid
+log_id
 
 	
 
@@ -483,31 +580,48 @@ string
 
 	
 
-A unique identifier for the execution of this request
+The unique identifier for the request. Include this value when contacting support.
 
 Example
-200 OK
 {
-    "data": {
-        "publish_id": "p_pub_url~v2.123456789"
-    },
-    "error": {
-         "code": "ok",
-         "message": "",
-         "log_id": "202210112248442CB9319E1FB30C1073F3"
-     }
+  "data": {
+    "publish_id": "p_pub_url~v2.123456789"
+  },
+  "error": {
+    "code": "ok",
+    "message": "",
+    "log_id": "202508010000000000000000000000000"
+  }
 }
 Error codes
 
-HTTP Status
+HTTP status
 
 	
 
-error.code
+Error code
 
 	
 
 Description
+
+	
+
+Resolution
+
+400
+
+	
+
+app_version_check_failed
+
+	
+
+post_mode is MEDIA_UPLOAD, but the user's TikTok app is older than version 31.8.
+
+	
+
+Ask the user to update the TikTok app, then retry.
 
 400
 
@@ -517,63 +631,11 @@ invalid_param
 
 	
 
-Check error message for details
-
-app_version_check_failed
+A parameter is missing or invalid.
 
 	
 
-To use MEDIA_UPLOAD post_mode, users' TikTok APP version must not be less than 31.8
-
-403
-
-	
-
-spam_risk_too_many_posts
-
-	
-
-The daily post cap from API is reached for the current user
-
-spam_risk_user_banned_from_posting
-
-	
-
-The user is banned from making new posts
-
-spam_risk_too_many_pending_share
-
-	
-
-The daily upload cap from the API is reached for the current user.
-
-To reduce spamming, TikTok limits the number of videos that can be uploaded via API that are not pending approval and posting by the creator. There may be at most 5 pending shares within any 24-hour period.
-
-reached_active_user_cap
-
-	
-
-The daily quota for active publishing users from your client is reached
-
-unaudited_client_can_only_post_to_private_accounts
-
-	
-
-Unaudited clients can only post to private account. The publish attempt will be blocked when calling /publish/content/init/.
-
-url_ownership_unverified
-
-	
-
-To use PULL_FROM_URL as the content transfer method, developer must verify the ownership of the URL prefix or domain. Learn more about content transfer.
-
-privacy_level_option_mismatch
-
-	
-
-privacy_level is either unspecified or not among the options from the privacy_level_options returned in /publish/creator_info/query/ API.
-
-All clients are required to correctly display the creator account's privacy level options and honor the users' choice. Occurances of this error for product-use applications suggest violations to TikTok's product-use guidance.
+Check error.message for the parameter, correct it, and retry.
 
 401
 
@@ -583,13 +645,123 @@ access_token_invalid
 
 	
 
-The access_token is invalid or has expired
+The access token is invalid or has expired.
+
+	
+
+Refresh the access token and retry.
+
+401
+
+	
 
 scope_not_authorized
 
 	
 
-The access_token does not bear user's grant on video.publish or video.upload scope
+The access token doesn't carry the user's grant of the video.publish or video.upload scope.
+
+	
+
+Ask the user to authorize the scope for the post_mode you're using, then retry.
+
+403
+
+	
+
+privacy_level_option_mismatch
+
+	
+
+privacy_level is missing or isn't one of the privacy_level_options returned by Query Creator Info. Repeated occurrences in a production app suggest a violation of TikTok's product-use guidance.
+
+	
+
+Display the creator's privacy level options, pass the one the user chooses, and retry.
+
+403
+
+	
+
+reached_active_user_cap
+
+	
+
+Your app has reached its daily quota of active publishing users.
+
+	
+
+Retry the next day.
+
+403
+
+	
+
+spam_risk_too_many_pending_share
+
+	
+
+The user has reached the cap on pending uploads. A user can have at most 5 uploads in any 24-hour period that they haven't yet posted.
+
+	
+
+Ask the user to post or discard their pending drafts in TikTok, then retry.
+
+403
+
+	
+
+spam_risk_too_many_posts
+
+	
+
+The user has reached the daily cap for posts made through the API.
+
+	
+
+Ask the user to try again later.
+
+403
+
+	
+
+spam_risk_user_banned_from_posting
+
+	
+
+The user is banned from making new posts.
+
+	
+
+Don't retry.
+
+403
+
+	
+
+unaudited_client_can_only_post_to_private_accounts
+
+	
+
+Your app hasn't passed the Content Posting API audit, so it can post only to private accounts.
+
+	
+
+Request an audit for your app.
+
+403
+
+	
+
+url_ownership_unverified
+
+	
+
+The domain or URL prefix of a URL in photo_images isn't verified for your app.
+
+	
+
+Verify the URL's domain or prefix, then retry.
 
 429
 
@@ -599,7 +771,11 @@ rate_limit_exceeded
 
 	
 
-Your request is blocked due to exceeding the API rate limit
+The request exceeds the rate limit.
+
+	
+
+Wait until the limit resets, then retry.
 
 5xx
 
@@ -609,18 +785,31 @@ internal_error
 
 	
 
-TikTok server or network error. Try again later.
+A TikTok server or network error occurred.
 
+	
+
+Retry later.
+
+Related
+Post Content Directly to TikTok
+Upload Content as a Draft
+Content Posting API Media Requirements
+Content Posting API Error Handling
 On this page
-Overview
+Endpoint
+Rate limit
 Request
-Header
+Headers
 Body
-Post Info Object
-Source Info Object
-Example
-Direct Post
-Upload
+PhotoPostInfo
+PhotoSourceInfo
+Example: DIRECT_POST
+Example: MEDIA_UPLOAD
 Response
+Body
+PublishInitData
+ErrorStruct
 Example
 Error codes
+Related

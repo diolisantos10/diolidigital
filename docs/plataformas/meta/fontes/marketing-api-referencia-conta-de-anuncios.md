@@ -1,8 +1,8 @@
 ---
 titulo: "Marketing API — referência de Ad Account (campos, limite de gasto, status)"
 url: https://developers.facebook.com/docs/graph-api/reference/adaccount/
-capturado_em: 2026-11-08
-hash: 7856c8b583025b4c
+capturado_em: 2026-12-28
+hash: 85fea73c5b3c9d7a
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -1499,6 +1499,7 @@ list<numeric string>
 
 Array of ad account IDs to revoke access to the custom audience
 
+Obrigatório
 Return Type
 Struct {
 success: bool,

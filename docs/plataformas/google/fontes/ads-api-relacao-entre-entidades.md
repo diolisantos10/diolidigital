@@ -1,8 +1,8 @@
 ---
 titulo: "Google Ads API — relação entre entidades (conta → campanha → grupo → anúncio)"
 url: https://developers.google.com/google-ads/api/docs/concepts/entity-relationships?hl=pt-br
-capturado_em: 2026-11-08
-hash: 71d3fcbb994d9a40
+capturado_em: 2026-12-28
+hash: 2f5cc74be9e46ee9
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -10,7 +10,7 @@ hash: 71d3fcbb994d9a40
 
 O Google usa tecnologia de IA na tradução de conteúdos para seu idioma de preferência. As traduções com IA podem ter erros.
 Envie comentários
-Introdução à API do Google Ads
+Introdução à API do Google Ads 
 
 A API Google Ads é a interface programática do Google Ads, usada para gerenciar contas e campanhas grandes ou complexas do Google Ads. É possível criar um software que gerencie contas desde o nível do cliente até o nível da palavra-chave. Os casos de uso típicos incluem:
 
@@ -35,11 +35,11 @@ Se a API Google Ads for adequada para seu projeto, use o guia de tarefas a segui
 
 Meta	Guia principal	Recursos relacionados
 Faça sua primeira chamada de API	Guia de início rápido	Configuração do projeto do Google Cloud, Níveis de acesso, Contas de teste, Conceitos básicos, Próximas etapas
-Configurar o OAuth 2.0 e as credenciais	Visão geral de autenticação e autorização	Visão geral do modelo de acesso, Fluxo de trabalho da conta de serviço, Fluxo de trabalho de autenticação do usuário, Verificação de marca, Encerramento do token de desenvolvedor
+Configurar o OAuth 2.0 e as credenciais	Visão geral da autenticação e autorização	Visão geral do modelo de acesso, Fluxo de trabalho da conta de serviço, Fluxo de trabalho de autenticação do usuário, Verificação de marca, Encerramento do token de desenvolvedor
 Instalar uma biblioteca de cliente ou chamar REST	Bibliotecas de cliente	Java, .NET, PHP, Python, Ruby, Perl, Exemplos de código, Interface REST
-Consultar relatórios e criar consultas da GAQL	Visão geral dos relatórios	Linguagem de consulta do Google Ads (GAQL), Criador de consultas interativo, Validador de consultas, Query Cookbook, Referência de relatórios (v26)
-Usar ferramentas de IA e exploradores interativos	Assistente para desenvolvedores da API Google Ads	Instalar o Assistente para Desenvolvedores, servidor MCP do Google Ads, habilidades do agente, API Explorer
-Resolver problemas e planejar upgrades	Tratar erros	Erros comuns, Entender os erros da API, Notas da versão, Fazer upgrade da versão da API, Cronograma de descontinuação e encerramento
+Consultar relatórios e criar consultas GAQL	Visão geral dos relatórios	Linguagem de consulta do Google Ads (GAQL), Criador de consultas interativo, Validador de consulta, Query Cookbook, Referência de relatórios (v26)
+Usar ferramentas de IA e exploradores interativos	Servidor MCP do Google Ads	Servidor MCP de conhecimento para desenvolvedores, Habilidades do agente de IA da API Google Ads, Assistente para desenvolvedores da API Google Ads, Instalar o Assistente para desenvolvedores, APIs Explorer
+Resolver problemas e fazer upgrade	Tratar erros	Erros comuns, Entender os erros da API, Notas da versão, Fazer upgrade da versão da API, Cronograma de descontinuação e encerramento
 Avançar
 Início rápido
 Isso foi útil?
@@ -51,4 +51,4 @@ Tente fazer login na sua Conta do Google.
 
 Exceto em caso de indicação contrária, o conteúdo desta página é licenciado de acordo com a Licença de atribuição 4.0 do Creative Commons, e as amostras de código são licenciadas de acordo com a Licença Apache 2.0. Para mais detalhes, consulte as políticas do site do Google Developers. Java é uma marca registrada da Oracle e/ou afiliadas.
 
-Última atualização 2026-10-30 UTC.
+Última atualização 2026-12-15 UTC.
