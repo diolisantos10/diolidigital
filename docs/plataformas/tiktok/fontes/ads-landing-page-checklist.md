@@ -1,7 +1,7 @@
 ---
 titulo: "Best Practices for your landing page (Ad Review Checklist)"
 url: https://ads.tiktok.com/help/article/ad-review-checklist-landing-page?lang=en
-capturado_em: 2026-12-28
+capturado_em: 2026-12-29
 hash: 35e53df700502081
 ---
 

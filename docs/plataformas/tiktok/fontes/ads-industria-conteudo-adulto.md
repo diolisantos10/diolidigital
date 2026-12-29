@@ -1,8 +1,8 @@
 ---
 titulo: "TikTok Advertising Policies — Adult Content"
 url: https://ads.tiktok.com/help/article/tiktok-ads-policy-adult-content
-capturado_em: 2026-12-28
-hash: 8734742da8bb635e
+capturado_em: 2026-12-29
+hash: 4ab1013a611988c8
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -65,7 +65,7 @@ Policies and security /
 Advertising Policies /
 Advertising policies /
 Adult content
-Last updated: August 2026
+Last updated: December 2026
 Principle
 
 At TikTok, we are committed to maintaining a safe and positive environment for our community We aim to make our ad content appropriate for everyone. Therefore, as an advertiser, it is your responsibility to follow all advertising regulations, laws, and standards for the promotion of adult sexual products, services, dating services, entertainment, and depictions of sexual content.

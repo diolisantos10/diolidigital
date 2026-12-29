@@ -1,7 +1,7 @@
 ---
 titulo: "Perfil de Empresa — ler e responder avaliações"
 url: https://support.google.com/business/answer/3474050?hl=pt-BR
-capturado_em: 2026-12-28
+capturado_em: 2026-12-29
 hash: 6a2d15ecf3caf3da
 ---
 

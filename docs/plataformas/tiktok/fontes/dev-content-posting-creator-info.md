@@ -1,7 +1,7 @@
 ---
 titulo: "Content Posting API — Query Creator Info (/v2/post/publish/creator_info/query/: opções de privacidade, toggles e cota diária do criador)"
 url: https://developers.tiktok.com/doc/content-posting-api-reference-query-creator-info
-capturado_em: 2026-12-28
+capturado_em: 2026-12-29
 hash: c5bebe496ad16684
 ---
 

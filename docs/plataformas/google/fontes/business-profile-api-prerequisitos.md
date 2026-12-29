@@ -1,7 +1,7 @@
 ---
 titulo: "Business Profile APIs — pré-requisitos e aprovação de acesso"
 url: https://developers.google.com/my-business/content/prereqs?hl=pt-br
-capturado_em: 2026-12-28
+capturado_em: 2026-12-29
 hash: 360b766b27e338ca
 ---
 

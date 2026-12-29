@@ -1,7 +1,7 @@
 ---
 titulo: "Google Ads — conteúdo restrito: saúde e medicamentos"
 url: https://support.google.com/adspolicy/answer/176031?hl=pt-BR
-capturado_em: 2026-12-28
+capturado_em: 2026-12-29
 hash: 1d4ddcbfb5919e7a
 ---
 

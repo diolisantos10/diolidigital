@@ -1,7 +1,7 @@
 ---
 titulo: "Google Ads API — token de desenvolvedor"
 url: https://developers.google.com/google-ads/api/docs/get-started/dev-token?hl=pt-br
-capturado_em: 2026-12-28
+capturado_em: 2026-12-29
 hash: 0d2b940d9c10ac63
 ---
 

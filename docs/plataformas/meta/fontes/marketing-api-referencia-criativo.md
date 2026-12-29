@@ -1,7 +1,7 @@
 ---
 titulo: "Marketing API — referência de AdCreative"
 url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative
-capturado_em: 2026-12-28
+capturado_em: 2026-12-29
 hash: b37551b352dfa630
 ---
 

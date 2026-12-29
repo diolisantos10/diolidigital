@@ -1,7 +1,7 @@
 ---
 titulo: "WhatsApp — modelos de mensagem (templates): criação e aprovação"
 url: https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview
-capturado_em: 2026-12-28
+capturado_em: 2026-12-29
 hash: 3886b96834d05f3d
 ---
 

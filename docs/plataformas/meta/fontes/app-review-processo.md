@@ -1,7 +1,7 @@
 ---
 titulo: "App Review — processo e requisitos (Iniciativas de Plataforma Responsável)"
 url: https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review
-capturado_em: 2026-12-28
+capturado_em: 2026-12-29
 hash: 3b8fcb64b06e2ed1
 ---
 

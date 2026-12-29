@@ -1,7 +1,7 @@
 ---
 titulo: "Google Drive API — baixar e exportar arquivos"
 url: https://developers.google.com/workspace/drive/api/guides/manage-downloads
-capturado_em: 2026-12-28
+capturado_em: 2026-12-29
 hash: 60ff5839f2e162cd
 ---
 

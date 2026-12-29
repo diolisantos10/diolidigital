@@ -1,7 +1,7 @@
 ---
 titulo: "Google Ads API — Termos e Condições"
 url: https://developers.google.com/google-ads/api/terms?hl=pt-br
-capturado_em: 2026-12-28
+capturado_em: 2026-12-29
 hash: fb6737c8a53f2dda
 ---
 

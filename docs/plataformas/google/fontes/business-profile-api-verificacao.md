@@ -1,7 +1,7 @@
 ---
 titulo: "Business Profile APIs — gerenciar verificação de local"
 url: https://developers.google.com/my-business/content/manage-verification?hl=pt-br
-capturado_em: 2026-12-28
+capturado_em: 2026-12-29
 hash: 02e4665ee846cbad
 ---
 

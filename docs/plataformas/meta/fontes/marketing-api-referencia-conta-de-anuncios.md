@@ -1,7 +1,7 @@
 ---
 titulo: "Marketing API — referência de Ad Account (campos, limite de gasto, status)"
 url: https://developers.facebook.com/docs/graph-api/reference/adaccount/
-capturado_em: 2026-12-28
+capturado_em: 2026-12-29
 hash: 85fea73c5b3c9d7a
 ---
 

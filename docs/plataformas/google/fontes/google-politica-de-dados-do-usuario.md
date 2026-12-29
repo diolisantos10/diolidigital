@@ -1,7 +1,7 @@
 ---
 titulo: "Google — Política de dados do usuário dos Serviços de API"
 url: https://developers.google.com/terms/api-services-user-data-policy?hl=pt-br
-capturado_em: 2026-12-28
+capturado_em: 2026-12-29
 hash: c8f7deb328702a45
 ---
 

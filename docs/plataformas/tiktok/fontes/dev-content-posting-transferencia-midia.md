@@ -1,7 +1,7 @@
 ---
 titulo: "Content Posting API — Media Transfer Guide (FILE_UPLOAD x PULL_FROM_URL, chunks, formatos e limites de mídia)"
 url: https://developers.tiktok.com/doc/content-posting-api-media-transfer-guide
-capturado_em: 2026-12-28
+capturado_em: 2026-12-29
 hash: b88059de310a8aef
 ---
 

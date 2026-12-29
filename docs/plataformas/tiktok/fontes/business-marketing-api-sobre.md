@@ -1,7 +1,7 @@
 ---
 titulo: "About API for Business (o que a Marketing API cobre — Business Help Center)"
 url: https://ads.tiktok.com/help/article/marketing-api?lang=en
-capturado_em: 2026-12-28
+capturado_em: 2026-12-29
 hash: 06cdada4b46256fa
 ---
 
