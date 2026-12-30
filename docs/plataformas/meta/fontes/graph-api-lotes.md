@@ -1,7 +1,7 @@
 ---
 titulo: "Graph API — requisições em lote (batch)"
 url: https://developers.facebook.com/docs/graph-api/batch-requests
-capturado_em: 2026-12-29
+capturado_em: 2026-12-30
 hash: a6bcd6255aab6a45
 ---
 

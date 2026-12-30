@@ -1,7 +1,7 @@
 ---
 titulo: "Login Kit for Web — fluxo de autorização no servidor (redirect, code, state)"
 url: https://developers.tiktok.com/doc/login-kit-web
-capturado_em: 2026-12-29
+capturado_em: 2026-12-30
 hash: a82936c10e555e84
 ---
 

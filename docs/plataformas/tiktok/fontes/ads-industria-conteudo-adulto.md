@@ -1,7 +1,7 @@
 ---
 titulo: "TikTok Advertising Policies — Adult Content"
 url: https://ads.tiktok.com/help/article/tiktok-ads-policy-adult-content
-capturado_em: 2026-12-29
+capturado_em: 2026-12-30
 hash: 4ab1013a611988c8
 ---
 

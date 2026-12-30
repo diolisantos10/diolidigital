@@ -1,7 +1,7 @@
 ---
 titulo: "Business Profile APIs — políticas de uso"
 url: https://developers.google.com/my-business/content/policies?hl=pt-br
-capturado_em: 2026-12-29
+capturado_em: 2026-12-30
 hash: 99f7747f8de348d2
 ---
 

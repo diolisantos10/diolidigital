@@ -1,7 +1,7 @@
 ---
 titulo: "TikTok Advertising Policies — Other Products and Services"
 url: https://ads.tiktok.com/help/article/tiktok-ads-policy-other-products-and-services
-capturado_em: 2026-12-29
+capturado_em: 2026-12-30
 hash: f1ed694f35f4aa90
 ---
 

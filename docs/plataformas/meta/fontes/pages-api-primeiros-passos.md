@@ -1,7 +1,7 @@
 ---
 titulo: "Pages API — primeiros passos e tokens de Página"
 url: https://developers.facebook.com/documentation/pages-api/getting-started
-capturado_em: 2026-12-29
+capturado_em: 2026-12-30
 hash: bf8de124e702dc57
 ---
 

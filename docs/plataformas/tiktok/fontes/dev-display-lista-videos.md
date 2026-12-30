@@ -1,7 +1,7 @@
 ---
 titulo: "Display API — List Videos (/v2/video/list/, métricas de like/comment/share/view)"
 url: https://developers.tiktok.com/doc/tiktok-api-v2-video-list
-capturado_em: 2026-12-29
+capturado_em: 2026-12-30
 hash: d7e05ba0f9839dd7
 ---
 

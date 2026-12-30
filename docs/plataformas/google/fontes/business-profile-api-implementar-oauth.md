@@ -1,7 +1,7 @@
 ---
 titulo: "Business Profile APIs — implementar OAuth"
 url: https://developers.google.com/my-business/content/implement-oauth?hl=pt-br
-capturado_em: 2026-12-29
+capturado_em: 2026-12-30
 hash: 86f517048d05cf8d
 ---
 

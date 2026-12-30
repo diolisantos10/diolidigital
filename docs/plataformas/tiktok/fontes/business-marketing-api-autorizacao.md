@@ -1,7 +1,7 @@
 ---
 titulo: "Marketing API — Authorization (fluxo de autorização da conta de anunciante do cliente)"
 url: https://business-api.tiktok.com/portal/docs/authorization/v1.3
-capturado_em: 2026-12-29
+capturado_em: 2026-12-30
 hash: d469bf138033b86a
 ---
 

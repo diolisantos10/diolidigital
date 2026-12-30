@@ -1,7 +1,7 @@
 ---
 titulo: "Padrões de Publicidade da Meta (visão geral)"
 url: https://transparency.meta.com/pt-br/policies/ad-standards/
-capturado_em: 2026-12-29
+capturado_em: 2026-12-30
 hash: 37708027a3a32d4d
 ---
 

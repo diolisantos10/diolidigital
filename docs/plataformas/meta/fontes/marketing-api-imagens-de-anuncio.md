@@ -1,7 +1,7 @@
 ---
 titulo: "Marketing API — upload de imagens de anúncio (adimages)"
 url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-account/adimages
-capturado_em: 2026-12-29
+capturado_em: 2026-12-30
 hash: afda5721e88848ff
 ---
 

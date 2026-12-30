@@ -1,7 +1,7 @@
 ---
 titulo: "Webhooks — visão geral (configuração, verificação, entrega)"
 url: https://developers.facebook.com/docs/graph-api/webhooks/
-capturado_em: 2026-12-29
+capturado_em: 2026-12-30
 hash: 659a95b84600c565
 ---
 

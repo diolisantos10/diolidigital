@@ -1,7 +1,7 @@
 ---
 titulo: "Google Ads — requisitos de destino"
 url: https://support.google.com/adspolicy/answer/6368661?hl=pt-BR
-capturado_em: 2026-12-29
+capturado_em: 2026-12-30
 hash: 5d79e09ded15ebdd
 ---
 

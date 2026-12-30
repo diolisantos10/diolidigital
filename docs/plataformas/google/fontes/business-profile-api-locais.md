@@ -1,7 +1,7 @@
 ---
 titulo: "Business Profile APIs — conceito de local (location)"
 url: https://developers.google.com/my-business/content/locations?hl=pt-br
-capturado_em: 2026-12-29
+capturado_em: 2026-12-30
 hash: e59312f189a4db72
 ---
 

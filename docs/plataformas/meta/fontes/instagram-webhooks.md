@@ -1,7 +1,7 @@
 ---
 titulo: "Instagram — webhooks (campos e assinatura)"
 url: https://developers.facebook.com/documentation/instagram-platform/webhooks
-capturado_em: 2026-12-29
+capturado_em: 2026-12-30
 hash: e8a7745079d98d9c
 ---
 

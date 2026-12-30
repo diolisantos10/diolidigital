@@ -1,7 +1,7 @@
 ---
 titulo: "Graph API — leitura de resultados, paginação e filtros"
 url: https://developers.facebook.com/docs/graph-api/results
-capturado_em: 2026-12-29
+capturado_em: 2026-12-30
 hash: 9d333cae876742c7
 ---
 

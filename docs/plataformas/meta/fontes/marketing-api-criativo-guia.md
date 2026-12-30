@@ -1,7 +1,7 @@
 ---
 titulo: "Marketing API — guia de criativos (formatos, especificações)"
 url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/creative
-capturado_em: 2026-12-29
+capturado_em: 2026-12-30
 hash: f035a84620c19704
 ---
 

@@ -1,8 +1,8 @@
 ---
 titulo: "TikTok Advertising Policies — Gambling and Games (por mercado, inclui Brasil)"
 url: https://ads.tiktok.com/help/article/tiktok-ads-policy-gambling-and-games
-capturado_em: 2026-12-29
-hash: 616bed968728871d
+capturado_em: 2026-12-30
+hash: 199485a64930528c
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -2781,6 +2781,7 @@ Be owned, operated, or regulated by a government entity.
 
 Social casino games are not allowed.
 
+*Was the information helpful?
 Content
 Principle
 Policy

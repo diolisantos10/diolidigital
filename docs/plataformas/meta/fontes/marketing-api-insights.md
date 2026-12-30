@@ -1,7 +1,7 @@
 ---
 titulo: "Marketing API — Insights API (visão geral)"
 url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/insights
-capturado_em: 2026-12-29
+capturado_em: 2026-12-30
 hash: 7c62f384dbac4092
 ---
 

@@ -1,7 +1,7 @@
 ---
 titulo: "Política de conteúdo gerado pelo usuário no Maps (avaliações)"
 url: https://support.google.com/contributionpolicy/answer/7422880?hl=pt-BR
-capturado_em: 2026-12-29
+capturado_em: 2026-12-30
 hash: 4a80be16fc6597d2
 ---
 

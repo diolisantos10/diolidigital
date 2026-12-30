@@ -1,14 +1,14 @@
 ---
 titulo: "Webhooks Overview — eventos de publicação e de autorização"
 url: https://developers.tiktok.com/doc/webhooks-overview
-capturado_em: 2026-12-29
-hash: a048f283727f4a17
+capturado_em: 2026-12-30
+hash: 4b932a01178e04ee
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
 > este arquivo é a cópia de trabalho da biblioteca. Não edite à mão.
 
-Last updated November 30, 2026
+Last updated December 30, 2026
 Overview
 Overview
 

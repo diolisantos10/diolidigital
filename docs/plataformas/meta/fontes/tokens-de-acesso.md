@@ -1,7 +1,7 @@
 ---
 titulo: "Tipos de token de acesso — usuário, app, página, cliente"
 url: https://developers.facebook.com/documentation/facebook-login/guides/access-tokens
-capturado_em: 2026-12-29
+capturado_em: 2026-12-30
 hash: 9049629ea7d83a55
 ---
 

@@ -1,7 +1,7 @@
 ---
 titulo: "Google Ads API — relatórios (reporting)"
 url: https://developers.google.com/google-ads/api/docs/reporting/overview?hl=pt-br
-capturado_em: 2026-12-29
+capturado_em: 2026-12-30
 hash: 223feea1b63e4388
 ---
 

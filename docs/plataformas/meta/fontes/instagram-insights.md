@@ -1,7 +1,7 @@
 ---
 titulo: "Instagram Platform — insights (guia)"
 url: https://developers.facebook.com/documentation/instagram-platform/insights
-capturado_em: 2026-12-29
+capturado_em: 2026-12-30
 hash: 2f81487bd4c32ec9
 ---
 
