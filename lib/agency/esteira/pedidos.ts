@@ -15,6 +15,7 @@
 // dizer "parado esperando o cliente" em vez de deixar o projeto mudo.
 
 import { prisma } from "@/lib/db/client";
+import { donoDaSolicitacao } from "@/lib/agency/persistence/dono-da-solicitacao";
 
 import { VOZ_DO_CLIENTE } from "@/lib/agency/gerencia/voz-unica";
 export interface PedidoAberto {
@@ -143,6 +144,7 @@ export async function cobrarCliente(input: {
   try {
     await prisma.portalMessage.create({
       data: {
+        clientId: await donoDaSolicitacao(input.clientRequestId),
         clientRequestId: input.clientRequestId,
         authorRole: "team",
         authorName: VOZ_DO_CLIENTE,

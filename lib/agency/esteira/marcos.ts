@@ -14,6 +14,7 @@
 // num lugar só, e quem chama não precisa lembrar de nada.
 
 import { prisma } from "@/lib/db/client";
+import { donoDaSolicitacao } from "@/lib/agency/persistence/dono-da-solicitacao";
 import { runProjectExecution, type ExecutionResult } from "@/lib/agency/execution/run-execution";
 import { avisarCliente, type TipoDeAviso } from "@/lib/agency/esteira/avisos";
 import { escadaFiltraEntregas } from "@/lib/agency/escada/registro";
@@ -57,7 +58,7 @@ export async function falarComOCliente(
   if (!projeto.clientRequestId) return false;
   try {
     await prisma.portalMessage.create({
-      data: { clientRequestId: projeto.clientRequestId, authorRole: "team", authorName: VOZ_DO_CLIENTE, body: corpo, readByTeam: true },
+      data: { clientId: projeto.clientId ?? (await donoDaSolicitacao(projeto.clientRequestId)), clientRequestId: projeto.clientRequestId, authorRole: "team", authorName: VOZ_DO_CLIENTE, body: corpo, readByTeam: true },
     });
   } catch (e) {
     console.warn("[esteira] não consegui falar com o cliente:", e instanceof Error ? e.message : e);

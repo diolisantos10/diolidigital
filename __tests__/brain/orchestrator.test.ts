@@ -27,6 +27,7 @@ const createClient = vi.fn();
 const updateRequest = vi.fn();
 const createProject = vi.fn();
 const createManyTasks = vi.fn();
+const carimbarMensagens = vi.fn();
 vi.mock("@/lib/db/client", () => ({
   prisma: {
     clientRequestDb: {
@@ -34,6 +35,8 @@ vi.mock("@/lib/db/client", () => ({
       findFirst: (...a: unknown[]) => findFirstRequest(...a),
       update: (...a: unknown[]) => updateRequest(...a),
     },
+    portalMessage: { updateMany: (...a: unknown[]) => carimbarMensagens(...a) },
+    $transaction: (operacoes: unknown[]) => Promise.all(operacoes),
     client: { create: (...a: unknown[]) => createClient(...a) },
     project: { create: (...a: unknown[]) => createProject(...a) },
     task: { createMany: (...a: unknown[]) => createManyTasks(...a) },
@@ -219,6 +222,10 @@ describe("POST /api/brain/orchestrate/apply", () => {
     expect(res.status).toBe(201);
     expect(createClient).toHaveBeenCalledOnce();
     expect(createProject.mock.calls[0][0].data.clientId).toBe("newcli");
+    // A conversa de prospect vai junto com ele.
+    expect(carimbarMensagens).toHaveBeenCalledWith({
+      where: { clientRequestId: "req2", clientId: null }, data: { clientId: "newcli" },
+    });
   });
 
   it("solicitação de OUTRA agência → 404, e NADA criado (nem cliente, nem projeto, nem adoção)", async () => {

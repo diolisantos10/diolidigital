@@ -41,7 +41,7 @@ Responda em JSON: {"message":"resposta calorosa e negociadora, 2 a 4 frases, em 
       : null;
 
   await prisma.portalMessage.create({
-    data: { clientRequestId, authorRole: "team", authorName: "SDR Dioli", body: message, readByTeam: false },
+    data: { clientId: req.clientId, clientRequestId, authorRole: "team", authorName: "SDR Dioli", body: message, readByTeam: false },
   });
 
   // Re-open a proposal so the client can approve again — with the negotiated

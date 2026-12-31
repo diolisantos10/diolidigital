@@ -16,6 +16,7 @@ const db = vi.hoisted(() => ({
   materialRequest: { findMany: vi.fn(), updateMany: vi.fn() },
   project: { findUnique: vi.fn() },
   portalMessage: { create: vi.fn() },
+  clientRequestDb: { findUnique: vi.fn() },
 }));
 vi.mock("@/lib/db/client", () => ({ prisma: db }));
 
@@ -60,6 +61,7 @@ beforeEach(() => {
     client: { name: "CityJobs" },
   });
   db.portalMessage.create.mockResolvedValue({ id: "pm1" });
+  db.clientRequestDb.findUnique.mockResolvedValue({ clientId: "cli1" });
   db.materialRequest.updateMany.mockResolvedValue({ count: 1 });
 });
 
@@ -75,6 +77,7 @@ describe("cobra o pedido que ninguém levou ao cliente", () => {
 
     // A mensagem existe, é da equipe, e cita o que falta nas palavras do pedido.
     const msg = db.portalMessage.create.mock.calls[0]![0].data;
+    expect(msg.clientId).toBe("cli1");
     expect(msg.clientRequestId).toBe("cr1");
     expect(msg.authorRole).toBe("team");
     expect(msg.body).toContain("As fotos do time no escritório");

@@ -44,6 +44,7 @@
 import "server-only";
 import { prisma } from "@/lib/db/client";
 import { lerFichaDeMarca } from "@/lib/agency/esteira/ficha-de-marca";
+import { filtroDaEquipe } from "@/app/api/messages/conversa";
 import { lerFase, posicaoNaTrilha, TRILHA } from "@/lib/agency/esteira/fases";
 import {
   emptyAgencyClientView,
@@ -395,12 +396,7 @@ export async function carregarCliente(
         take: 40,
       }),
       prisma.portalMessage.findMany({
-        where: {
-          OR: [
-            { clientId },
-            ...(idsDeSolicitacao.length ? [{ clientRequestId: { in: idsDeSolicitacao } }] : []),
-          ],
-        },
+        where: filtroDaEquipe(clientId, idsDeSolicitacao) ?? { clientId },
         select: { id: true, authorRole: true, authorName: true, body: true, createdAt: true },
         orderBy: { createdAt: "asc" },
         take: 60,

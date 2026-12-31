@@ -6,6 +6,7 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db/client";
+import { donoDaSolicitacao } from "@/lib/agency/persistence/dono-da-solicitacao";
 import { validatePortalAccess } from "@/lib/agency/persistence/portal-access-service";
 import { tokenDoPortal } from "@/lib/agency/persistence/portal-cookie";
 import {
@@ -511,7 +512,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
             const list = gate.missing.map((m) => `• ${m.description}`).join("\n");
             await prisma.portalMessage.create({
               data: {
-                clientRequestId: approval.clientRequestId, authorRole: "team", authorName: VOZ_DO_CLIENTE,
+                clientId: await donoDaSolicitacao(approval.clientRequestId), clientRequestId: approval.clientRequestId, authorRole: "team", authorName: VOZ_DO_CLIENTE,
                 body: `Seu projeto foi aprovado! 🎉 Pra gente começar a produzir com qualidade, só precisamos de alguns materiais seus:\n\n${list}\n\nÉ só enviar na aba "Materiais" aqui do portal — assim que chegarem, os agentes começam na hora. 💛`,
                 readByTeam: false,
               },

@@ -11,30 +11,41 @@
 // ── A regra nova, em uma frase ───────────────────────────────────────────────
 // A conversa pertence ao CLIENTE, não à solicitação.
 //
-// Por isso a leitura UNE as duas chaves (clientId + todas as solicitações
-// daquele cliente) e a escrita CARIMBA as duas quando ambas são deriváveis.
-// Isso mantém três coisas verdadeiras ao mesmo tempo:
-//   1. as 11 escritas antigas (que só conhecem `clientRequestId`) continuam
-//      caindo na conversa certa — nenhuma precisou mudar;
-//   2. o cliente direto ganha conversa hoje, sem solicitação-espelho;
-//   3. o cliente que GANHA uma solicitação depois não vê o histórico partir em
-//      duas — a mesma conversa continua.
+// Por isso TODA escrita carimba `clientId` quando a solicitação já tem dono, e
+// a leitura do portal serve só o que tem o carimbo DESTE cliente. A solicitação
+// não prova posse: ela pode trocar de dono, a mensagem não. As mensagens de
+// quem ainda era prospect ganham o carimbo na hora em que a solicitação ganha
+// cliente — ver `lib/agency/persistence/dono-da-solicitacao.ts`.
+//
+// Mensagem sem carimbo não aparece no portal de ninguém: na dúvida sobre de
+// quem é, mostrar menos. A equipe continua vendo (`filtroDaEquipe`).
 //
 // ── A trava de isolamento ────────────────────────────────────────────────────
 // Nenhuma chave deste filtro vem do cliente. `clientId` deriva do token (regra
 // da casa, 03/08/2026: derivação, nunca comparação) ou da sessão + posse de
-// workspace. `{ clientId: null }` NUNCA entra no filtro — casaria com toda
-// mensagem órfã do banco, que é vazamento entre clientes.
+// workspace. `{ clientId: null }` NUNCA entra SOZINHO no filtro — casaria com
+// toda mensagem órfã do banco. Só entra junto da solicitação, para restringir.
 
 import { prisma } from "@/lib/db/client";
+import { PREFIXO_DE_SESSAO } from "@/lib/agency/comercial/registro-da-conversa";
 import { validatePortalAccess } from "@/lib/agency/persistence/portal-access-service";
 
 /** O filtro Prisma de uma conversa. Objeto simples de propósito: os testes
  *  mockam o prisma e comparam a forma. */
 export type FiltroDaConversa =
   | { clientId: string }
-  | { clientRequestId: { in: string[] } }
-  | { OR: Array<{ clientId: string } | { clientRequestId: { in: string[] } }> };
+  | { clientRequestId: { in: string[] }; clientId: null };
+
+/** O que a EQUIPE lê: o mesmo, mais o que está preso à solicitação sem carimbo
+ *  de cliente (linhas antigas) e o diário da conversa com o SDR. */
+type SemCarimboDeCliente = {
+  clientRequestId: { in: string[] };
+  OR: [{ clientId: null }, { clientId: { startsWith: string } }];
+};
+export type FiltroDaEquipe =
+  | { clientId: string }
+  | SemCarimboDeCliente
+  | { OR: [{ clientId: string }, SemCarimboDeCliente] };
 
 export interface Conversa {
   /** O dono. Nulo só quando a conversa é de um PROSPECT (solicitação de
@@ -44,7 +55,7 @@ export interface Conversa {
   clientRequestIds: string[];
   /** Onde uma mensagem NOVA deste lado é gravada. */
   ancora: { clientId: string | null; clientRequestId: string | null };
-  /** O filtro de leitura. Nulo = não existe conversa nenhuma para ancorar. */
+  /** O filtro de leitura do CLIENTE. Nulo = não existe conversa nenhuma para ancorar. */
   filtro: FiltroDaConversa | null;
 }
 
@@ -55,14 +66,21 @@ const VAZIA: Conversa = {
   filtro: null,
 };
 
-function montarFiltro(clientId: string | null, requestIds: string[]): FiltroDaConversa | null {
-  const chaves: Array<{ clientId: string } | { clientRequestId: { in: string[] } }> = [];
-  // A guarda que impede o vazamento: só entra chave com valor de verdade.
-  if (clientId) chaves.push({ clientId });
-  if (requestIds.length > 0) chaves.push({ clientRequestId: { in: requestIds } });
-  if (chaves.length === 0) return null;
-  if (chaves.length === 1) return chaves[0]!;
-  return { OR: chaves };
+/**
+ * O filtro do lado da EQUIPE. Nunca use para algo que chegue ao cliente: a linha
+ * sem carimbo pode ser de um dono anterior da solicitação. O que NÃO entra nem
+ * aqui é mensagem carimbada com outro cliente.
+ */
+export function filtroDaEquipe(clientId: string | null, requestIds: string[]): FiltroDaEquipe | null {
+  const semCarimbo: SemCarimboDeCliente | null =
+    requestIds.length > 0
+      ? {
+          clientRequestId: { in: requestIds },
+          OR: [{ clientId: null }, { clientId: { startsWith: PREFIXO_DE_SESSAO } }],
+        }
+      : null;
+  if (clientId && semCarimbo) return { OR: [{ clientId }, semCarimbo] };
+  return clientId ? { clientId } : semCarimbo;
 }
 
 /** Monta a conversa de um cliente já identificado (dono derivado, nunca vindo
@@ -87,12 +105,12 @@ export async function conversaDoCliente(
     clientId,
     clientRequestIds: ids,
     ancora: { clientId, clientRequestId: ancoraRequest },
-    filtro: montarFiltro(clientId, ids),
+    filtro: { clientId },
   };
 }
 
 /** Monta a conversa a partir de uma solicitação. Se ela já tem cliente, a
- *  conversa é a DO CLIENTE (união) — a solicitação é só o ponto de entrada. */
+ *  conversa é a DO CLIENTE — a solicitação é só o ponto de entrada. */
 export async function conversaDaSolicitacao(clientRequestId: string): Promise<Conversa> {
   const solicitacao = await prisma.clientRequestDb.findUnique({
     where: { id: clientRequestId },
@@ -100,12 +118,13 @@ export async function conversaDaSolicitacao(clientRequestId: string): Promise<Co
   });
   if (!solicitacao) return VAZIA;
   if (solicitacao.clientId) return conversaDoCliente(solicitacao.clientId, clientRequestId);
-  // Prospect puro: ainda não é cliente. A conversa vive presa à solicitação.
+  // Prospect puro: ainda não é cliente. A conversa vive presa à solicitação, e
+  // só o que não tem dono nenhum — linha carimbada é de um cliente de verdade.
   return {
     clientId: null,
     clientRequestIds: [clientRequestId],
     ancora: { clientId: null, clientRequestId },
-    filtro: { clientRequestId: { in: [clientRequestId] } },
+    filtro: { clientRequestId: { in: [clientRequestId] }, clientId: null },
   };
 }
 

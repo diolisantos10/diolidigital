@@ -150,6 +150,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   workspaces = [{ id: "ws-A" }, { id: "ws-B" }];
   db.clientRequestDb  = tabela(() => SOLICITACOES);
+  Object.assign(db, { $transaction: (operacoes: unknown[]) => Promise.all(operacoes) });
   db.client           = tabela(() => CLIENTES);
   db.approvalRequest  = tabela(() => APROVACOES);
   db.approvalComment  = tabela(() => []);

@@ -16,7 +16,7 @@
 //
 // Mocks TIPADOS (regra do CLAUDE.md).
 
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach, onTestFinished } from "vitest";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 
@@ -427,6 +427,10 @@ describe("POST /entrada/[entradaId]/confirmar — guarda", () => {
   });
 
   it("caminho feliz — confirma a data e encaixa", async () => {
+    // Relógio fixo: sem ele a data confirmada vence e a rota recusa, com razão.
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-10-01T15:00:00.000Z"));
+    onTestFinished(() => { vi.useRealTimers(); });
     entradas["ent1"] = novaEntrada();
 
     const res = await POST_CONFIRMAR(postConfirmar({ dataAlvo: "2026-10-15" }), ctxConfirmar("cli1", "ent1"));

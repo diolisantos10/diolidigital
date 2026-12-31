@@ -23,6 +23,7 @@ import {
   conversaDoToken,
   conversaDoCliente,
   conversaDaSolicitacao,
+  filtroDaEquipe,
   clienteDoWorkspace,
   solicitacaoDoWorkspace,
   type Conversa,
@@ -115,9 +116,14 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     return NextResponse.json({ messages: [], podeEnviar: false, motivo: "sem-dono" });
   }
 
+  const filtro =
+    viewer === "team"
+      ? filtroDaEquipe(conversa.clientId, conversa.clientRequestIds) ?? conversa.filtro
+      : conversa.filtro;
+
   try {
     const rows = await prisma.portalMessage.findMany({
-      where: conversa.filtro,
+      where: filtro,
       orderBy: { createdAt: "asc" },
     });
 
@@ -136,12 +142,12 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     if (!ehNavegacaoCrossSite(request)) {
       if (viewer === "client") {
         await prisma.portalMessage.updateMany({
-          where: { ...conversa.filtro, authorRole: "team", readByClient: false },
+          where: { ...filtro, authorRole: "team", readByClient: false },
           data: { readByClient: true },
         });
       } else {
         await prisma.portalMessage.updateMany({
-          where: { ...conversa.filtro, authorRole: "client", readByTeam: false },
+          where: { ...filtro, authorRole: "client", readByTeam: false },
           data: { readByTeam: true },
         });
       }

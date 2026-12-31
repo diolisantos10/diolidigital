@@ -9,6 +9,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireSession } from "@/lib/auth/api-guard";
 import { naoEncontrado, solicitacaoDoWorkspace } from "@/lib/auth/posse-de-workspace";
 import { prisma } from "@/lib/db/client";
+import { vincularSolicitacaoAoCliente } from "@/lib/agency/persistence/dono-da-solicitacao";
 import { despacharPlanoPeloGerenteGeral, frazeDoDespacho } from "@/lib/agency/gerencia/entrada-da-demanda";
 import { escopoDoBriefingJson } from "@/lib/agency/gerencia/contrato-do-plano";
 import { pedirDirecao } from "@/lib/agency/esteira/marcos";
@@ -124,10 +125,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         sdrHandoffJson: req.sdrHandoffJson,
       });
       clientId = resolvido.clientId;
-      await prisma.clientRequestDb.update({
-        where: { id: clientRequestId },
-        data: { clientId, workspaceId: session.workspaceId },
-      });
+      await vincularSolicitacaoAoCliente(clientRequestId, clientId, { workspaceId: session.workspaceId });
       if (resolvido.reaproveitado) {
         await registrarReaproveitamento({
           workspaceId: session.workspaceId,
