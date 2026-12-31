@@ -1,8 +1,8 @@
 ---
 titulo: "Google Ads API — erros comuns e como tratá-los"
 url: https://developers.google.com/google-ads/api/docs/best-practices/common-errors?hl=pt-br
-capturado_em: 2026-12-30
-hash: 305e5347d9204975
+capturado_em: 2026-12-31
+hash: 37fcbabd42693fdb
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -13,14 +13,14 @@ Você cria com o Node.js? Para ajudar a definir o roteiro da biblioteca de clien
 Envie comentários
 Erros comuns 
 
-Nesta página, listamos os erros mais comuns e damos dicas sobre como evitá-los e resolvê-los. Para uma lista completa de erros, consulte a referência de erros, o guia Noções básicas sobre erros da API ou o guia Tipos de erro. Se precisar de mais ajuda, entre em contato com o suporte da API Google Ads.
+Nesta página, listamos os erros mais comuns e damos dicas sobre como evitá-los e resolvê-los. Para ver uma lista completa de erros, consulte a referência de erros, o guia Noções básicas sobre erros da API ou o guia Tipos de erro. Se precisar de mais ajuda, entre em contato com o suporte da API Google Ads.
 
 google.rpc.ErrorInfo
 
 ACCESS_TOKEN_SCOPE_INSUFFICIENT	
 Resumo	O token de acesso do OAuth 2.0 não tem os escopos necessários.
-Causas comuns	A solicitação foi negada porque o token de acesso fornecido não inclui o escopo OAuth 2.0 da API Google Ads.
-Como proceder	Verifique se o token de acesso tem os escopos necessários. Um motivo comum para esse erro é que você está reutilizando um token de acesso que foi gerado com um conjunto diferente de escopos do OAuth. Consulte os parâmetros de autorização do OAuth para ver um exemplo de como gerar um novo token de acesso com os escopos necessários.
+Causas comuns	A solicitação foi negada porque o token de acesso fornecido não inclui o escopo do OAuth 2.0 da API Google Ads.
+Como proceder	Verifique se o token de acesso tem os escopos necessários. Um motivo comum para esse erro é que você está reutilizando um token de acesso gerado com um conjunto diferente de escopos do OAuth. Consulte os parâmetros de autorização do OAuth para ver um exemplo de como gerar um novo token de acesso com os escopos necessários.
 Dicas de prevenção	Verifique se o token de acesso tem os escopos necessários. Autentique novamente o usuário com os escopos necessários para receber um acesso com os escopos necessários. Se o aplicativo usa vários escopos do OAuth, talvez seja necessário implementar permissões granulares do OAuth.
 google.auth.exceptions.RefreshError
 
@@ -44,7 +44,7 @@ Como proceder	N/A
 Dicas de prevenção	Valide os URLs no app antes de fazer a solicitação de API.
 
 LINE_TOO_WIDE	
-Resumo	Um dos campos em um anúncio era maior do que o comprimento máximo permitido. Consulte Sobre os anúncios de texto.
+Resumo	Um dos campos em um anúncio era maior que o comprimento máximo permitido. Consulte Sobre os anúncios de texto.
 Causas comuns	Ter uma linha de texto muito longa.
 Como proceder	N/A
 Dicas de prevenção	Valide o comprimento da linha antes de fazer a solicitação de API.
@@ -86,7 +86,7 @@ Dicas de prevenção	N/A
 PARTNER_PROMOTION_ID_TYPE_INCOMPATIBLE	
 Resumo	O ID da promoção do parceiro usa uma variante de oneof (int_value ou string_value) que não é aceita pela integração de promoções da conta.
 Causas comuns	Definir o campo promotion_asset.external_redeem_info.partner_promotion_id.int_value quando a integração de resgate do cliente exigir a variante string_value ou definir o campo string_value quando a integração exigir a variante int_value.
-Como proceder	Atualize a solicitação de criação para preencher a variante ExternalPartnerId (int_value ou string_value) aceita pela integração de promoção da conta. Consulte Acompanhar resgates de promoções externas para mais detalhes.
+Como proceder	Atualize a solicitação de criação para preencher a variante ExternalPartnerId (int_value ou string_value) aceita pela integração de promoções da conta. Consulte Acompanhar resgates de promoções externas para mais detalhes.
 Dicas de prevenção	Confirme qual formato de identificador de promoção (int_value ou string_value) sua integração de resgate no ponto de venda (PDV) usa antes de criar uma mensagem PromotionAsset com o campo external_redeem_info.
 AuthenticationError
 
@@ -100,11 +100,11 @@ CLIENT_CUSTOMER_ID_IS_REQUIRED
 Resumo	O ID de cliente não foi especificado no cabeçalho HTTP.
 Causas comuns	Não especificar um ID de cliente no cabeçalho HTTP.
 Como proceder	N/A
-Dicas de prevenção	O ID de cliente é obrigatório para todas as chamadas. Portanto, especifique um no cabeçalho HTTP. Considere usar nossas bibliotecas de cliente, já que elas lidam com isso para você.
+Dicas de prevenção	O ID de cliente é obrigatório para todas as chamadas. Por isso, verifique se você especificou um no cabeçalho HTTP. Considere usar nossas bibliotecas de cliente, já que elas lidam com isso para você.
 
 CUSTOMER_NOT_FOUND	
 Resumo	Nenhuma conta foi encontrada para o ID de cliente adicionado ao cabeçalho.
-Causas comuns	Tentar acessar uma conta que acabou de ser criada antes que ela seja estabelecida no back-end.
+Causas comuns	Tentativa de acessar uma conta que acabou de ser criada antes que ela seja estabelecida no back-end.
 Como proceder	Aguarde cinco minutos inicialmente e depois repita o processo a cada 30 segundos.
 Dicas de prevenção	Aguarde alguns minutos após a criação da conta para emitir solicitações nela.
 
@@ -129,12 +129,12 @@ AuthorizationError
 
 CLOUD_PROJECT_NOT_APPROVED_FOR_PRODUCTION	
 Resumo	O projeto do Google Cloud tem apenas acesso de teste e não pode ser usado para acessar contas de produção.
-Causas comuns	Um projeto na nuvem do Google com o nível de acesso de teste foi usado para fazer uma solicitação em uma conta do Google Ads que não é de teste (produção). Nas versões v24 e anteriores da API, essa condição retorna AuthorizationError.ACTION_NOT_PERMITTED.
-Como proceder	Se você estiver testando, verifique se a solicitação segmenta uma conta de teste. Se você quiser acessar uma conta de produção do Google Ads, verifique o nível de acesso do seu projeto do Google Cloud na página de visão geral da API Google Ads e faça upgrade do nível de acesso do projeto para Explorer, básico ou padrão.
+Causas comuns	Um projeto na nuvem do Google Cloud com o nível de acesso de teste foi usado para fazer uma solicitação em uma conta do Google Ads que não é de teste (produção). Nas versões v24 e anteriores da API, essa condição retorna AuthorizationError.ACTION_NOT_PERMITTED.
+Como proceder	Se você estiver fazendo testes, verifique se a solicitação segmenta uma conta de teste. Se você quiser acessar uma conta de produção do Google Ads, verifique o nível de acesso do seu projeto do Google Cloud na página de visão geral da API Google Ads e faça upgrade do nível de acesso do projeto para Explorer, Básico ou Padrão.
 Dicas de prevenção	N/A
 
 CUSTOMER_NOT_ENABLED	
-Resumo	Não é possível acessar a conta do cliente porque ela não está ativada.
+Resumo	Não é possível acessar a conta de cliente porque ela não está ativada.
 Causas comuns	Isso ocorre quando a conta do cliente não concluiu a inscrição ou foi desativada.
 Como proceder	Faça login na interface do Google Ads e verifique se você concluiu o processo de inscrição para essa conta. Para contas desativadas, consulte Reativar uma conta do Google Ads cancelada.
 Dicas de prevenção	Para verificar proativamente se uma conta de cliente está desativada, confira se o status é CANCELLED.
@@ -156,7 +156,7 @@ BID_TOO_BIG
 Resumo	O erro é retornado, mesmo que o lance esteja dentro do orçamento da campanha.
 Causas comuns	N/A
 Como proceder	N/A
-Dicas de prevenção	Verifique se a conta está participando do Google Ad Grants. Se sim, restrinja os lances de CPC ao máximo prescrito pelo programa.
+Dicas de prevenção	Verifique se a conta participa do Google Ad Grants. Se sim, restrinja os lances de CPC ao máximo prescrito pelo programa.
 CampaignBudgetError
 
 MONEY_AMOUNT_LESS_THAN_CURRENCY_MINIMUM_CPC	
@@ -166,7 +166,7 @@ Como proceder	N/A
 Dicas de prevenção	Verifique se o valor do orçamento é maior ou igual à unidade mínima da moeda da conta.
 
 NON_MULTIPLE_OF_MINIMUM_CURRENCY_UNIT	
-Resumo	O valor do orçamento terá muitas casas decimais significativas quando for convertido de um valor micro para um valor na moeda da conta.
+Resumo	O valor do orçamento terá muitas casas decimais significativas quando for convertido de um microvalor para um valor na moeda da conta.
 Causas comuns	N/A
 Como proceder	N/A
 Dicas de prevenção	Verifique se o valor do orçamento é divisível pela unidade mínima da moeda da conta.
@@ -180,8 +180,8 @@ Dicas de prevenção	N/A
 
 CANNOT_SET_CAMPAIGN_KEYWORD_MATCH_TYPE	
 Resumo	Tentativa de mudar a configuração do tipo de correspondência de palavra-chave no nível da campanha em uma campanha com a IA Max ativada.
-Causas comuns	Com a IA Max ativada, as configurações de correspondência ampla no nível da campanha são descontinuadas porque todas as palavras-chave são tratadas como correspondência ampla por padrão. Tentar definir ou modificar esse campo vai acionar o erro.
-Como proceder	Oriente o usuário a usar o parâmetro "disable_search_term_matching" no nível do grupo de anúncios em vez de definir a correspondência ampla no nível da campanha.
+Causas comuns	Com a IA Max ativada, as configurações de correspondência ampla no nível da campanha são descontinuadas porque todas as palavras-chave são tratadas como correspondência ampla por padrão. Se você tentar definir ou modificar esse campo, o erro será acionado.
+Como proceder	Oriente o usuário a usar o parâmetro disable_search_term_matching no nível do grupo de anúncios em vez de definir a correspondência ampla no nível da campanha.
 Dicas de prevenção	Evite definir `keyword_match_type` como `BROAD` (ou qualquer outro valor) na campanha se `ai_max_setting.enable_ai_max` estiver definido como `true`. Ative ou desative a correspondência de termo de pesquisa no grupo de anúncios usando `disable_search_term_matching`.
 CriterionError
 
@@ -193,7 +193,7 @@ Dicas de prevenção	Evite usar caracteres não permitidos nas palavras-chave. C
 DemandGenCampaignError
 
 CANNOT_ACTIVATE_MIGRATED_CAMPAIGN	
-Resumo	Não é possível ativar uma campanha Geração de Demanda migrada antes que a original seja removida ou enquanto outra campanha migrada para a mesma campanha original já estiver ativa.
+Resumo	Uma campanha Geração de Demanda migrada não pode ser ativada antes que a campanha original seja removida ou enquanto outra campanha migrada para a mesma campanha original já estiver ativa.
 Causas comuns	Atualizar o status de uma campanha Geração de Demanda migrada para ENABLED quando a campanha de origem original não é removida ou outra campanha Geração de Demanda migrada da mesma campanha original já está ENABLED. Nas versões v25 e anteriores da API, essa condição retorna RequestError.UNKNOWN.
 Como proceder	Remova a campanha de origem original usando CampaignOperation.remove (antes ou na mesma solicitação de mutação) antes de ativar a campanha Geração de Demanda migrada e verifique se nenhuma outra campanha Geração de Demanda migrada da mesma campanha original está ativa. Consulte Ativar campanhas migradas para mais detalhes.
 Dicas de prevenção	Se você rastreia os IDs das suas campanhas de origem originais e das campanhas Geração de Demanda migradas, consulte campaign.status antes de definir status como ENABLED em uma campanha migrada ou inclua CampaignOperation.remove para a campanha original na mesma solicitação de mutação.
@@ -203,13 +203,13 @@ DUPLICATE_ELEMENT
 Resumo	A solicitação contém dois parâmetros idênticos e redundantes.
 Causas comuns	N/A
 Como proceder	N/A
-Dicas de prevenção	Remova as duplicatas (operações, parâmetros, elementos de lista) antes de fazer a solicitação. Procure campos que tenham a restrição DistinctElements.
+Dicas de prevenção	Remova as cópias (operações, parâmetros, elementos de lista) antes de fazer a solicitação. Procure campos que tenham a restrição DistinctElements.
 InternalError
 
 DEADLINE_EXCEEDED	
 Resumo	A solicitação expirou e não pôde ser concluída com rapidez suficiente para retornar uma resposta.
 Causas comuns	Uma solicitação de pesquisa foi feita e gerou uma resposta muito grande, ou uma solicitação de mutação era muito grande para ser processada.
-Como proceder	Aguarde cerca de 30 segundos e reenvie a solicitação. Se o erro persistir, tente dividir a solicitação em várias solicitações menores que possam ser concluídas mais rapidamente.
+Como proceder	Aguarde cerca de 30 segundos e reenvie a solicitação. Se o erro persistir, divida a solicitação em várias solicitações menores que possam ser concluídas mais rapidamente.
 Dicas de prevenção	Leia sobre segmentação para entender como ela pode afetar o tamanho de uma resposta. Esteja ciente das limitações da camada de transporte do gRPC.
 
 INTERNAL_ERROR	
@@ -219,7 +219,7 @@ Como proceder	Tente novamente as solicitações que falharam com esse erro, usan
 Dicas de prevenção	N/A
 
 TRANSIENT_ERROR	
-Resumo	Ocorreu um erro interno temporário, e uma nova tentativa deve ser realizada.
+Resumo	Ocorreu um erro interno temporário, e é preciso tentar novamente.
 Causas comuns	Esse erro ocorre quando a API encontra um problema temporário internamente.
 Como proceder	Tente novamente as solicitações que falharam com esse erro, usando uma programação de espera exponencial para as novas tentativas.
 Dicas de prevenção	N/A
@@ -228,13 +228,13 @@ InvalidGrantError
 invalid_grant (malformed auth code)	
 Resumo	O código de autorização trocado por tokens OAuth estava corrompido.
 Causas comuns	Isso acontece ao tentar gerar um token de atualização para um usuário que já recebeu acesso ao aplicativo solicitante. Por exemplo, isso pode acontecer ao executar o exemplo de geração de credenciais de usuário mais de uma vez para as mesmas credenciais de cliente OAuth e usuário autorizador.
-Como proceder	Para gerar novamente um token de atualização para uma determinada combinação de usuário autorizador e credenciais de cliente OAuth, revogue um token de atualização atual. Observação: a revogação de um token de atualização o torna inutilizável para o acesso à API Google Ads e invalida todos os tokens de acesso que foram gerados com ele.
+Como proceder	Para gerar novamente um token de atualização para uma determinada combinação de usuário autorizador e credenciais de cliente OAuth, revogue um token de atualização atual. Observe que a revogação de um token o torna inutilizável para acesso à API Google Ads e invalida todos os tokens de acesso que o token de atualização foi usado para gerar.
 Dicas de prevenção	Armazene o token de atualização em um local seguro para evitar a necessidade de regeneração.
 MutateError
 
 RESOURCE_NOT_FOUND	
 Resumo	A solicitação se referia a um recurso que não foi encontrado.
-Causas comuns	A solicitação tentou modificar ou referenciar um recurso que não existe ou foi removido. Ou o nome do recurso fornecido está incorreto.
+Causas comuns	A solicitação tentou modificar ou referenciar um recurso que não existe ou foi removido. Ou o nome do recurso está incorreto.
 Como proceder	Use uma solicitação de pesquisa para recuperar o nome de um recurso atual antes de enviar uma solicitação de mutação. Consulte nossos guias de biblioteca de cliente, que incluem documentação sobre como criar nomes de recursos válidos em todos os idiomas compatíveis.
 Dicas de prevenção	Não crie nomes de recursos manualmente. Use um dos métodos auxiliares oferecidos pelas nossas bibliotecas de cliente.
 NotEmptyError
@@ -269,14 +269,14 @@ Dicas de prevenção	N/A
 REQUIRED_FIELD_MISSING	
 Resumo	A solicitação não tem informações obrigatórias.
 Causas comuns	Campos obrigatórios não preenchidos ao tentar adicionar uma entidade.
-Como proceder	Registre o erro e apresente uma mensagem de erro ao usuário. O atributo fieldPath do erro indica qual campo está faltando.
+Como proceder	Registre o erro e mostre uma mensagem de erro ao usuário. O atributo fieldPath do erro indica qual campo está faltando.
 Dicas de prevenção	Consulte a referência da API para saber quais campos são obrigatórios.
 ResourceCountLimitExceededError
 
 RESOURCE_LIMIT	
 Resumo	A solicitação está tentando criar um recurso que faria com que o número total desses recursos excedesse um limite especificado.
 Causas comuns	Há vários limites para o número de recursos que podem existir em determinados contextos.
-Como proceder	Identifique o limite que está sendo encontrado analisando os limites do sistema. Reutilize um recurso atual ou remova recursos para criar espaço para novos.
+Como proceder	Identifique o limite que está sendo encontrado analisando os Limites do sistema. Reutilize um recurso atual ou remova recursos para liberar espaço para novos.
 Dicas de prevenção	Use consultas de pesquisa para monitorar o número de recursos que têm limitações.
 StringLengthError
 
@@ -299,4 +299,4 @@ Tente fazer login na sua Conta do Google.
 
 Exceto em caso de indicação contrária, o conteúdo desta página é licenciado de acordo com a Licença de atribuição 4.0 do Creative Commons, e as amostras de código são licenciadas de acordo com a Licença Apache 2.0. Para mais detalhes, consulte as políticas do site do Google Developers. Java é uma marca registrada da Oracle e/ou afiliadas.
 
-Última atualização 2026-12-03 UTC.
+Última atualização 2026-12-30 UTC.

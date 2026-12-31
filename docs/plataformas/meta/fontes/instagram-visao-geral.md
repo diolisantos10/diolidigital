@@ -1,7 +1,7 @@
 ---
 titulo: "Instagram Platform — visão geral (contas profissionais, APIs disponíveis)"
 url: https://developers.facebook.com/documentation/instagram-platform/overview
-capturado_em: 2026-12-30
+capturado_em: 2026-12-31
 hash: 5c5c6f902dcfe64f
 ---
 

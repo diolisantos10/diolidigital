@@ -1,8 +1,8 @@
 ---
 titulo: "Google Ads API — Termos e Condições"
 url: https://developers.google.com/google-ads/api/terms?hl=pt-br
-capturado_em: 2026-12-30
-hash: fb6737c8a53f2dda
+capturado_em: 2026-12-31
+hash: 5c5e8d1fb0964376
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -111,4 +111,4 @@ Send feedback
 
 Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License. For details, see the Google Developers Site Policies. Java is a registered trademark of Oracle and/or its affiliates.
 
-Last updated 2026-12-02 UTC.
+Last updated 2026-12-30 UTC.

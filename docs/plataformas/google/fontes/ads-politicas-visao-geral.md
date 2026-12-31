@@ -1,7 +1,7 @@
 ---
 titulo: "Políticas do Google Ads — visão geral"
 url: https://support.google.com/adspolicy/answer/6008942?hl=pt-BR
-capturado_em: 2026-12-30
+capturado_em: 2026-12-31
 hash: 826a2d96420dd8b1
 ---
 

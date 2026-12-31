@@ -1,7 +1,7 @@
 ---
 titulo: "Marketing API — referência de Ad (adgroup)"
 url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/adgroup
-capturado_em: 2026-12-30
+capturado_em: 2026-12-31
 hash: 4dc8636a57113172
 ---
 

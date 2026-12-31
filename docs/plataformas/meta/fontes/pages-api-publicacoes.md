@@ -1,7 +1,7 @@
 ---
 titulo: "Pages API — publicações (criar, ler, apagar posts)"
 url: https://developers.facebook.com/documentation/pages-api/posts
-capturado_em: 2026-12-30
+capturado_em: 2026-12-31
 hash: 8f333509cbd6cb29
 ---
 

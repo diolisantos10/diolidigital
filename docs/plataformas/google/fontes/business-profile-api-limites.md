@@ -1,7 +1,7 @@
 ---
 titulo: "Business Profile APIs — limites de uso (cotas por projeto)"
 url: https://developers.google.com/my-business/content/limits?hl=pt-br
-capturado_em: 2026-12-30
+capturado_em: 2026-12-31
 hash: 84e3a303eee81ff3
 ---
 

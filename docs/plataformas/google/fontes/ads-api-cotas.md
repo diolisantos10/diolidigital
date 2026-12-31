@@ -1,8 +1,8 @@
 ---
 titulo: "Google Ads API — cotas de operações e recursos"
 url: https://developers.google.com/google-ads/api/docs/best-practices/quotas?hl=pt-br
-capturado_em: 2026-12-30
-hash: 29e442e1763bdd8d
+capturado_em: 2026-12-31
+hash: 8d091fece9b8fd57
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -213,4 +213,4 @@ Tente fazer login na sua Conta do Google.
 
 Exceto em caso de indicação contrária, o conteúdo desta página é licenciado de acordo com a Licença de atribuição 4.0 do Creative Commons, e as amostras de código são licenciadas de acordo com a Licença Apache 2.0. Para mais detalhes, consulte as políticas do site do Google Developers. Java é uma marca registrada da Oracle e/ou afiliadas.
 
-Última atualização 2026-12-21 UTC.
+Última atualização 2026-12-30 UTC.

@@ -1,7 +1,7 @@
 ---
 titulo: "TikTok Auction In-Feed Ads — especificações de criativo (formato, duração, resolução, sem marca d'água)"
 url: https://ads.tiktok.com/help/article/tiktok-auction-in-feed-ads?lang=en
-capturado_em: 2026-12-30
+capturado_em: 2026-12-31
 hash: c58a6ddee88fa4bd
 ---
 

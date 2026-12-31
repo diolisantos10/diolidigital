@@ -1,8 +1,8 @@
 ---
 titulo: "Google Ads API — projeto do Cloud e credenciais OAuth"
 url: https://developers.google.com/google-ads/api/docs/get-started/oauth-cloud-project?hl=pt-br
-capturado_em: 2026-12-30
-hash: e12237e9d03db89a
+capturado_em: 2026-12-31
+hash: e86d29aaa84a4e82
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -21,12 +21,12 @@ Você precisa de um projeto do Console de APIs do Google para criar credenciais 
 
 Essas credenciais autenticam e autorizam seu app ou os usuários do Google Ads nos servidores do Google e permitem gerar tokens OAuth para serem usados em chamadas para a API.
 
-Selecione ou crie um projeto do Console de APIs do Google
-Observação : se você já tiver um projeto do Console de APIs do Google com acesso à API e quiser usá-lo para criar credenciais, pule para Ativar a API Google Ads no seu projeto.
+Selecione ou crie um projeto do Console de APIs do Google.
+Observação: se você já tiver um projeto do Console de APIs do Google com acesso à API e quiser usá-lo para criar credenciais, pule para Ativar a API Google Ads no seu projeto.
 
 Para configurar um novo projeto, siga o guia para criar um projeto do Console de APIs do Google. Ativar o faturamento do projeto é opcional. Se o faturamento estiver ativado, selecione uma conta de faturamento para o novo projeto. Não há cobrança pelo uso da API Google Ads, mas os projetos na nuvem estão sujeitos aos limites de cota padrão.
 
-Ative a API Google Ads no seu projeto.
+Ativar a API Google Ads no seu projeto
 
 Para ativar a API Google Ads no seu projeto, siga estas etapas:
 
@@ -42,7 +42,7 @@ Solicitar acesso à API
 
 Em seguida, acesse a página de visão geral da API Google Ads para verificar seu nível de acesso à API atual. Se o nível de acesso atual à API for Teste, abra a seção Fazer upgrade do nível de acesso. Siga as instruções para solicitar o nível de acesso Explorer.
 
-Depois que você concluir sua inscrição, o Google vai analisá-la automaticamente e, na maioria dos casos, fazer upgrade para o acesso de explorador.
+Depois que você concluir sua inscrição, o Google vai analisá-la automaticamente e, na maioria dos casos, fazer upgrade para o acesso Explorer.
 
 Crie uma conta de serviço e uma chave
 Observação: se você já estiver usando outra API do Google e tiver criado uma conta de serviço e uma chave do OAuth 2.0, pule esta etapa e reutilize as credenciais atuais.
@@ -62,4 +62,4 @@ Tente fazer login na sua Conta do Google.
 
 Exceto em caso de indicação contrária, o conteúdo desta página é licenciado de acordo com a Licença de atribuição 4.0 do Creative Commons, e as amostras de código são licenciadas de acordo com a Licença Apache 2.0. Para mais detalhes, consulte as políticas do site do Google Developers. Java é uma marca registrada da Oracle e/ou afiliadas.
 
-Última atualização 2026-12-03 UTC.
+Última atualização 2026-12-30 UTC.

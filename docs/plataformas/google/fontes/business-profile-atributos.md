@@ -1,7 +1,7 @@
 ---
 titulo: "Perfil de Empresa — gerenciar atributos da empresa"
 url: https://support.google.com/business/answer/9049526?hl=pt-BR
-capturado_em: 2026-12-30
+capturado_em: 2026-12-31
 hash: dd43a6af608829c0
 ---
 

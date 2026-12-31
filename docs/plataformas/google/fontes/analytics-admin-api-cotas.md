@@ -1,7 +1,7 @@
 ---
 titulo: "Google Analytics — Admin API (GA4): cotas (LACUNA 2026-08-06: página curta, 1180 chars úteis, abaixo do piso)"
 url: https://developers.google.com/analytics/devguides/config/admin/v1/quotas?hl=pt-br
-capturado_em: 2026-12-30
+capturado_em: 2026-12-31
 hash: a2207b78b0878b9b
 ---
 

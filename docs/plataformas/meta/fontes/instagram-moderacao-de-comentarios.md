@@ -1,7 +1,7 @@
 ---
 titulo: "Instagram — comentários e moderação por API"
 url: https://developers.facebook.com/documentation/instagram-platform/comment-moderation
-capturado_em: 2026-12-30
+capturado_em: 2026-12-31
 hash: 1e846ea62dc3c9ff
 ---
 

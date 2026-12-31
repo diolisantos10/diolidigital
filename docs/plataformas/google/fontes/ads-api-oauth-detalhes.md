@@ -1,8 +1,8 @@
 ---
 titulo: "Google Ads API — OAuth: refresh token e detalhes internos"
 url: https://developers.google.com/google-ads/api/docs/oauth/internals?hl=pt-br
-capturado_em: 2026-12-30
-hash: 41f73f04aff88cc6
+capturado_em: 2026-12-31
+hash: 4221ad8655c056df
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -18,7 +18,7 @@ Esta seção é destinada a usuários avançados que já conhecem a especificaç
 
 Escopo
 
-Um único token de acesso pode conceder vários graus de acesso a várias APIs. Um parâmetro variável chamado scope controla o conjunto de recursos e operações que um token de acesso permite. Durante a solicitação do token de acesso, seu app envia um ou mais valores no parâmetro scope.
+Um único token de acesso pode conceder vários graus de acesso a várias APIs. Um parâmetro variável chamado scope controla o conjunto de recursos e operações permitidos por um token de acesso. Durante a solicitação do token de acesso, seu app envia um ou mais valores no parâmetro scope.
 
 O escopo da API Google Ads é:
 
@@ -26,13 +26,13 @@ https://www.googleapis.com/auth/adwords
 
 Acesso off-line e ciclo de vida dos tokens
 
-É comum que um app cliente da API Google Ads solicite acesso off-line. Por exemplo, seu app pode querer executar jobs em lote quando o usuário não estiver on-line navegando no site. Os tokens de acesso têm uma vida útil de 3.600 segundos (1 hora). Depois disso, o app precisa trocar um token de atualização por um novo token de acesso.
+É comum que um aplicativo cliente da Google Ads API solicite acesso off-line. Por exemplo, seu app pode querer executar jobs em lote quando o usuário não estiver fisicamente on-line navegando no site. Os tokens de acesso têm uma vida útil de 3.600 segundos (1 hora). Depois disso, o app precisa trocar um token de atualização por um novo token de acesso.
 
 Para solicitar acesso off-line para um tipo de app da Web, defina o parâmetro access_type como offline. É possível encontrar informações adicionais no Guia do OAuth 2.0 do Google.
 
 Para o tipo de app para computador, o acesso off-line é ativado por padrão. Não é necessário solicitá-lo explicitamente.
 
-Cabeçalhos das solicitações
+Cabeçalhos de solicitação
 
 Todas as solicitações para a API Google Ads precisam incluir o token de acesso do OAuth 2.0 no cabeçalho da solicitação. As seções a seguir descrevem como transmitir essas credenciais usando gRPC e REST.
 
@@ -71,4 +71,4 @@ Tente fazer login na sua Conta do Google.
 
 Exceto em caso de indicação contrária, o conteúdo desta página é licenciado de acordo com a Licença de atribuição 4.0 do Creative Commons, e as amostras de código são licenciadas de acordo com a Licença Apache 2.0. Para mais detalhes, consulte as políticas do site do Google Developers. Java é uma marca registrada da Oracle e/ou afiliadas.
 
-Última atualização 2026-12-03 UTC.
+Última atualização 2026-12-30 UTC.

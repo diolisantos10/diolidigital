@@ -1,7 +1,7 @@
 ---
 titulo: "Google Ads — contornar sistemas (circumventing systems)"
 url: https://support.google.com/adspolicy/answer/15938075?hl=pt-BR
-capturado_em: 2026-12-30
+capturado_em: 2026-12-31
 hash: 4f6aad3a0872f25e
 ---
 

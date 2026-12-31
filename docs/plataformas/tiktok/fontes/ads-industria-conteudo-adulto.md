@@ -1,8 +1,8 @@
 ---
 titulo: "TikTok Advertising Policies — Adult Content"
 url: https://ads.tiktok.com/help/article/tiktok-ads-policy-adult-content
-capturado_em: 2026-12-30
-hash: 4ab1013a611988c8
+capturado_em: 2026-12-31
+hash: 1e688a68255b9e42
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -202,7 +202,6 @@ In the following markets, Promote is the only form of paid ads that is allowed, 
 
 Albania, Brunei, El Salvador, Ethiopia, Honduras, Kyrgyzstan, Laos, Libya, Mali, Mauritius, Monaco, Myanmar, Nicaragua, Senegal, Tanzania, Uganda
 
-*Was the information helpful?
 Content
 Principle
 Dating apps

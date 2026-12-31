@@ -1,8 +1,8 @@
 ---
 titulo: "Google Ads API — solução de problemas"
 url: https://developers.google.com/google-ads/api/docs/best-practices/troubleshooting?hl=pt-br
-capturado_em: 2026-12-30
-hash: 3daae3e5a18c8ff3
+capturado_em: 2026-12-31
+hash: 500fcef786ac4e8a
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -13,13 +13,13 @@ Você cria com o Node.js? Para ajudar a definir o roteiro da biblioteca de clien
 Envie comentários
 Solução de problemas 
 
-Os erros podem ser causados por uma configuração incorreta do ambiente, um bug no software ou uma entrada inválida de um usuário. Seja qual for a origem, você precisará resolver problemas e corrigir o código ou adicionar uma lógica para lidar com o erro do usuário. Neste guia, discutimos algumas práticas recomendadas para a solução de problemas da API Google Ads.
+Os erros podem ser causados por uma configuração incorreta do ambiente, um bug no software ou uma entrada inválida de um usuário. Seja qual for a origem, você precisará resolver problemas e corrigir o código ou adicionar lógica para lidar com o erro do usuário. Neste guia, discutimos algumas práticas recomendadas para resolver erros da API Google Ads.
 
 Garantir a conectividade
 
 Verifique se você tem acesso à API Google Ads e se a configuração está correta. Se a resposta retornar erros de HTTP, resolva-os com cuidado e verifique se você está acessando os serviços que pretende usar no código.
 
-Suas credenciais são incorporadas à solicitação para que os serviços possam autenticar você. Familiarize-se com a estrutura das solicitações e respostas da API Google Ads, principalmente se você for processar chamadas sem usar as bibliotecas de cliente. Cada biblioteca de cliente é enviada com instruções específicas sobre como incluir suas credenciais no arquivo de configuração (consulte o README da biblioteca de cliente).
+Suas credenciais são incorporadas à solicitação para que os serviços autentiquem você. Familiarize-se com a estrutura das solicitações e respostas da API Google Ads, principalmente se você for processar chamadas sem usar as bibliotecas de cliente. Cada biblioteca de cliente é enviada com instruções específicas sobre como incluir suas credenciais no arquivo de configuração (consulte o README da biblioteca de cliente).
 
 Verifique se você está usando as credenciais corretas. Nosso guia de início rápido mostra o processo de aquisição do conjunto correto de que você precisa. Por exemplo, a falha de resposta a seguir mostra que o usuário enviou credenciais de autenticação inválidas:
 
@@ -37,7 +37,7 @@ Verifique se você está usando as credenciais corretas. Nosso guia de início r
   }
 }
 
-Se você seguiu essas etapas e ainda está com problemas, é hora de resolver problemas com os erros da API Google Ads.
+Se você seguiu essas etapas e ainda está com problemas, é hora de solucionar problemas dos erros da API Google Ads.
 
 Determinar o problema
 
@@ -57,11 +57,11 @@ A API Google Ads geralmente informa erros como um objeto de falha JSON, que cont
   ]
 }
 
-Todas as nossas bibliotecas de cliente geram exceções que encapsulam erros na resposta. Capturar essas exceções e mostrar as mensagens em um registro ou em uma tela de solução de problemas é um ótimo começo. A integração dessas informações com os outros eventos registrados no aplicativo oferece uma boa visão geral do que pode estar causando o problema. Depois de identificar o erro nos registros, você precisa descobrir o que ele significa.
+Todas as nossas bibliotecas de cliente geram exceções que encapsulam erros na resposta. Capturar essas exceções e mostrar as mensagens em um registro ou em uma tela de solução de problemas é uma ótima maneira de começar. A integração dessas informações com os outros eventos registrados no aplicativo oferece uma boa visão geral do que pode estar acionando o problema. Depois de identificar o erro nos registros, você precisa descobrir o que ele significa.
 
 Pesquisar o erro
 
-Consulte nossa documentação sobre erros comuns, que aborda os erros mais frequentes. Ele descreve a mensagem de erro, as Referências da API relevantes e como evitar ou lidar com o erro.
+Consulte nossa documentação sobre erros comuns, que aborda os erros mais frequentes. Ele descreve a mensagem de erro, as referências da API relevantes e como evitar ou lidar com o erro.
 
 Se a documentação de erros comuns não mencionar especificamente o erro, consulte nossa documentação de referência e procure a string de erro.
 
@@ -96,9 +96,9 @@ Verifique a mensagem de exceção para determinar a causa do erro. Depois de ana
   ]
 }
 
-Ao resolver problemas, talvez você descubra que o aplicativo está fornecendo as informações erradas para a API. Recomendamos o uso de um depurador de ambiente de desenvolvimento integrado (IDE) para definir pontos de interrupção, percorrer o código linha por linha e inspecionar os payloads de solicitação criados antes de serem enviados.
+Ao solucionar um problema, talvez você descubra que o aplicativo está fornecendo as informações erradas para a API. Recomendamos o uso de um depurador de ambiente de desenvolvimento integrado (IDE) para definir pontos de interrupção, analisar o código linha por linha e inspecionar os payloads de solicitação criados antes de serem enviados.
 
-Verifique se a solicitação corresponde às entradas do aplicativo (por exemplo, o nome da campanha pode não estar chegando à solicitação). Envie uma máscara de campo que corresponda às atualizações que você quer fazer. A API Google Ads é compatível com atualizações esparsas. Omitir um campo da máscara em uma solicitação de mutação indica que a API não deve alterá-lo. Se o aplicativo recuperou um objeto, fez uma mudança e o retornou, talvez você esteja inserindo valores em um campo que não aceita atualizações. Verifique a descrição do campo na documentação de referência para ver se há restrições sobre quando ou se é possível atualizar o campo.
+Verifique se a solicitação corresponde às entradas do aplicativo (por exemplo, o nome da campanha pode não estar chegando à solicitação). Envie uma máscara de campo que corresponda às atualizações que você quer fazer. A API Google Ads é compatível com atualizações esparsas. Omitir um campo da máscara em uma solicitação de mutação indica que a API não deve alterá-lo. Se o aplicativo recuperou um objeto, fez uma mudança e o retornou, talvez você tenha inserido valores em um campo que não aceita atualizações. Verifique a descrição do campo na documentação de referência para ver se há restrições sobre quando ou se é possível atualizar o campo.
 
 Como conseguir ajuda
 
@@ -108,7 +108,7 @@ Tente incluir o máximo de informações possível nas suas consultas. Os itens 
 
 Solicitação e resposta JSON limpas. Remova informações sensíveis, como o token de acesso OAuth, o token de atualização e os IDs de cliente.
 Snippets de código. Se você estiver com um problema específico de idioma ou solicitando ajuda para trabalhar com a API, inclua um snippet de código para ajudar a explicar o que está fazendo.
-request-id. Isso permite que os membros da equipe de relações com o Google Developers localizem sua solicitação se ela for feita no ambiente de produção. Recomendamos registrar o request-id incluído nos cabeçalhos de resposta ou nas exceções que encapsulam erros de resposta, além de mais contexto do que apenas o request-id.
+request-id. Isso permite que os membros da equipe do Google Developers localizem sua solicitação se ela for feita no ambiente de produção. Recomendamos registrar o request-id incluído nos cabeçalhos de resposta ou nas exceções que encapsulam erros de resposta, além de mais contexto do que apenas o request-id.
 Informações adicionais, como o ambiente de execução ou a versão do interpretador e a plataforma, também podem ser úteis na solução de problemas.
 Corrigir o problema
 
@@ -133,4 +133,4 @@ Tente fazer login na sua Conta do Google.
 
 Exceto em caso de indicação contrária, o conteúdo desta página é licenciado de acordo com a Licença de atribuição 4.0 do Creative Commons, e as amostras de código são licenciadas de acordo com a Licença Apache 2.0. Para mais detalhes, consulte as políticas do site do Google Developers. Java é uma marca registrada da Oracle e/ou afiliadas.
 
-Última atualização 2026-12-03 UTC.
+Última atualização 2026-12-30 UTC.

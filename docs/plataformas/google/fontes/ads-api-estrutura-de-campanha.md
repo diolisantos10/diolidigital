@@ -1,8 +1,8 @@
 ---
 titulo: "Google Ads API — campanhas (estrutura e tipos)"
 url: https://developers.google.com/google-ads/api/docs/campaigns/overview?hl=pt-br
-capturado_em: 2026-12-30
-hash: f44f7c3118290be2
+capturado_em: 2026-12-31
+hash: 742c1ef46b15f28a
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -41,9 +41,9 @@ A API Google Ads é compatível com os seguintes tipos de campanha:
 
 Apenas na Rede de Display
 Apenas na rede de pesquisa
-Inclusão da Rede de Display na pesquisa
+Inclusão da Rede de Display na Pesquisa
 Campanhas para apps
-Somente chamada (descontinuado; não é mais possível criar anúncios somente chamada, e os anúncios desse tipo que já existem só serão aceitos até fevereiro de 2027. Use anúncios responsivos de pesquisa com recursos de ligação)
+Só para chamadas (descontinuado; não é mais possível criar novos anúncios só para chamadas, e os atuais serão aceitos apenas até fevereiro de 2027. Use anúncios responsivos de pesquisa com recursos de chamada)
 Geração de demanda
 Performance Max
 Campanhas do Shopping
@@ -96,7 +96,7 @@ Defina metas de conversão: configure a campanha para otimizar suas PURCHASE aç
 
 Os tipos de campanha são representados na API Google Ads pelo campo advertising_channel_type. Defina advertising_channel_type para cada campanha. Em seguida, verifique os guias de integração da campanha específica que você está criando (como Performance Max para metas de turismo ou Geração de Demanda) para saber se ela também exige a configuração de advertising_channel_sub_type.
 
-Se você quiser criar essa campanha...	Definir advertising_channel_type como…	E defina advertising_channel_sub_type como...
+Se você quiser criar essa campanha…	Definir advertising_channel_type como…	E defina advertising_channel_sub_type como...
 Uma campanha de pesquisa padrão	SEARCH	(Não definir / Deixar em branco)
 Uma campanha padrão de display	DISPLAY	(Não definir / Deixar em branco)
 Uma campanha Performance Max padrão	PERFORMANCE_MAX	(Não definir / Deixar em branco)
@@ -134,8 +134,8 @@ Ao gerenciar ou criar campanhas com a API Google Ads, é útil entender a estrut
 
 Estruturas de campanha da API Google Ads
 Estrutura	Exemplo de uso (AdvertisingChannelType)	Como funciona	CONCEITO PRINCIPAL
-Estrutura do grupo de anúncios	SEARCH, padrão DISPLAY	A campanha está organizada em recursos de AdGroup. Cada grupo de anúncios contém um conjunto de anúncios finalizados e um conjunto de critérios de segmentação (por exemplo, palavras-chave e públicos-alvo).	O vínculo entre os anúncios criados manualmente e a segmentação deles é controlado de perto no grupo de anúncios.
-Estrutura dos grupos de recursos	PERFORMANCE_MAX	Em vez de grupos de anúncios, você cria recursos AssetGroup. Cada grupo de recursos contém um conjunto de recursos do criativo brutos (títulos, imagens, vídeos) e indicadores de público-alvo.	Você fornece os componentes criativos, e a IA do Google monta os anúncios finais em tempo real para otimizá-los em todos os canais.
+Estrutura do grupo de anúncios	SEARCH, padrão DISPLAY	A campanha é organizada em recursos de AdGroup. Cada grupo de anúncios contém um conjunto de anúncios finalizados e um conjunto de critérios de segmentação (por exemplo, palavras-chave e públicos-alvo).	A relação entre os anúncios criados manualmente e a segmentação deles é controlada de perto no grupo de anúncios.
+Estrutura dos grupos de recursos	PERFORMANCE_MAX	Em vez de grupos de anúncios, você cria recursos de AssetGroup. Cada grupo de recursos contém um conjunto de recursos do criativo brutos (títulos, imagens, vídeos) e indicadores de público-alvo.	Você fornece os componentes criativos, e a IA do Google monta os anúncios finais em tempo real para otimizá-los em todos os canais.
 Estrutura híbrida	DEMAND_GEN, DISPLAY	Isso envolve uma estrutura de grupo de anúncios padrão com recursos modernos (como sitelinks ou frases de destaque) vinculados no nível da campanha ou do grupo de anúncios.	O anúncio principal é estruturado no nível do grupo de anúncios, e você fornece recursos extras intercambiáveis para serem mostrados com ele.
 Avançar
 Criar campanhas
@@ -148,4 +148,4 @@ Tente fazer login na sua Conta do Google.
 
 Exceto em caso de indicação contrária, o conteúdo desta página é licenciado de acordo com a Licença de atribuição 4.0 do Creative Commons, e as amostras de código são licenciadas de acordo com a Licença Apache 2.0. Para mais detalhes, consulte as políticas do site do Google Developers. Java é uma marca registrada da Oracle e/ou afiliadas.
 
-Última atualização 2026-12-03 UTC.
+Última atualização 2026-12-30 UTC.

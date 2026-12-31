@@ -1,8 +1,8 @@
 ---
 titulo: "TikTok API Scopes — lista de escopos disponíveis (LACUNA 05/08/2026: página é tabela; abaixo do piso de conteúdo útil do capturador)"
 url: https://developers.tiktok.com/doc/tiktok-api-scopes
-capturado_em: 2026-12-30
-hash: d48e71ba2ec0dbe7
+capturado_em: 2026-12-31
+hash: 048783a61c605ddf
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -67,10 +67,10 @@ List Videos
 video.manage	Allows an authorized app to inspect editable post elements, edit published posts, check edit status, and delete published posts owned by the TikTok user.	TikTok would like to view, edit and delete any post on your TikTok account, including posts created in TikTok or through other apps. Deleted posts can be restored in TikTok within 30 days.	
 
 video.publish	Directly post content to a user's TikTok profile.	Post content to TikTok.	
-Post a Video Directly
 Get Post Status
+Post a Video Directly
 
 video.upload	Share content to creator's account as a draft to further edit and post in TikTok.	Share content as a draft to your TikTok account.	
-Get Post Status
 Share Video API
+Get Post Status
 Upload a Video as a Draft

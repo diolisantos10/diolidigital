@@ -1,8 +1,8 @@
 ---
 titulo: "Google Ads API — selecionar conta e hierarquia MCC"
 url: https://developers.google.com/google-ads/api/docs/get-started/select-account?hl=pt-br
-capturado_em: 2026-12-30
-hash: b92523b081ef7141
+capturado_em: 2026-12-31
+hash: fea12e36edc06e7d
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -116,12 +116,12 @@ Maven: adicione a seguinte dependência ao arquivo pom.xml:
 <dependency>
   <groupId>com.google.api-ads</groupId>
   <artifactId>google-ads</artifactId>
-  <version>48.2.1</version>
+  <version>48.3.0</version>
 </dependency>
 
 Gradle: adicione a seguinte dependência ao arquivo build.gradle:
 
-implementation 'com.google.api-ads:google-ads:48.2.1'
+implementation 'com.google.api-ads:google-ads:48.3.0'
 
 Crie um arquivo ads.properties no diretório principal (~/ads.properties no Linux e no macOS ou %USERPROFILE%\ads.properties no Windows) com o seguinte conteúdo:
 
@@ -182,4 +182,4 @@ Tente fazer login na sua Conta do Google.
 
 Exceto em caso de indicação contrária, o conteúdo desta página é licenciado de acordo com a Licença de atribuição 4.0 do Creative Commons, e as amostras de código são licenciadas de acordo com a Licença Apache 2.0. Para mais detalhes, consulte as políticas do site do Google Developers. Java é uma marca registrada da Oracle e/ou afiliadas.
 
-Última atualização 2026-12-27 UTC.
+Última atualização 2026-12-30 UTC.
