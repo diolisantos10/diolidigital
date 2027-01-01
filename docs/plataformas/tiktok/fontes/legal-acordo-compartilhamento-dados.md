@@ -1,8 +1,8 @@
 ---
 titulo: "TikTok Developer Data Sharing Agreement (tratamento de dados de usuário pela integração)"
 url: https://www.tiktok.com/legal/page/global/tiktok-data-sharing-agreement/en
-capturado_em: 2026-12-31
-hash: 0c8d3e55d266542d
+capturado_em: 2027-01-01
+hash: 059ebab95b6f04e3
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -309,4 +309,4 @@ These terms apply with effect from: January 22, 2026
 5.4 The governing law and jurisdiction for these Terms shall be the same governing law and jurisdiction that applies to Your Developer Agreement.
 
 English
-© 2026 TikTok
+© 2027 TikTok

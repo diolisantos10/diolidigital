@@ -1,7 +1,7 @@
 ---
 titulo: "Perfil de Empresa — denunciar avaliações impróprias"
 url: https://support.google.com/business/answer/4596773?hl=pt-BR
-capturado_em: 2026-12-31
+capturado_em: 2027-01-01
 hash: b571363f980ed544
 ---
 

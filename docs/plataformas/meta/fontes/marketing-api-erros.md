@@ -1,7 +1,7 @@
 ---
 titulo: "Marketing API — referência de erros (códigos e subcódigos)"
 url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/error-reference
-capturado_em: 2026-12-31
+capturado_em: 2027-01-01
 hash: f0791b660c3e0777
 ---
 

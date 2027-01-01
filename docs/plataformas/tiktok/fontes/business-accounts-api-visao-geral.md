@@ -1,7 +1,7 @@
 ---
 titulo: "Accounts API (Organic API) — Overview: publicar e gerenciar posts orgânicos de conta de negócio pelo portal de business"
 url: https://business-api.tiktok.com/portal/docs/accounts-api-overview/v1.3
-capturado_em: 2026-12-31
+capturado_em: 2027-01-01
 hash: c2d93cc4bc0a07e9
 ---
 

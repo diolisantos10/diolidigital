@@ -1,7 +1,7 @@
 ---
 titulo: "Marketing API — Special Ad Categories (crédito, emprego, moradia, social)"
 url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/special-ad-category
-capturado_em: 2026-12-31
+capturado_em: 2027-01-01
 hash: 7fd41feb6061b617
 ---
 

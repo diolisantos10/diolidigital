@@ -1,7 +1,7 @@
 ---
 titulo: "Developer Guidelines (TikTok for Developers)"
 url: https://developers.tiktok.com/doc/our-guidelines-developer-guidelines
-capturado_em: 2026-12-31
+capturado_em: 2027-01-01
 hash: 2de50abe4b2d75b3
 ---
 

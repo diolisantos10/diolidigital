@@ -1,7 +1,7 @@
 ---
 titulo: "Business Profile APIs — avaliações e respostas (review data)"
 url: https://developers.google.com/my-business/content/review-data?hl=pt-br
-capturado_em: 2026-12-31
+capturado_em: 2027-01-01
 hash: c022d73947dfe1b3
 ---
 

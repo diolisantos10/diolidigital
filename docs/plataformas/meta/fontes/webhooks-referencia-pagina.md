@@ -1,7 +1,7 @@
 ---
 titulo: "Webhooks — referência de campos do objeto Page"
 url: https://developers.facebook.com/docs/graph-api/webhooks/reference/page/
-capturado_em: 2026-12-31
+capturado_em: 2027-01-01
 hash: 779bc666cd8661c0
 ---
 

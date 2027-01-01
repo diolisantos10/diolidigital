@@ -1,7 +1,7 @@
 ---
 titulo: "Google Ads API — OAuth 2.0: visão geral e escopos"
 url: https://developers.google.com/google-ads/api/docs/oauth/overview?hl=pt-br
-capturado_em: 2026-12-31
+capturado_em: 2027-01-01
 hash: 28c9efccb88f9f48
 ---
 

@@ -1,7 +1,7 @@
 ---
 titulo: "TikTok Advertising Policies — Weight Management and Body Image"
 url: https://ads.tiktok.com/help/article/tiktok-ads-policy-weight-management
-capturado_em: 2026-12-31
+capturado_em: 2027-01-01
 hash: c71bd9ee79b86fa5
 ---
 

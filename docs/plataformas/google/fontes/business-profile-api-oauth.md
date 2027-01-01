@@ -1,7 +1,7 @@
 ---
 titulo: "Business Profile APIs — OAuth 2.0 e escopos"
 url: https://developers.google.com/my-business/content/oauth-overview?hl=pt-br
-capturado_em: 2026-12-31
+capturado_em: 2027-01-01
 hash: 127c005b16ef9f10
 ---
 

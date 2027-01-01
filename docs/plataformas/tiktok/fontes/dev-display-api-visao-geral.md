@@ -1,7 +1,7 @@
 ---
 titulo: "Display API — Overview (/v2/user/info/, /v2/video/list/, /v2/video/query/)"
 url: https://developers.tiktok.com/doc/display-api-overview
-capturado_em: 2026-12-31
+capturado_em: 2027-01-01
 hash: 086a218d79d90c48
 ---
 

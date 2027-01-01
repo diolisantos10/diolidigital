@@ -1,7 +1,7 @@
 ---
 titulo: "WhatsApp Business — política de mensagens"
 url: https://business.whatsapp.com/policy
-capturado_em: 2026-12-31
+capturado_em: 2027-01-01
 hash: c03c77064898cfc3
 ---
 

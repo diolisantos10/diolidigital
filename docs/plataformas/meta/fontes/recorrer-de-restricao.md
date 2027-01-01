@@ -1,14 +1,14 @@
 ---
 titulo: "Central de Ajuda — Solicitar análise de restrição de publicidade"
 url: https://www.facebook.com/business/help/530209463124901
-capturado_em: 2026-12-31
-hash: e5dd12e784a43acc
+capturado_em: 2027-01-01
+hash: 10dbc7957921ceeb
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
 > este arquivo é a cópia de trabalho da biblioteca. Não edite à mão.
 
-Como pedir uma análise para uma conta de anúncios restrita
+Como solicitar uma análise para uma conta de anúncios restrita
 
 Se você acredita que seu portfólio empresarial, conta de anúncios, Página ou conta de usuário foi restringida para publicidade de forma incorreta, talvez possa pedir uma análise da decisão na Página Inicial do Suporte para Empresas.
 
@@ -18,7 +18,7 @@ Observação: para pedir uma análise, você deve ser o administrador da conta.
 
 Como pedir uma análise para uma conta de anúncios restrita
 
-Para pedir uma análise:
+Para solicitar uma análise:
 
 Na Página Inicial do Suporte para Empresas, selecione Visão geral do status da conta no menu esquerdo.
 Selecione a conta restrita.

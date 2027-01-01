@@ -1,8 +1,8 @@
 ---
 titulo: "TikTok Branded Content Policy (parceria paga, conteúdo de marca)"
 url: https://www.tiktok.com/legal/page/global/bc-policy/en
-capturado_em: 2026-12-31
-hash: 1754a701ec63c83f
+capturado_em: 2027-01-01
+hash: 47b5a926d6afd159
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -183,4 +183,4 @@ Türkçe
 한국어
 中文（简体)
 日本語
-© 2026 TikTok
+© 2027 TikTok

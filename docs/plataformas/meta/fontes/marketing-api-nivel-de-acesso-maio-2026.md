@@ -1,8 +1,8 @@
 ---
 titulo: "Anúncio oficial (maio/2026) — AMSA vira 'Marketing API Access Tier': Standard→Limited, Advanced→Full"
 url: https://developers.meta.com/blog/updates-to-ads-management-standard-access-feature/
-capturado_em: 2026-12-31
-hash: 9c4892496fa5eabd
+capturado_em: 2027-01-01
+hash: 6523aeff452cafdf
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -81,4 +81,4 @@ Social technologies
 Wearables
 Horizon
 English (US)
-© 2026 Meta
+© 2027 Meta

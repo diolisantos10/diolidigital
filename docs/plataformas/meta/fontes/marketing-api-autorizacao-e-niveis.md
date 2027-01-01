@@ -1,7 +1,7 @@
 ---
 titulo: "Marketing API — autorização, escopos e níveis de acesso (Limited/Full)"
 url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started/authorization
-capturado_em: 2026-12-31
+capturado_em: 2027-01-01
 hash: 672209127c522935
 ---
 

@@ -1,7 +1,7 @@
 ---
 titulo: "WhatsApp Cloud API — visão geral da plataforma"
 url: https://developers.facebook.com/documentation/business-messaging/whatsapp/about-the-platform
-capturado_em: 2026-12-31
+capturado_em: 2027-01-01
 hash: fa0aeca9cb9972a4
 ---
 

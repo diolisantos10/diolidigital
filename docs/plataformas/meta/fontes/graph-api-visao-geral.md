@@ -1,7 +1,7 @@
 ---
 titulo: "Graph API — visão geral (nós, arestas, campos)"
 url: https://developers.facebook.com/docs/graph-api/overview
-capturado_em: 2026-12-31
+capturado_em: 2027-01-01
 hash: 33394dfebe92afc7
 ---
 

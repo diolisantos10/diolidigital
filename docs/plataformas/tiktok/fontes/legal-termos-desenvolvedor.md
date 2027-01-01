@@ -1,8 +1,8 @@
 ---
 titulo: "TikTok Developer Terms of Service (contrato que rege qualquer integração)"
 url: https://www.tiktok.com/legal/page/global/tik-tok-developer-terms-of-service/en
-capturado_em: 2026-12-31
-hash: d748a0e2b2cb5c59
+capturado_em: 2027-01-01
+hash: 70a00ba7957f8f10
 ---
 
 > Documento oficial capturado da plataforma. A fonte é a URL acima;
@@ -193,4 +193,4 @@ X. Publicity
 You agree that TikTok may use your name, logo(s), or other identifying information or image in case studies, testimonials, examples, and to showcase your use of our TikTok Developer Services in general. You may not make any public statement regarding your relationship with TikTok or access to the TikTok Developer Services without TikTok’s prior written consent.
 
 English
-© 2026 TikTok
+© 2027 TikTok

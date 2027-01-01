@@ -1,7 +1,7 @@
 ---
 titulo: "Business Profile APIs — contas e grupos de localização"
 url: https://developers.google.com/my-business/content/accounts?hl=pt-br
-capturado_em: 2026-12-31
+capturado_em: 2027-01-01
 hash: 29705a9842712da6
 ---
 

@@ -1,7 +1,7 @@
 ---
 titulo: "Marketing API — referência de Campaign (ad-campaign-group)"
 url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-campaign-group
-capturado_em: 2026-12-31
+capturado_em: 2027-01-01
 hash: 5e04e38735edb37c
 ---
 

@@ -1,7 +1,7 @@
 ---
 titulo: "WhatsApp Cloud API — primeiros passos"
 url: https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started
-capturado_em: 2026-12-31
+capturado_em: 2027-01-01
 hash: e766353dd94fb40f
 ---
 

@@ -1,7 +1,7 @@
 ---
 titulo: "Google Analytics — política do Measurement Protocol, SDK e User-ID"
 url: https://developers.google.com/analytics/devguides/collection/protocol/ga4/policy?hl=pt-br
-capturado_em: 2026-12-31
+capturado_em: 2027-01-01
 hash: e33a98df3689c963
 ---
 

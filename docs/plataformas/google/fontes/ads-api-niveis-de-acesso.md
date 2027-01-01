@@ -1,7 +1,7 @@
 ---
 titulo: "Google Ads API — níveis de acesso e RMF"
 url: https://developers.google.com/google-ads/api/docs/productionize/access-levels?hl=pt-br
-capturado_em: 2026-12-31
+capturado_em: 2027-01-01
 hash: 8b7b0d1c489873c1
 ---
 

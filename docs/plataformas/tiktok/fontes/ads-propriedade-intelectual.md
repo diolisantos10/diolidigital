@@ -1,7 +1,7 @@
 ---
 titulo: "TikTok Advertising Policies — Intellectual Property Infringement"
 url: https://ads.tiktok.com/help/article/tiktok-ads-policy-intellectual-property-infringement?lang=en
-capturado_em: 2026-12-31
+capturado_em: 2027-01-01
 hash: ab72d00e5cbdd321
 ---
 

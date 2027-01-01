@@ -1,7 +1,7 @@
 ---
 titulo: "Google Ads API — solução de problemas"
 url: https://developers.google.com/google-ads/api/docs/best-practices/troubleshooting?hl=pt-br
-capturado_em: 2026-12-31
+capturado_em: 2027-01-01
 hash: 500fcef786ac4e8a
 ---
 

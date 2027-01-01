@@ -1,7 +1,7 @@
 ---
 titulo: "Google Drive API — escopos de OAuth (drive.file, sensíveis, restritos)"
 url: https://developers.google.com/workspace/drive/api/guides/api-specific-auth
-capturado_em: 2026-12-31
+capturado_em: 2027-01-01
 hash: 9b965b9f4678e2eb
 ---
 

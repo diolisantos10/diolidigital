@@ -1,7 +1,7 @@
 ---
 titulo: "Getting Started — Create an App: conta de desenvolvedor, organização, registro, Sandbox e submissão à revisão"
 url: https://developers.tiktok.com/doc/getting-started-create-an-app
-capturado_em: 2026-12-31
+capturado_em: 2027-01-01
 hash: 8bcf7b2aaf5e7275
 ---
 

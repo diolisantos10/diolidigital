@@ -1,7 +1,7 @@
 ---
 titulo: "Accounts API — Get started (pré-requisitos antes da primeira chamada)"
 url: https://business-api.tiktok.com/portal/docs/get-started/v1.3
-capturado_em: 2026-12-31
+capturado_em: 2027-01-01
 hash: ce61bf09631f0bc0
 ---
 

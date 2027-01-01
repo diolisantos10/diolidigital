@@ -1,7 +1,7 @@
 ---
 titulo: "Google Ads API — GAQL: gramática da linguagem"
 url: https://developers.google.com/google-ads/api/docs/query/grammar?hl=pt-br
-capturado_em: 2026-12-31
+capturado_em: 2027-01-01
 hash: c5ca5d2a709e266c
 ---
 

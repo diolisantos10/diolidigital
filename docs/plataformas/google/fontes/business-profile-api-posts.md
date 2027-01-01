@@ -1,7 +1,7 @@
 ---
 titulo: "Business Profile APIs — posts locais (localPosts)"
 url: https://developers.google.com/my-business/content/posts-data?hl=pt-br
-capturado_em: 2026-12-31
+capturado_em: 2027-01-01
 hash: 85d1a1b76c5f5e5b
 ---
 

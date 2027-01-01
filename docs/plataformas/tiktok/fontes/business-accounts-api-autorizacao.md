@@ -1,7 +1,7 @@
 ---
 titulo: "Accounts API — Authorization (autorização da conta TikTok do cliente e escopos)"
 url: https://business-api.tiktok.com/portal/docs/accounts-api-authorization/v1.3
-capturado_em: 2026-12-31
+capturado_em: 2027-01-01
 hash: e9b8352770681023
 ---
 
